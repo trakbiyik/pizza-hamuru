@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pizza Hamuru">
 
-<meta name="claude:search" content="%62,5 hidrasyonlu pizza hamuru için un, su, maya ve tuz miktarını hesaplayan araç. Top sayısı, top ağırlığı, tuz oranı ve maya türü ile fermantasyon süresi seçilir; gramajlar anında çıkar. Danilo Zanna, Franco Pepe, Enzo Coccia ve Gino Sorbillo gibi şeflerin hamur oranları tek tıkla uygulanır; tuz yoğurmanın sonunda eklenir. Bir gün önceden hazırlanan biga ön mayasıyla yapılan tarifin gramajları da ayrıca hesaplanır. Domates kırmızısı bantlı, büyük rakamlı bir fırıncı yüzdesi hesap makinesi.">
+<meta name="claude:search" content="%62,5 hidrasyonlu pizza hamuru için un, su, maya ve tuz miktarını hesaplayan araç. Top sayısı, top ağırlığı, tuz oranı ve maya türü ile fermantasyon süresi seçilir; gramajlar anında çıkar. Danilo Zanna, Franco Pepe, Enzo Coccia ve Gino Sorbillo gibi şeflerin hamur oranları tek tıkla uygulanır; tuz yoğurmanın sonunda eklenir. Biga ön mayasıyla yapılan dört tarifin (klasik, %70 contemporanea, 48 saat buzdolabı, Davide Esposito) gramajları da ayrıca hesaplanır. Domates kırmızısı bantlı, büyük rakamlı bir fırıncı yüzdesi hesap makinesi.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fffdf8,#160c0a);--ink:light-dark(#1d1310,#f6ece6);--mut:light-dark(#6d5c55,#b9a69d);--red:#c8281e;--redd:light-dark(#a51f17,#8f1b14);--card:light-dark(#fff,#24140f);--line:light-dark(#eadfd8,#3a2620);--basil:#2f7d32;--fl:#f2d9a6;--wa:#5aa9e6;--sa:#9aa3ad;--ye:#d9a520}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -83,6 +83,7 @@ ol li{margin:8px 0}
 .bgb li:last-child{border:0}
 .bgb b{font-size:18px}
 #biga ol{margin-bottom:8px}
+[hidden]{display:none!important}
 #inst{margin-top:16px;background:#fff;color:var(--redd);border:0;font-weight:700}
 @media(prefers-reduced-motion:no-preference){.ing b{transition:color .2s}}
 </style>
@@ -161,30 +162,23 @@ ol li{margin:8px 0}
 </section>
 
 <section class="card" style="grid-column:1/-1" id="biga">
-<h2>Bigalı tarif</h2>
-<p class="hint" style="margin:0 0 14px">Biga, unun bir kısmının bir gün önceden az su ve mayayla karıştırılıp uzun süre bekletildiği kuru bir ön mayadır. Hamur daha hafif, daha aromalı olur, kenarlar daha kabarık çıkar. Gramajlar yukarıdaki top sayısı, top ağırlığı, hidrasyon ve tuza göre hesaplanır.</p>
-<div class="bgc">
+<h2>Bigalı tarifler</h2>
+<p class="hint" style="margin:0 0 14px">Biga, unun bir kısmının önceden az su ve mayayla karıştırılıp uzun süre bekletildiği kuru bir ön mayadır. Hamur daha hafif, daha aromalı olur, kenarlar daha kabarık çıkar. Gramajlar yukarıdaki top sayısı ve top ağırlığına göre hesaplanır.</p>
+<div class="row" id="btabs" role="group" aria-label="Bigalı tarif seç"></div>
+<p id="binfo" style="margin:12px 0 14px"></p>
+<div class="bgc" id="bctl">
 <div><label for="bp">Unun ne kadarı bigada olsun?</label>
 <select id="bp"><option value="30">%30 biga</option><option value="50" selected>%50 biga</option><option value="100">%100 biga (tüm un)</option></select></div>
 <div><label for="bf">Biga bekletme</label>
 <select id="bf"><option value="18">18 °C'de 16–18 saat (klasik)</option><option value="4">Buzdolabında 24 saat (önce 1 saat oda sıcaklığı)</option></select></div>
 </div>
 <div class="bgr">
-<div class="bgb"><h3>1. Biga · bir gün önce</h3><ul id="bg1"></ul></div>
-<div class="bgb"><h3>2. Ana hamur · ertesi gün</h3><ul id="bg2"></ul></div>
+<div class="bgb"><h3 id="bh1">1. Biga</h3><ul id="bg1"></ul></div>
+<div class="bgb"><h3 id="bh2">2. Ana hamur</h3><ul id="bg2"></ul></div>
 </div>
-<ol>
-<li>Biga ununu geniş bir kaba al. Mayayı biga suyunda erit (instant maya ise doğrudan una karıştır).</li>
-<li>Suyu una ekle ve yalnızca 2–3 dakika karıştır, yoğurma. Biga pürüzsüz bir hamur değil, iri ve kuru topaklar hâlinde kalmalı.</li>
-<li>Kabın ağzını kapat ve seçtiğin sürede beklet. Hazır biga hacmi artmış, hafif ekşi ve alkol kokulu olur.</li>
-<li>Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yaklaşık %80'ini ekle ve bigayı elinle parçalayarak suda dağıt.</li>
-<li>Ana hamurun ununu azar azar ekleyerek yoğur; hamur toparlanınca kalan suyu yavaş yavaş ver.</li>
-<li>Yoğurmanın sonunda tuzu ekle ve tuz tamamen dağılana kadar 5–8 dakika daha yoğur.</li>
-<li>Üstü kapalı 30 dakika dinlendir, sonra seçtiğin ağırlıkta böl ve gergin toplar yap.</li>
-<li>Toplar 22–24 °C'de 3–4 saat, iki katına yakın kabarana kadar beklesin; sonra açıp pişir.</li>
-</ol>
-<p class="note">Ana hamura ayrıca maya eklenmez; maya hamura bigayla girer, bu yüzden hesaplayıcıdaki maya ve fermantasyon seçimi burada kullanılmaz. Biga oranları klasik İtalyan uygulamasıdır: biga ununa göre %45 su ve %1 yaş maya (ya da karşılığı kuru maya).</p>
-<button type="button" id="bcp">Bigalı tarifi kopyala</button>
+<ol id="bst"></ol>
+<p class="note" id="bnote"></p>
+<button type="button" id="bcp">Bu bigalı tarifi kopyala</button>
 </section>
 
 <section class="card" style="grid-column:1/-1" id="chefs">
@@ -337,24 +331,81 @@ $('cp').addEventListener('click',async()=>{
   setTimeout(()=>$('cp').textContent='Tarifi kopyala',1800);
 });
 let bigaText='';
+const bvars=[
+ {id:'klasik',n:'Klasik biga',h:null,s:null,p:null,bw:45,by:1,fy:0,h1:'1. Biga · bir gün önce',h2:'2. Ana hamur · ertesi gün',
+  info:'Standart İtalyan biga oranlarıyla hazırladığım temel tarif. Biganın oranını ve bekletme şeklini aşağıdan seç; hidrasyon ve tuz yukarıdaki ayardan gelir.',
+  st:['Biga ununu geniş bir kaba al. Mayayı biga suyunda erit (instant maya ise doğrudan una karıştır).',
+   'Suyu una ekle ve yalnızca 2–3 dakika karıştır, yoğurma. Biga pürüzsüz bir hamur değil, iri ve kuru topaklar hâlinde kalmalı.',
+   'Kabın ağzını kapat ve seçtiğin sürede beklet. Hazır biga hacmi artmış, hafif ekşi ve alkol kokulu olur.',
+   'Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yaklaşık %80\'ini ekle ve bigayı elinle parçalayarak suda dağıt.',
+   'Ana hamurun ununu azar azar ekleyerek yoğur; hamur toparlanınca kalan suyu yavaş yavaş ver.',
+   'Yoğurmanın sonunda tuzu ekle ve tuz tamamen dağılana kadar 5–8 dakika daha yoğur.',
+   'Üstü kapalı 30 dakika dinlendir, sonra seçtiğin ağırlıkta böl ve gergin toplar yap.',
+   'Toplar 22–24 °C\'de 3–4 saat, iki katına yakın kabarana kadar beklesin; sonra açıp pişir.'],
+  note:'Ana hamura ayrıca maya eklenmez; maya hamura bigayla girer. Biga oranları: biga ununa göre %45 su ve %1 yaş maya (ya da karşılığı kuru maya).'},
+ {id:'cont',n:'%70 contemporanea',h:70,s:null,p:50,bw:45,by:1,fy:0,h1:'1. Biga · bir gün önce',h2:'2. Ana hamur · ertesi gün',
+  info:'Napoli usulü "contemporanea": yüksek hidrasyon, çok kabarık ve havalı kenar. Standart biga oranlarıyla hazırladığım tarif. Hidrasyon yukarıdaki ayardan bağımsız olarak %70, tuz yukarıdaki ayardan gelir.',
+  st:['Mayayı biga suyunda erit, biga ununa ekle ve 2–3 dakika karıştır; iri, kuru topaklar hâlinde kalsın. Ağzı kapalı kapta 18 °C\'de 16–18 saat beklet.',
+   'Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yarısını ekleyip bigayı parçalayarak dağıt.',
+   'Ana hamurun ununu ekle ve hamur toparlanana kadar yoğur.',
+   'Kalan suyu birkaç seferde ekle; her seferinde önceki su tamamen emilince yenisini ver. Hamur her eklemede önce dağılır, sonra toparlanır.',
+   'En sonda tuzu ekle ve hamur pürüzsüz, parlak ve kabın kenarından ayrılır hâle gelene kadar yoğur.',
+   'Hamuru kapalı kapta 1 saat dinlendir; bu sürede 15–20 dakika arayla 2–3 kez kenarlarından kaldırıp ortaya katla.',
+   'Toplara böl ve gergin topla. Hamur yapışkandır; ellerini hafifçe ıslat.',
+   'Toplar üstü kapalı 20–22 °C\'de 5–6 saat, belirgin şekilde kabarana kadar beklesin.',
+   'Kenara dokunmadan, havayı ortadan kenarlara iterek aç ve fırının en yüksek ısısında pişir.'],
+  note:'%70 hidrasyon için proteini yüksek (en az %12,5–13) güçlü un kullan; zayıf un bu suyu tutamaz. Hamur çok yapışkan gelirse son suyun bir kısmını ekleme.'},
+ {id:'soguk',n:'48 saat · biga + buzdolabı',h:null,s:null,p:50,bw:45,by:1,fy:0,h1:'1. Gün · biga',h2:'2. Gün · ana hamur',
+  info:'Toplam yaklaşık 48 saat: 1. gün biga, 2. gün hamur ve buzdolabı, 3. gün pişirme. Soğuk mayalanma aromayı derinleştirir ve pişirme saatini esnek bırakır. Standart biga oranlarıyla hazırladığım tarif; hidrasyon ve tuz yukarıdaki ayardan gelir.',
+  st:['1. gün akşam: mayayı biga suyunda erit, biga ununa ekle ve 2–3 dakika karıştır; topaklı ve kuru kalsın. Ağzı kapalı kapta 18 °C\'de 16–18 saat beklet.',
+   '2. gün öğlen: bigayı suyun %80\'inde parçalayarak dağıt, kalan unu ekleyip yoğur, kalan suyu yavaş yavaş ver.',
+   'Yoğurmanın sonunda tuzu ekle ve 5–8 dakika daha yoğur.',
+   'Hamuru oda sıcaklığında 1 saat dinlendir.',
+   'Toplara böl, gergin topla ve hafif yağlanmış, kapaklı kaplara koy.',
+   'Topları hemen buzdolabına (4 °C) al ve 24 saat beklet.',
+   '3. gün: pişirmeden 3–4 saat önce topları buzdolabından çıkar; kapağı kapalı, oda sıcaklığına gelip yumuşayana kadar beklet.',
+   'Aç ve pişir.'],
+  note:'Toplar buzdolabında 36 saate kadar bekleyebilir. Buzdolabından çıkan toplar ısınmadan açmaya çalışma; hamur yırtılır.'},
+ {id:'esp',n:'Davide Esposito · 48 saat biga',h:66,s:3.3,p:50,bw:34,by:1,fy:0.014,h1:'1. Biga · 48 saat',h2:'2. Ana hamur',
+  src:['Pizza Napoletana DOC','https://www.pizzanapoletanadoc.it/ricetta-della-pizza-napoletana-doc-con-biga/'],
+  info:'Napoli pizzası üzerine yazan pizzaiolo Davide Esposito\'nun "Pizza Napoletana DOC" sitesindeki tarif: 48 saatlik biga, %66 hidrasyon, %3,3 tuz, toplam yaklaşık 4 gün. Hidrasyon ve tuz şefin oranıdır, yukarıdaki ayarı kullanmaz.',
+  st:['Biga ununu, yaklaşık 20 °C suyu ve yaş mayayı 8 dakika karıştır. Biga ununa göre %34 su ve %1 maya kullanılır; çok kuru bir biga olur.',
+   'Bigayı 24 saat buzdolabında (5 °C), ardından 24 saat 18 °C\'de beklet.',
+   'Ana hamur: bigayı kalan un, yaklaşık 14–15 °C soğuk su ve çok az maya ile 8 dakika yoğur; hedef hamur sıcaklığı 18 °C. Kaynak tuzun ne zaman ekleneceğini yazmıyor; burada tuz yoğurmanın sonunda eklenir.',
+   'Hamuru toplu hâlde 18 °C\'de 24 saat, ardından 3 saat buzdolabında beklet.',
+   '250 g\'lık toplara böl.',
+   'Toplar 18 °C\'de 24 saat mayalansın, sonra açıp pişir.'],
+  note:'Şef biga için güçlü bir un (W 410 civarı, yaklaşık %15 protein), ana hamur için W 360 civarı un öneriyor. Kaynakta pişirme sıcaklığı ve süresi yok. Orijinal ölçü 10 top × 250 g içindir: biga 738 g un, 251 g su, 7,4 g yaş maya; ana hamur 738 g un, 724 g su, 48,7 g tuz, 0,1 g maya.'}
+];
+let bv=bvars[0];
+const btab=()=>{$('btabs').innerHTML=bvars.map(v=>`<button type="button" data-b="${v.id}" class="${v===bv?'on':''}" aria-pressed="${v===bv}">${esc(v.n)}</button>`).join('')};
+$('btabs').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(b){bv=bvars.find(v=>v.id===b.dataset.b);calc()}});
 const calc1=calc;
 calc=function(){
   calc1();
-  const n=Math.max(1,+$('n').value||1),w=Math.max(1,+$('w').value||1);
-  const h=(+$('h').value||0)/100,s=(+$('s').value||0)/100,p=+$('bp').value/100,ym=+$('yt').value;
-  const by=0.01/3*ym; // %1 yaş maya karşılığı, seçili maya türünde
-  const T=n*w,F=T/(1+h+s+p*by),Fb=F*p,Wb=Fb*0.45,Yb=Fb*by;
+  const v=bv,n=Math.max(1,+$('n').value||1),w=Math.max(1,+$('w').value||1);
+  const h=(v.h??(+$('h').value||0))/100,s=(v.s??(+$('s').value||0))/100,p=(v.p??+$('bp').value)/100,ym=+$('yt').value;
+  const by=v.by/100/3*ym,fy=v.fy/100/3*ym;
+  const T=n*w,F=T/(1+h+s+p*by+(1-p)*fy),Fb=F*p,Wb=Fb*v.bw/100,Yb=Fb*by,Yf=(F-Fb)*fy;
   const yn=yname().split(' (')[0];
-  const a=[['Un',Fb],['Su',Wb],[yn,Yb]],b=[['Biga (hepsi)',Fb+Wb+Yb],['Un',F-Fb],['Su',F*h-Wb],['Tuz (en sonda)',F*s]].filter(x=>x[1]>0.05||x[0]!=='Un');
-  const li=r=>r.map(([k,v])=>`<li><span>${k}</span><b>${g(v)}</b></li>`).join('');
+  const a=[['Un',Fb],['Su',Wb],[yn,Yb]];
+  const b=[['Biga (hepsi)',Fb+Wb+Yb],['Un',F-Fb],['Su',F*h-Wb],[yn+' (çok az)',Yf],['Tuz (en sonda)',F*s]].filter(x=>x[1]>0.005);
+  const li=r=>r.map(([k,x])=>`<li><span>${k}</span><b>${g(x)}</b></li>`).join('');
+  btab();
+  $('bctl').hidden=v.id!=='klasik';
+  $('binfo').textContent=v.info;
+  $('bh1').textContent=v.h1;$('bh2').textContent=v.h2;
   $('bg1').innerHTML=li(a);$('bg2').innerHTML=li(b);
-  bigaText=`Bigalı pizza hamuru — ${n} top × ${w} g, %${pct(h*100)} hidrasyon, %${p*100} biga\n\n1) Biga (${$('bf').selectedOptions[0].text}):\n`+a.map(([k,v])=>`${k}: ${g(v)}`).join('\n')+`\n\n2) Ana hamur:\n`+b.map(([k,v])=>`${k}: ${g(v)}`).join('\n')+`\n\nToplar 22–24 °C'de 3–4 saat mayalanır.`;
+  $('bst').innerHTML=v.st.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('bnote').innerHTML=esc(v.note)+(v.src?` Kaynak: <a href="${v.src[1]}" target="_blank" rel="noopener">${esc(v.src[0])}</a>`:'');
+  const ferm=v.id==='klasik'?` (${$('bf').selectedOptions[0].text})`:'';
+  bigaText=`Bigalı pizza hamuru: ${v.n} — ${n} top × ${w} g, %${pct(h*100)} hidrasyon, %${pct(p*100)} biga\n\n${v.h1}${ferm}:\n`+a.map(([k,x])=>`${k}: ${g(x)}`).join('\n')+`\n\n${v.h2}:\n`+b.map(([k,x])=>`${k}: ${g(x)}`).join('\n')+'\n\n'+v.st.map((x,i)=>`${i+1}. ${x}`).join('\n');
 };
 ['bp','bf'].forEach(i=>$(i).addEventListener('change',()=>calc()));
 $('bcp').addEventListener('click',async()=>{
   const last=bigaText,b=$('bcp');
   try{const nb=window.webkit?.messageHandlers?.copy;if(nb)nb.postMessage(last);else await navigator.clipboard.writeText(last);b.textContent='Kopyalandı ✓'}catch{b.textContent='Kopyalanamadı'}
-  setTimeout(()=>b.textContent='Bigalı tarifi kopyala',1800);
+  setTimeout(()=>b.textContent='Bu bigalı tarifi kopyala',1800);
 });
 calc();
 }
