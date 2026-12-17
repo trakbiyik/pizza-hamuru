@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pizza Hamuru">
 
-<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, Claude'un turuncu ve krem renklerinde interaktif uygulama. Önce tarif seçilir (kendi %68 tarifim, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo ya da dört bigalı tarif), sonra top sayısı, ağırlık, hidrasyon ve tuz kutulara yazılarak ya da +/− ile ayarlanır. Yapılış sekmesinde gramajları otomatik yazılmış adımlar, katlama zamanlayıcısı, ev fırınında raf ve sıcaklık aşamaları ve çıtır pizza püf noktaları vardır. Fırıncı yüzdesi hesap makinesi.">
+<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, Claude'un turuncu ve krem renklerinde interaktif uygulama. Önce tarif seçilir (kendi %68 tarifim, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo, Paolo Moccia ya da dört bigalı tarif), sonra top sayısı, ağırlık, hidrasyon ve tuz kutulara yazılarak ya da +/− ile ayarlanır. Yapılış sekmesinde gramajları otomatik yazılmış adımlar, katlama zamanlayıcısı, ev fırınında raf ve sıcaklık aşamaları ve çıtır pizza püf noktaları vardır. Fırıncı yüzdesi hesap makinesi.">
 <style>
 :root{color-scheme:light dark;--f:-apple-system,system-ui,sans-serif;
 --bg:light-dark(#faf9f5,#1f1e1d);--card:light-dark(#fff,#2a2927);--sand:light-dark(#f0eee6,#30302e);
@@ -372,6 +372,19 @@ const R=[
   bake:'Şefin ev fırını yöntemi: 220 °C\'de soslu hamuru en alt rafta 12 dakika pişir, mozzarellayı ekleyip üst rafta 5 dakika daha. Taşla: fırını taşla birlikte en yüksek ısıda 1 saat ısıt; soslu 3 dakika, mozzarellayla 2 dakika, sonra 1 dakika ızgara altında.',
   fold:{k:3,gap:15,t:'sf',src:1,when:'Şefin kendi yöntemi: tuzu ekledikten hemen sonra, 15 dakika arayla 3 tur.'},
   src:[['Gustoblog (ev tarifi)','https://www.gustoblog.it/2025/04/04/pizza-sorbillo-la-ricetta-napoletana-a-casa-vostra'],['Panorama','https://www.panorama.it/panoramaditalia/napoli-la-doppia-pizza-di-gino-sorbillo']]},
+ {id:'moccia',g:'d',n:'Paolo Moccia',who:'Da Orlando, Cà de Caroli · 2022 Dünya Pizza Şampiyonu (Pizza Classica)',h:75,s:2.8,fm:'0.1',salt:'Tuz en sonda',
+  ing:['Güçlü 0 tipi un + tam buğday unu','%75 hidrasyon','2 saat otoliz','24 saat buzdolabında toplu mayalanma','Toplara böl, 12 saat daha buzdolabı'],
+  m:'Şampiyonluk getiren Mantovana pizzasının hamuru: güçlü 0 tipi una tam buğday unu katar, %75 su verir, 2 saat otoliz yapar, sonra 24 + 12 saat soğuk mayalandırır. Tuz, maya ve un karışım oranı kaynakta yok; %2,8 tuz, %80–20 un karışımı ve 36 saat soğuğa uygun %0,1 instant maya benim varsayımım.',
+  st:['Otoliz: {Fl} unu (örneğin {Fl*.8} güçlü 0 tipi + {Fl*.2} tam buğday unu) suyun %90\'ıyla ({Wa*.9}) karıştır; maya ve tuz koyma. Üstü kapalı 2 saat dinlendir.',
+   '{Ye} {yn} kalan suyun ({Wa*.1}) yarısında erit, otolizli hamura ekle ve yoğurmaya başla.',
+   'Hamur toparlanınca tuzu ({Sa}) ekle, kalan suyu azar azar ver ve hamur pürüzsüz, parlak olana kadar yoğur.',
+   'Kabın ağzını kapat ve aşağıdaki katlama planını uygula; %75 suda bobin katlama hamuru yırtmadan güçlendirir.',
+   'Hamuru toplu hâlde, kapalı kapta buzdolabında 24 saat beklet.',
+   'Buzdolabından çıkar, {n} parçaya böl ({w} g) ve gergin topla; kapalı kaplarda buzdolabında 12 saat daha beklet.',
+   'Pişirmeden 3–4 saat önce topları çıkar; oda sıcaklığına gelip yumuşayınca elle aç.'],
+  bake:'Kaynakta pişirme bilgisi yok. Şampiyonluk pizzası Mantovana, Mantova usulü balkabaklı tortellonun pizza yorumu: balkabağı, Parmigiano Reggiano ve balzamik sirke.',
+  fold:{k:4,gap:20,t:'coil',src:0,when:'Kaynakta katlama yok. %75 suda hamur çok yapışkan olduğundan yoğurmadan sonra, buzdolabına girmeden önce 20 dakika arayla 4 set bobin katlama öneriyoruz.'},
+  src:[['Pizza e Pasta Italiana (hamur)','https://www.pizzaepastaitaliana.it/archivio/paolo-moccia-sul-gradino-piu-alto-del-podio-un-pizzaiolo-normale'],['Pizza.it (Mantovana)','https://pizza.it/paolo-moccia-campione-del-mondo-pizza-classica-mantovana/']]},
  {id:'klasik',g:'b',n:'Klasik biga',who:'Standart İtalyan biga oranları',h:62.5,s:2.8,p:null,bw:45,by:1,fy:0,h1:'1. Biga · bir gün önce',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
   m:'Biga, unun bir kısmının az su ve mayayla karıştırılıp uzun süre bekletildiği kuru bir ön mayadır. Hamur daha hafif ve aromalı, kenarlar daha kabarık olur. Biga oranını ve bekletmeyi Hesapla sekmesinde seçersin.',
   st:['Biga ununu ({Fb}) geniş bir kaba al. {Yb} {yn} biga suyunda ({Wb}) erit (instant maya ise doğrudan una karıştır).',
@@ -463,7 +476,7 @@ if(S.v){for(const k of['n','w','h','s','y','bp','bf'])if(S.v[k]!=null)$(k).value
 
 const cur=()=>byId(radio('r'));
 const applyR=r=>{$('h').value=r.h;$('s').value=r.s;if(r.w)$('w').value=r.w;
- if(r.g==='d'){if(r.f){setRadio('yt','3');setRadio('fm','c');$('y').value=+(r.f/3).toFixed(4)}else{setRadio('yt','1');setRadio('fm','0.2')}}};
+ if(r.g==='d'){if(r.f){setRadio('yt','3');setRadio('fm','c');$('y').value=+(r.f/3).toFixed(4)}else{setRadio('yt','1');setRadio('fm',r.fm||'0.2')}}};
 
 // genel hesap: h,s,yi oran (0–1), ym maya çarpanı, p biga oranı
 function calcR(r,n,w,h,s,ym,yi,p){
@@ -528,7 +541,7 @@ function render(){
  $('hh').textContent=`Her 100 g una ${pct(m.h*100)} g su`;
  document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',+b.dataset.w===m.w));
  $('fmw').hidden=bigA;$('yw').hidden=bigA||fm!=='c';$('bgw').hidden=r.id!=='klasik';
- const changed=Math.abs(m.h*100-r.h)>.01||Math.abs(m.s*100-r.s)>.001||(!bigA&&r.f&&(fm!=='c'||radio('yt')!=='3'||Math.abs(num('y',0)-r.f/3)>.0005));
+ const changed=Math.abs(m.h*100-r.h)>.01||Math.abs(m.s*100-r.s)>.001||(!bigA&&r.f&&(fm!=='c'||radio('yt')!=='3'||Math.abs(num('y',0)-r.f/3)>.0005))||(!bigA&&!r.f&&fm!==(r.fm||'0.2'));
  $('mod').hidden=!changed;$('modt').textContent=`${r.n} tarifinden değiştirildi`;
  $('tray').innerHTML=tray(m.n,m.w,m.h);
  $('tl').textContent=`${m.n} top × ${pct(m.w)} g`;$('tot').textContent=g(m.T);
@@ -564,7 +577,7 @@ function render(){
  oven();
  // tarif kartları
  document.querySelectorAll('.rcard').forEach(c=>{c.classList.toggle('on',c.dataset.id===r.id);
-  const x=byId(c.dataset.id),q=x.g==='d'?calcR(x,m.n,m.w,x.h/100,x.s/100,x.f?3:1,x.f?x.f/300:.002,0):calcR(x,m.n,m.w,x.h/100,x.s/100,3,0,(x.p??50)/100);
+  const x=byId(c.dataset.id),q=x.g==='d'?calcR(x,m.n,m.w,x.h/100,x.s/100,x.f?3:1,x.f?x.f/300:+(x.fm||'0.2')/100,0):calcR(x,m.n,m.w,x.h/100,x.s/100,3,0,(x.p??50)/100);
   c.querySelector('.mine').innerHTML=`${m.n} top × ${pct(m.w)} g için: <em>${g(q.Fl)}</em> un · <em>${g(q.Wa)}</em> su · <em>${g(q.Sa)}</em> tuz · <em>${g(q.Ye)}</em> ${x.f||x.g==='b'?'yaş':'instant'} maya`});
  // kopya metni
  txt=`Pizza hamuru — ${r.n}\n${m.n} top × ${pct(m.w)} g (toplam ${g(m.T)}), %${pct(m.h*100)} hidrasyon, %${pct(m.s*100)} tuz\n`+
