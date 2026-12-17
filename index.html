@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pizza Hamuru">
 
-<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, Claude'un turuncu ve krem renklerinde interaktif uygulama. Önce tarif seçilir (standart %62,5, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo ya da dört bigalı tarif), sonra top sayısı, ağırlık, hidrasyon ve tuz kutulara yazılarak ya da +/− ile ayarlanır. Yapılış sekmesinde gramajları otomatik yazılmış adımlar, katlama zamanlayıcısı, ev fırınında raf ve sıcaklık aşamaları ve çıtır pizza püf noktaları vardır. Fırıncı yüzdesi hesap makinesi.">
+<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, Claude'un turuncu ve krem renklerinde interaktif uygulama. Önce tarif seçilir (kendi %68 tarifim, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo ya da dört bigalı tarif), sonra top sayısı, ağırlık, hidrasyon ve tuz kutulara yazılarak ya da +/− ile ayarlanır. Yapılış sekmesinde gramajları otomatik yazılmış adımlar, katlama zamanlayıcısı, ev fırınında raf ve sıcaklık aşamaları ve çıtır pizza püf noktaları vardır. Fırıncı yüzdesi hesap makinesi.">
 <style>
 :root{color-scheme:light dark;--f:-apple-system,system-ui,sans-serif;
 --bg:light-dark(#faf9f5,#1f1e1d);--card:light-dark(#fff,#2a2927);--sand:light-dark(#f0eee6,#30302e);
@@ -207,7 +207,7 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 </div>
 <div>
 <div class="lab"><label for="h">Hidrasyon (su)</label></div>
-<div class="num"><button type="button" data-s="h" data-d="-0.5" aria-label="Yarım puan azalt">−</button><div><u class="l">%</u><input id="h" type="number" inputmode="decimal" min="40" max="100" step="any" value="62.5"></div><button type="button" data-s="h" data-d="0.5" aria-label="Yarım puan arttır">+</button></div>
+<div class="num"><button type="button" data-s="h" data-d="-0.5" aria-label="Yarım puan azalt">−</button><div><u class="l">%</u><input id="h" type="number" inputmode="decimal" min="40" max="100" step="any" value="68"></div><button type="button" data-s="h" data-d="0.5" aria-label="Yarım puan arttır">+</button></div>
 <div class="hint" id="hh"></div>
 </div>
 <div>
@@ -299,7 +299,7 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 <h2>Hamur püf noktaları</h2>
 <div class="tips">
 <div><b>Tuz en sonda</b>Tuz mayayla doğrudan temas ederse mayanın çalışmasını yavaşlatır; sona bırakınca gluten de daha rahat gelişir.</div>
-<div><b>Fırıncı yüzdesi</b>Su, tuz ve maya una göre hesaplanır: %62,5 hidrasyon, her 100 g una 62,5 g su demektir.</div>
+<div><b>Fırıncı yüzdesi</b>Su, tuz ve maya una göre hesaplanır: %68 hidrasyon, her 100 g una 68 g su demektir.</div>
 <div><b>Mutfak sıcaklığı</b>Maya miktarları ≈22 °C mutfak içindir; sıcak havada biraz azalt, soğukta biraz arttır.</div>
 <div><b>Maya türleri</b>Aktif kuru maya instantın 1,25 katı, yaş maya 3 katı alınır; uygulama bunu kendisi çevirir.</div>
 </div>
@@ -319,16 +319,16 @@ const g=v=>v>=100?Math.round(v)+' g':v>=10?fx(v,1)+' g':fx(v,2)+' g';
 const pct=v=>String(+(+v).toFixed(2)).replace('.',',');
 const YN={'1':'İnstant maya','1.25':'Aktif kuru maya','3':'Yaş maya'};
 const R=[
- {id:'std',g:'d',n:'Standart %62,5',who:'Bu uygulamanın temel tarifi',h:62.5,s:2.8,salt:'Tuz en sonda',
-  m:'%62,5 hidrasyon: her 100 g una 62,5 g su. Ev fırınında kolay açılan, dengeli bir Napoliten hamuru.',
+ {id:'std',g:'d',n:'Benim tarifim · %68',who:'Bu uygulamanın temel tarifi',h:68,s:2.8,salt:'Tuz en sonda',
+  m:'%68 hidrasyon: her 100 g una 68 g su. Yumuşak, havalı ve kabarık kenarlı bir Napoliten hamuru; elini ıslatarak çalış.',
   st:["Suyun yaklaşık %90'ını ({Wa*.9}) kaba al, {Ye} {yn} içinde erit (yaş mayayı ufala). Kalan {Wa*.1} suyu ve {Sa} tuzu bir kenarda beklet.",
    "{Fl} unu azar azar ekleyerek karıştır; un bitince kalan suyu da yavaş yavaş ver.",
    "Hamur toparlanıp pürüzsüzleşmeye başlayınca, yani yoğurmanın sonunda, tuzu ({Sa}) ekle.",
    "Tuz tamamen dağılana kadar 5–8 dakika daha yoğur; hamur pürüzsüz ve hafif yapışkan olsun.",
-   "Kabın ağzını kapat ve aşağıdaki katlama planını uygula (30 dakika arayla 3 set).",
+   "Kabın ağzını kapat ve aşağıdaki katlama planını uygula (30 dakika arayla 3 set bobin katlama).",
    "{n} parçaya böl ({w} g), gergin toplar yap ve seçtiğin fermantasyonu uygula.",
    "Buzdolabından çıkan toplar pişirmeden önce 2–3 saat oda sıcaklığında açılsın."],
-  fold:{k:3,gap:30,t:'sf',src:0,when:'Tuz eklenip yoğurma bittikten sonra, toplu mayalanmanın ilk 1,5 saatinde.'}},
+  fold:{k:3,gap:30,t:'coil',src:0,when:'Tuz eklenip yoğurma bittikten sonra, toplu mayalanmanın ilk 1,5 saatinde. %68 suda hamur yapışkandır; bobin katlama onu yırtmadan toparlar.'}},
  {id:'danilo',g:'d',n:'Danilo Zanna',who:'İtalyan şef, MasterChef Türkiye jürisi',h:76,s:3,f:2,ex:{oil:12,sug:2},salt:'Tuz en sonda',
   ing:['500 g un','380 g su','10 g yaş maya','15 g tuz','60 ml zeytinyağı','10 g şeker'],
   m:'Mayayı soğuk suda biraz bal ya da şekerle eritir, unu azar azar ekler, suyu yavaş yavaş verir; tuzu hamur toparlandıktan sonra, en sonda ekler.',
@@ -458,7 +458,8 @@ const KEY='pizza-hamuru-v2';let S={done:{},view:'tar',stage:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 if(S.v){for(const k of['n','w','h','s','y','bp','bf'])if(S.v[k]!=null)$(k).value=S.v[k];
- for(const k of['r','yt','fm','ov'])if(S.v[k])setRadio(k,S.v[k])}
+ for(const k of['r','yt','fm','ov'])if(S.v[k])setRadio(k,S.v[k]);
+ if(S.v.r==='std'&&+S.v.h===62.5)$('h').value=68}
 
 const cur=()=>byId(radio('r'));
 const applyR=r=>{$('h').value=r.h;$('s').value=r.s;if(r.w)$('w').value=r.w;
@@ -473,7 +474,7 @@ function calcR(r,n,w,h,s,ym,yi,p){
 }
 function model(){
  const r=cur(),n=Math.max(1,Math.round(num('n',4))),w=Math.max(1,num('w',250));
- const h=num('h',62.5)/100,s=num('s',2.8)/100,yk=radio('yt'),ym=+yk,fm=radio('fm');
+ const h=num('h',68)/100,s=num('s',2.8)/100,yk=radio('yt'),ym=+yk,fm=radio('fm');
  const yi=(fm==='c'?num('y',0.2):+fm)/100,p=(r.p??+$('bp').value)/100;
  const m=Object.assign({r,n,w,h,s,yn:YN[yk],fm},calcR(r,n,w,h,s,ym,yi,p));
  if(r.g==='d'){
@@ -490,7 +491,7 @@ function model(){
 }
 // adımlardaki {Fl}, {Wa*.9} gibi yerleri gramajla doldurur
 const tpl=(t,m,html)=>t.replace(/\{(\w+)(?:\*([\d.]+))?\}/g,(_,k,x)=>{
- let v;if(k==='yn')v=m.yn.toLowerCase();else if(k==='n'||k==='w')v=String(Math.round(m[k]));
+ let v;if(k==='yn')v=m.yn.toLocaleLowerCase('tr');else if(k==='n'||k==='w')v=String(Math.round(m[k]));
  else if(k==='oil')v=Math.round(m.oil||0)+' ml';else v=g((m[k]||0)*(x?+x:1));
  return html?`<b>${esc(v)}</b>`:v});
 
