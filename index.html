@@ -13,12 +13,12 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pizza Hamuru">
 
-<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, Claude'un turuncu ve krem renklerinde interaktif uygulama. Tarif seçilir (standart %62,5, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo ya da dört bigalı tarif), top sayısı, top ağırlığı, hidrasyon ve tuz kaydırıcılarla ayarlanır; tepsideki hamur topları ve gramajlar anında değişir. Yapılış sekmesinde adımlar işaretlenerek takip edilir, tuz yoğurmanın sonunda eklenir. Fırıncı yüzdesi hesap makinesi.">
+<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, Claude'un turuncu ve krem renklerinde interaktif uygulama. Önce tarif seçilir (standart %62,5, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo ya da dört bigalı tarif), sonra top sayısı, ağırlık, hidrasyon ve tuz kutulara yazılarak ya da +/− ile ayarlanır. Yapılış sekmesinde gramajları otomatik yazılmış adımlar, katlama zamanlayıcısı, ev fırınında raf ve sıcaklık aşamaları ve çıtır pizza püf noktaları vardır. Fırıncı yüzdesi hesap makinesi.">
 <style>
 :root{color-scheme:light dark;--f:-apple-system,system-ui,sans-serif;
 --bg:light-dark(#faf9f5,#1f1e1d);--card:light-dark(#fff,#2a2927);--sand:light-dark(#f0eee6,#30302e);
 --ink:light-dark(#141413,#f5f4ee);--mut:light-dark(#6b6a64,#a8a69e);--line:light-dark(#e6e3d8,#3d3c38);
---acc:#d97757;--accd:light-dark(#b4532f,#ec9a7d);--hero:light-dark(#c96442,#a9502e);
+--acc:#d97757;--accd:light-dark(#b4532f,#ec9a7d);--hero:light-dark(#c96442,#a9502e);--tint:light-dark(#fbeee8,#3a2a23);
 --fl:#f6e7c8;--wa:#a9d6f2;--sa:#fff;--ye:#f6c453}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -39,9 +39,9 @@ nav button[aria-selected=true]{background:var(--card);color:var(--ink);box-shado
 #inst{border:0;background:var(--hero);color:#fff;border-radius:999px;min-height:44px;padding:0 16px;font-weight:700}
 main{padding-block:22px 48px}
 h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
-h2{font-size:22px;line-height:1.2;margin:0 0 12px;font-weight:800}
+h2{font-size:24px;line-height:1.2;margin:34px 0 6px;font-weight:800}
 h3{font-size:18px;margin:0;font-weight:700}
-.sub{color:var(--mut);margin:0 0 18px;max-width:62ch}
+.sub{color:var(--mut);margin:0 0 18px;max-width:66ch}
 .grp{font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{position:relative;flex:none}
@@ -53,22 +53,25 @@ h3{font-size:18px;margin:0;font-weight:700}
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start;margin-top:18px}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
-.ctl{display:grid;gap:20px}
+.ctl{display:grid;gap:18px}
 .lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;margin-bottom:6px}
-.lab output{font-weight:800;font-size:20px;color:var(--accd);white-space:nowrap}
-.hint{font-size:13px;color:var(--mut);margin-top:4px}
-input[type=range]{width:100%;accent-color:var(--acc);height:36px;margin:0}
-.num{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px}
-.num button,.ghost{min-height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--sand);font-size:22px;font-weight:600}
-.num input,select,.yin{font:inherit;font-size:18px;font-weight:700;text-align:center;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;min-height:46px;width:100%;padding:0 10px}
-select{font-size:16px;font-weight:500;text-align:left}
+.hint{font-size:13px;color:var(--mut);margin-top:5px}
+.num{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
+.num button,.ghost{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--sand);font-size:24px;font-weight:600;line-height:1}
+.num div{position:relative}
+.num input,select{font:inherit;font-size:20px;font-weight:800;text-align:center;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;min-height:50px;width:100%;padding:0 34px;font-variant-numeric:tabular-nums}
+.num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.num input{-moz-appearance:textfield;appearance:textfield}
+.num u{position:absolute;right:12px;top:50%;transform:translateY(-50%);text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;pointer-events:none}
+.num u.l{right:auto;left:12px}
+select{font-size:16px;font-weight:500;text-align:left;padding:0 12px}
 .pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .pre button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;min-height:40px;padding:0 12px;font-size:14px;font-weight:600}
 .pre button.on{border-color:var(--acc);color:var(--accd)}
 .seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:6px}
 .seg label{position:relative}
 .seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:4px 10px;border-radius:14px;border:1.5px solid var(--line);font-size:14px;font-weight:600;line-height:1.25;cursor:pointer;background:var(--bg)}
-.seg input:checked+span{border-color:var(--acc);background:light-dark(#fbeee8,#3a2a23);color:var(--accd)}
+.seg input:checked+span{border-color:var(--acc);background:var(--tint);color:var(--accd)}
 .mod{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--sand);border-radius:14px;padding:8px 8px 8px 14px;font-size:14px}
 .mod button{border:0;background:var(--card);border-radius:10px;min-height:40px;padding:0 12px;font-weight:600}
 .res{background:var(--hero);color:#fff;border-radius:26px;padding:20px;position:sticky;top:86px}
@@ -91,8 +94,8 @@ select{font-size:16px;font-weight:500;text-align:left}
 .ph ul,.ylist ul{list-style:none;margin:0;padding:0}
 .ph li,.ylist li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed rgb(255 255 255/.25)}
 .ph li:last-child,.ylist li:last-child{border:0}
-.ph b{font-variant-numeric:tabular-nums}
-.per{font-size:14px;font-weight:500;margin-top:12px;opacity:.95}
+.ph b,.ylist b{font-variant-numeric:tabular-nums}
+.per{font-size:14px;font-weight:500;margin-top:12px}
 .ex{font-size:14px;font-weight:600;margin-top:8px}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
 .acts button{min-height:48px;border-radius:14px;font-weight:700;border:2px solid #fff;background:#fff;color:var(--hero)}
@@ -118,12 +121,33 @@ ol.steps label::before{content:counter(s);display:grid;place-items:center;width:
 ol.steps input:checked~span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--acc)}
 ol.steps li:has(input:checked) label::before{content:"✓";background:var(--acc);border-color:var(--acc);color:#fff}
 ol.steps li:has(input:focus-visible) label{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
-ol.steps .salt label{background:light-dark(#fbeee8,#3a2a23);border-radius:12px;border-bottom-color:transparent}
+ol.steps .salt label{background:var(--tint);border-radius:12px;border-bottom-color:transparent}
 ol.steps .salt span::before{content:"Tuz";display:inline-block;background:var(--hero);color:#fff;border-radius:6px;padding:0 7px;margin-right:8px;font-size:13px;font-weight:700}
+ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 .note{font-size:14px;color:var(--mut);margin:12px 0 0}
-.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:20px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
+.tl{list-style:none;margin:12px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.tl time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accd)}
+.tl li.f time{background:var(--hero);color:#fff;border-radius:10px;text-align:center;align-self:start;padding:2px 0}
+.how h3{margin:14px 0 4px;font-size:16px}.how p{margin:0;font-size:15px}
+.src{font-size:13px;color:var(--mut);margin-top:12px}
+.big{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.btn{min-height:48px;border-radius:14px;border:0;background:var(--hero);color:#fff;font-weight:700;padding:0 18px}
+.oven svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
+.stg{display:grid;gap:8px;margin-top:12px}
+.stg button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:12px}
+.stg button i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sand);font-weight:800}
+.stg button.on{border-color:var(--acc);background:var(--tint)}
+.stg button.on i{background:var(--hero);color:#fff}
+.stg b{display:block}.stg small{display:block;color:var(--mut);font-size:14px}
+.sd{margin-top:12px;background:var(--sand);border-radius:16px;padding:14px 16px}
+.sd .kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;margin-bottom:6px}
+.sd .kv span{color:var(--accd)}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}
 .tips div{background:var(--sand);border-radius:18px;padding:14px 16px;font-size:15px}
 .tips b{display:block;color:var(--accd);margin-bottom:2px}
+.crisp div{background:var(--tint)}
 .rc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .rcard{display:flex;flex-direction:column;gap:8px}
 .rcard.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
@@ -132,9 +156,18 @@ ol.steps .salt span::before{content:"Tuz";display:inline-block;background:var(--
 .pills span{font-size:13px;font-weight:600;background:var(--sand);border-radius:8px;padding:3px 9px}
 .rcard ul{margin:0;padding-left:18px;font-size:14px}
 .rcard p{margin:0;font-size:14px}
-.rcard .src{font-size:13px}
+.rcard .mine{background:var(--tint);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:600}
+.rcard .mine em{font-style:normal;color:var(--accd)}
 .rcard button{margin-top:auto;min-height:46px;border-radius:14px;border:0;background:var(--hero);color:#fff;font-weight:700}
 .sect{margin:26px 0 10px;font-size:15px;font-weight:700;color:var(--mut)}
+.tbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:var(--ink);color:var(--bg);border-radius:20px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px rgb(0 0 0/.3);width:min(560px,calc(100% - 24px))}
+.tbar b{font-size:24px;font-variant-numeric:tabular-nums}
+.tbar span{flex:1;font-weight:600;font-size:14px}
+.tbar button{border:0;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;background:var(--acc);color:#fff}
+.tbar button+button{background:rgb(127 127 127/.3);color:inherit}
+.tbar.ring{animation:ring 1s infinite}
+@keyframes ring{50%{background:var(--hero);color:#fff}}
+@media(prefers-reduced-motion:reduce){.tbar.ring{animation:none;background:var(--hero);color:#fff}}
 @media(prefers-reduced-motion:no-preference){.prog i,.bar div{transition:width .25s}}
 </style>
 </head>
@@ -142,39 +175,45 @@ ol.steps .salt span::before{content:"Tuz";display:inline-block;background:var(--
 <header class="pad"><div class="w">
 <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#d97757"/><circle cx="17" cy="17" r="12" fill="#f6e7c8"/><circle cx="17" cy="17" r="9.5" fill="#c4452d"/><circle cx="13" cy="14" r="2.6" fill="#fff8ec"/><circle cx="21" cy="15" r="2.6" fill="#fff8ec"/><circle cx="16" cy="21" r="2.6" fill="#fff8ec"/><ellipse cx="20.5" cy="20.5" rx="2.6" ry="1.4" fill="#3c8a3f" transform="rotate(30 20.5 20.5)"/></svg>Pizza hamuru</div>
 <nav role="tablist" aria-label="Bölümler">
-<button type="button" role="tab" data-v="calc" aria-selected="true">Hesapla</button>
+<button type="button" role="tab" data-v="tar" aria-selected="true">Tarifler</button>
+<button type="button" role="tab" data-v="calc" aria-selected="false">Hesapla</button>
 <button type="button" role="tab" data-v="yap" aria-selected="false">Yapılış</button>
-<button type="button" role="tab" data-v="tar" aria-selected="false">Tarifler</button>
 </nav>
 </div></header>
 
 <main class="pad"><div class="w">
 
-<section id="v-calc" role="tabpanel">
+<section id="v-tar" role="tabpanel">
+<h1>Tarifini seç</h1>
+<p class="sub">Her kartta orijinal ölçüler ve senin top sayın ile ağırlığına göre çıkan gramajlar var. "Bununla hesapla" dersen hesaplayıcı ve yapılış adımları o tarife geçer. Şef tarifleri basında ve tarif sitelerinde yayımlanan aktarımlardır.</p>
+<div id="rcs"></div>
+</section>
+
+<section id="v-calc" role="tabpanel" hidden>
 <h1>Ne kadar hamur?</h1>
-<p class="sub">Tarifi seç, top sayısını ve ağırlığını ayarla; un, su, tuz ve maya anında hesaplanır. Tüm oranlar una göre (fırıncı yüzdesi).</p>
+<p class="sub">Değerleri kutulara yaz ya da − / + ile ayarla; un, su, tuz ve maya anında hesaplanır. Tüm oranlar una göre (fırıncı yüzdesi).</p>
 <div id="pick"></div>
 
 <div class="calc">
 <form class="card ctl" id="f" autocomplete="off">
 <div>
 <div class="lab"><label for="n">Top sayısı</label></div>
-<div class="num"><button type="button" data-s="n" data-d="-1" aria-label="Bir top azalt">−</button><input id="n" type="number" inputmode="numeric" min="1" max="60" value="4" aria-label="Top sayısı"><button type="button" data-s="n" data-d="1" aria-label="Bir top arttır">+</button></div>
+<div class="num"><button type="button" data-s="n" data-d="-1" aria-label="Bir top azalt">−</button><div><input id="n" type="number" inputmode="numeric" min="1" max="60" step="1" value="4"><u>top</u></div><button type="button" data-s="n" data-d="1" aria-label="Bir top arttır">+</button></div>
 </div>
 <div>
-<div class="lab"><label for="w">Top ağırlığı</label><output id="wo" for="w"></output></div>
-<input id="w" type="range" min="150" max="500" step="5" value="250">
+<div class="lab"><label for="w">Top ağırlığı</label></div>
+<div class="num"><button type="button" data-s="w" data-d="-10" aria-label="10 gram azalt">−</button><div><input id="w" type="number" inputmode="numeric" min="50" max="2000" step="any" value="250"><u>g</u></div><button type="button" data-s="w" data-d="10" aria-label="10 gram arttır">+</button></div>
 <div class="pre" id="wp"></div>
 </div>
 <div>
-<div class="lab"><label for="h">Hidrasyon (su)</label><output id="ho" for="h"></output></div>
-<input id="h" type="range" min="55" max="80" step="0.5" value="62.5">
+<div class="lab"><label for="h">Hidrasyon (su)</label></div>
+<div class="num"><button type="button" data-s="h" data-d="-0.5" aria-label="Yarım puan azalt">−</button><div><u class="l">%</u><input id="h" type="number" inputmode="decimal" min="40" max="100" step="any" value="62.5"></div><button type="button" data-s="h" data-d="0.5" aria-label="Yarım puan arttır">+</button></div>
 <div class="hint" id="hh"></div>
 </div>
 <div>
-<div class="lab"><label for="s">Tuz</label><output id="so" for="s"></output></div>
-<input id="s" type="range" min="1.5" max="3.5" step="0.01" value="2.8">
-<div class="hint">Napoliten için %2,5–3 arası tipik.</div>
+<div class="lab"><label for="s">Tuz</label></div>
+<div class="num"><button type="button" data-s="s" data-d="-0.1" aria-label="0,1 puan azalt">−</button><div><u class="l">%</u><input id="s" type="number" inputmode="decimal" min="0" max="5" step="any" value="2.8"></div><button type="button" data-s="s" data-d="0.1" aria-label="0,1 puan arttır">+</button></div>
+<div class="hint">Una göre. Napoliten için %2,5–3 arası tipik.</div>
 </div>
 <div>
 <div class="lab"><span id="ytl">Maya türü</span></div>
@@ -193,8 +232,8 @@ ol.steps .salt span::before{content:"Tuz";display:inline-block;background:var(--
 <label><input type="radio" name="fm" id="fm4" value="c"><span>Kendi<br>oranım</span></label>
 </div>
 <div id="yw" hidden style="margin-top:10px">
-<div class="lab"><label for="y">İnstant maya (% una göre)</label></div>
-<input class="yin" id="y" type="number" inputmode="decimal" step="any" min="0" max="3" value="0.2">
+<div class="lab"><label for="y">İnstant maya oranı</label></div>
+<div class="num"><button type="button" data-s="y" data-d="-0.05" aria-label="0,05 puan azalt">−</button><div><u class="l">%</u><input id="y" type="number" inputmode="decimal" min="0" max="3" step="any" value="0.2"></div><button type="button" data-s="y" data-d="0.05" aria-label="0,05 puan arttır">+</button></div>
 </div>
 </div>
 <div id="bgw" hidden>
@@ -227,27 +266,49 @@ ol.steps .salt span::before{content:"Tuz";display:inline-block;background:var(--
 <div class="card">
 <div class="prog"><div><i id="pg"></i></div><span id="pgt"></span><button type="button" class="ghost" id="clr">Sıfırla</button></div>
 <ol class="steps" id="st"></ol>
-<p id="bake" style="margin:14px 0 0"></p>
 <p class="note" id="yno"></p>
 </div>
 </div>
-<h2 style="margin-top:28px">Püf noktaları</h2>
+
+<h2>Katlama: ne zaman, nasıl?</h2>
+<p class="sub" id="fsub"></p>
+<div class="two">
+<div class="card"><h3 id="fh"></h3><ol class="tl" id="ftl"></ol>
+<div class="big"><button type="button" class="btn" id="fgo">Katlama zamanlayıcısını başlat</button></div></div>
+<div class="card how" id="fhow"></div>
+</div>
+
+<h2>Ev fırınında pişirme</h2>
+<p class="sub">Ev fırını pizzacı fırınından çok daha serin çalışır; sırrı uzun ön ısıtma ve doğru raf. Aşamaya dokun, fırındaki yerini ve derecesini gör; süreyi zamanlayıcıyla başlat.</p>
+<div class="two">
+<div class="card">
+<div class="seg" role="radiogroup" aria-label="Fırında ne kullanacaksın?">
+<label><input type="radio" name="ov" id="ov1" value="stone" checked><span>Pizza taşı ya da çeliği var</span></label>
+<label><input type="radio" name="ov" id="ov2" value="tray"><span>Sadece tepsi var</span></label>
+</div>
+<div class="stg" id="stg"></div>
+</div>
+<div class="card oven"><svg id="ovsvg" viewBox="0 0 320 250" role="img" aria-label="Fırın ve raf konumu"></svg>
+<div class="sd" id="sd"></div>
+<p class="note" id="cbake"></p></div>
+</div>
+
+<h2>Çıtır pizza için püf noktaları</h2>
+<div class="tips crisp" id="crisp"></div>
+
+<h2>Hamur püf noktaları</h2>
 <div class="tips">
 <div><b>Tuz en sonda</b>Tuz mayayla doğrudan temas ederse mayanın çalışmasını yavaşlatır; sona bırakınca gluten de daha rahat gelişir.</div>
 <div><b>Fırıncı yüzdesi</b>Su, tuz ve maya una göre hesaplanır: %62,5 hidrasyon, her 100 g una 62,5 g su demektir.</div>
 <div><b>Mutfak sıcaklığı</b>Maya miktarları ≈22 °C mutfak içindir; sıcak havada biraz azalt, soğukta biraz arttır.</div>
 <div><b>Maya türleri</b>Aktif kuru maya instantın 1,25 katı, yaş maya 3 katı alınır; uygulama bunu kendisi çevirir.</div>
 </div>
-</section>
-
-<section id="v-tar" role="tabpanel" hidden>
-<h1>Tarifler</h1>
-<p class="sub">Orijinal ölçüler kaynağında yazdığı gibi. "Bununla hesapla" dersen hesaplayıcı o tarifin oranlarına geçer; top sayın ve ağırlığın aynı kalır. Şef tarifleri basında ve tarif sitelerinde yayımlanan aktarımlardır.</p>
-<div id="rcs"></div>
+<p class="src" id="refs"></p>
 </section>
 
 </div></main>
 <div class="mbar" id="mbar" hidden></div>
+<div class="tbar" id="tbar" hidden role="status"><span id="tbl"></span><b id="tbt"></b><button type="button" id="tba"></button><button type="button" id="tbx">Kapat</button></div>
 
 <script>
 {
@@ -257,140 +318,185 @@ const fx=(v,d)=>v.toFixed(d).replace('.',',');
 const g=v=>v>=100?Math.round(v)+' g':v>=10?fx(v,1)+' g':fx(v,2)+' g';
 const pct=v=>String(+(+v).toFixed(2)).replace('.',',');
 const YN={'1':'İnstant maya','1.25':'Aktif kuru maya','3':'Yaş maya'};
-const GEN=["Suyun yaklaşık %90'ını kaba al, mayayı içinde erit (yaş mayayı ufala). Kalan %10 suyu ve tuzu bir kenarda beklet.",
- "Unu azar azar ekleyerek karıştır; un bitince kalan suyu da yavaş yavaş ver.",
- "Hamur toparlanıp pürüzsüzleşmeye başlayınca, yani yoğurmanın sonunda, tuzu ekle.",
- "Tuz tamamen dağılana kadar 5–8 dakika daha yoğur; hamur pürüzsüz ve hafif yapışkan olsun.",
- "Üstü kapalı 20–30 dakika dinlendir, ardından seçtiğin ağırlıkta böl ve gergin toplar yap.",
- "Seçtiğin fermantasyonu uygula. Buzdolabından çıkan toplar pişirmeden önce 2–3 saat oda sıcaklığında açılsın."];
 const R=[
  {id:'std',g:'d',n:'Standart %62,5',who:'Bu uygulamanın temel tarifi',h:62.5,s:2.8,salt:'Tuz en sonda',
-  m:'%62,5 hidrasyon: her 100 g una 62,5 g su. Ev fırınında kolay açılan, dengeli bir Napoliten hamuru.',st:GEN,
-  bake:'Fırını en yüksek ısıda (ev fırınında 250 °C civarı), varsa taş ya da çelikle birlikte iyice ısıt; pizza 7–10 dakikada pişer.'},
+  m:'%62,5 hidrasyon: her 100 g una 62,5 g su. Ev fırınında kolay açılan, dengeli bir Napoliten hamuru.',
+  st:["Suyun yaklaşık %90'ını ({Wa*.9}) kaba al, {Ye} {yn} içinde erit (yaş mayayı ufala). Kalan {Wa*.1} suyu ve {Sa} tuzu bir kenarda beklet.",
+   "{Fl} unu azar azar ekleyerek karıştır; un bitince kalan suyu da yavaş yavaş ver.",
+   "Hamur toparlanıp pürüzsüzleşmeye başlayınca, yani yoğurmanın sonunda, tuzu ({Sa}) ekle.",
+   "Tuz tamamen dağılana kadar 5–8 dakika daha yoğur; hamur pürüzsüz ve hafif yapışkan olsun.",
+   "Kabın ağzını kapat ve aşağıdaki katlama planını uygula (30 dakika arayla 3 set).",
+   "{n} parçaya böl ({w} g), gergin toplar yap ve seçtiğin fermantasyonu uygula.",
+   "Buzdolabından çıkan toplar pişirmeden önce 2–3 saat oda sıcaklığında açılsın."],
+  fold:{k:3,gap:30,t:'sf',src:0,when:'Tuz eklenip yoğurma bittikten sonra, toplu mayalanmanın ilk 1,5 saatinde.'}},
  {id:'danilo',g:'d',n:'Danilo Zanna',who:'İtalyan şef, MasterChef Türkiye jürisi',h:76,s:3,f:2,ex:{oil:12,sug:2},salt:'Tuz en sonda',
   ing:['500 g un','380 g su','10 g yaş maya','15 g tuz','60 ml zeytinyağı','10 g şeker'],
   m:'Mayayı soğuk suda biraz bal ya da şekerle eritir, unu azar azar ekler, suyu yavaş yavaş verir; tuzu hamur toparlandıktan sonra, en sonda ekler.',
-  st:['Mayayı soğuk suda erit, çok az bal ekle ve kısa bir süre beklet.','Unu ekleyip karıştırmaya başla.',
-   'Suyu bir anda değil, azar azar ekle. Şefin püf noktası bu: hamurun dokusunu bu aşama belirler.',
-   'Un ve su yedikten sonra tuzu en son, çok az miktarda ekle. Hamur önce cıvık görünür, yoğurdukça toparlanır.',
+  st:['{Ye} {yn} soğuk suda erit, çok az bal ya da şeker ({sug}) ekle ve kısa bir süre beklet.','{Fl} unu ekleyip karıştırmaya başla.',
+   'Suyu ({Wa}) bir anda değil, azar azar ekle. Şefin püf noktası bu: hamurun dokusunu bu aşama belirler.',
+   'Un ve su yedikten sonra tuzu ({Sa}) en son ekle. Hamur önce cıvık görünür, yoğurdukça toparlanır. Zeytinyağını ({oil}) bu sırada yedir.',
    'Kapaklı bir kapta ya da üstüne birkaç delik açılmış streç film altında 2 saat mayalandır.',
    'Ellerini hafifçe yağlayıp hamuru tezgâhta tekrar yoğur; hamur hafif yumuşak, akışkan kalmalı.',
-   'Tepsiye al ve 30 dakika daha dinlendir.','Tezgâhı ve hamuru hafifçe unla, elle aç ve tepsiye yerleştir.'],
+   '{n} parçaya böl ({w} g), tepsiye al ve 30 dakika daha dinlendir.','Tezgâhı ve hamuru hafifçe unla, elle aç ve tepsiye yerleştir.'],
   bake:'Kaynağa göre pizza yaklaşık 10 dakikada pişiyor; fırın derecesi verilmemiş. Sos için salça değil, ezilmiş ya da soyulmuş domates, tuz ve zeytinyağı kullanır.',
+  fold:{k:4,gap:20,t:'coil',src:0,when:'Şef katlama yapmıyor; %76 su çok yüksek olduğundan 2 saatlik mayalanmanın ilk 1,5 saatinde bobin katlama hamuru toparlar.'},
   src:[['Gurme Tarif (ölçüler)','https://www.gurmetarif.com/danilo-sefin-5-dakikada-yapilan-odun-firini-kivaminda-pizza-tarifi/'],['Akşam (yöntem)','https://www.aksam.com.tr/mor-papatya/danilo-zannanin-pizza-hamuru-tarifi-nefis-ve-kivaminda/haber-1251151']]},
- {id:'pepe',g:'d',n:'Franco Pepe',who:'Pepe in Grani, Caiazzo',h:62.5,s:2.75,f:0.625,salt:'Tuz başta, suyla',
+ {id:'pepe',g:'d',n:'Franco Pepe',who:'Pepe in Grani, Caiazzo',h:62.5,s:2.75,f:0.625,w:250,salt:'Tuz başta, suyla',
   ing:['800 g 00 un','500 ml su','5 g yaş maya','22 g tuz','15 g ekşi maya'],
   m:'Tam %62,5 hidrasyon. Küçük bir miktar ekşi maya ile yaş mayayı birlikte kullanır; 30 cm\'lik 6–7 top çıkar. Napoli geleneğine uyup tuzu en başta suda eritir.',
-  st:['Geniş bir kaba yaklaşık 100 g un koy, suyu ve tuzun tamamını ekle; tuz eriyene kadar elle karıştır.',
-   '300–350 g unu azar azar ekleyerek karıştırmaya devam et.','Yaş mayayı ufalayarak ekle, ardından ekşi mayayı ekle.',
-   'Kalan unu da azar azar elle yedir.','Hafif unlanmış tezgâhta, parmaklarına yapışmayana kadar yaklaşık 15 dakika yoğur.',
-   'Hamuru kaba geri koy, oda sıcaklığında 4–5 saat dinlendir.','240–260 g\'lık parçalara böl, top yap ve 2 saat daha dinlendir.'],
+  st:['Geniş bir kaba yaklaşık {Fl*.125} un koy, {Wa} suyu ve {Sa} tuzun tamamını ekle; tuz eriyene kadar elle karıştır.',
+   '{Fl*.4} unu azar azar ekleyerek karıştırmaya devam et.','{Ye} {yn} ufalayarak ekle, ardından {Fl*.019} ekşi mayayı ekle.',
+   'Kalan unu ({Fl*.475}) da azar azar elle yedir.','Hafif unlanmış tezgâhta, parmaklarına yapışmayana kadar yaklaşık 15 dakika yoğur.',
+   'Hamuru kaba geri koy, oda sıcaklığında 4–5 saat dinlendir.','{n} parçaya böl ({w} g; şef 240–260 g kullanır), top yap ve 2 saat daha dinlendir.'],
   bake:'Kaynakta pişirme adımı yok. Bu ölçüyle 30 cm\'lik 6–7 pizza çıkar.',
+  fold:{k:3,gap:30,t:'sf',src:0,when:'Kaynakta katlama yok. İstersen 4–5 saatlik dinlenmenin ilk 1,5 saatinde 3 set yap; hamur daha gergin ve düzgün kabarır.'},
   src:[['Young and Foodish','https://youngandfoodish.com/?p=20915']]},
- {id:'coccia',g:'d',n:'Enzo Coccia',who:'La Notizia, Napoli',h:61.5,s:2.77,f:0.185,salt:'Tuz başta, suyla',
+ {id:'coccia',g:'d',n:'Enzo Coccia',who:'La Notizia, Napoli',h:61.5,s:2.77,f:0.185,w:240,salt:'Tuz başta, suyla',
   ing:['1 l su','1600–1650 g un','3 g yaş (bira) maya','45 g deniz tuzu'],
   m:'Klasik Napoliten hamur: 22–25 °C oda sıcaklığında toplam 10–12 saat mayalanma. Tuzu en başta soğuk suda eritir.',
-  st:['Geniş, yuvarlak bir kaba 8–12 °C soğuk su koy, deniz tuzunu ekleyip karıştır.','Mayayı ve unun %30\'unu ekleyip karıştır.',
-   'Kalan unu yavaş yavaş ekleyerek yaklaşık 20 dakika yoğur; pürüzsüz, yumuşak ve yapışmayan tek bir kütle elde edene kadar.',
-   'Nemli bir bezle örtüp yaklaşık 6 saat mayalandır.','230–250 g\'lık yaklaşık 10 parçaya böl ve top yap.',
+  st:['Geniş, yuvarlak bir kaba {Wa} soğuk su (8–12 °C) koy, {Sa} deniz tuzunu ekleyip karıştır.','{Ye} {yn} ve unun %30\'unu ({Fl*.3}) ekleyip karıştır.',
+   'Kalan unu ({Fl*.7}) yavaş yavaş ekleyerek yaklaşık 20 dakika yoğur; pürüzsüz, yumuşak ve yapışmayan tek bir kütle elde edene kadar.',
+   'Nemli bir bezle örtüp yaklaşık 6 saat mayalandır.','{n} parçaya böl ({w} g; şef 230–250 g kullanır) ve top yap.',
    'Topları 22–25 °C\'de 6 saat daha beklet.','Açarken parmak uçlarınla havayı ortadan kenarlara doğru it, iki elinle çevirerek genişlet.'],
   bake:'Kaynakta pişirme adımı yok. Toplam mayalanma 22–25 °C\'de 10–12 saattir.',
+  fold:{k:2,gap:30,t:'sf',src:0,when:'Coccia 20 dakika yoğurduğu için katlama şart değil. İstersen 6 saatlik mayalanmanın başında 2 set yap.'},
   src:[['Italian Style magazine','https://italianstyle.ristorazioneitalianamagazine.it/enzo-coccia-23']]},
- {id:'sorbillo',g:'d',n:'Gino Sorbillo',who:'Pizzeria Sorbillo, Napoli · ev tarifi',h:70,s:1.67,f:0.33,salt:'Tuz en sonda',
+ {id:'sorbillo',g:'d',n:'Gino Sorbillo',who:'Pizzeria Sorbillo, Napoli · ev tarifi',h:70,s:1.67,f:0.33,w:250,salt:'Tuz en sonda',
   ing:['600 g 0 tipi un','420 g maden suyu (gazsız)','2 g yaş maya','10 g ince tuz'],
   m:'Evde yapım için verdiği tarif: en iyi un, doğal su, doğru kadar maya, olabildiğince az tuz. Pizzeria hamurunda 1,5 kg una 1 l su, 45 g tuz ve 1 g maya kullanır.',
-  st:['Mayayı oda sıcaklığındaki suda erit.','Unu azar azar, elle ekle. Hamur yapışkan olacak, bu normal.','Tuzu en son, mayadan uzak ekle.',
+  st:['{Ye} {yn} {Wa} oda sıcaklığındaki suda erit.','{Fl} unu azar azar, elle ekle. Hamur yapışkan olacak, bu normal.','Tuzu ({Sa}) en son, mayadan uzak ekle.',
    'Katlama: kaba değen kenarı kaldırıp ortaya bastır, bunu bütün çevre boyunca yap; 15 dakika dinlendir. Toplam 3 tur tekrarla.',
    'Mayalanma için iki yol: akşam yoğurup üstü kapalı olarak gece buzdolabında beklet ve sabah katlamalara devam et; ya da sabah yoğurup 8 saat ılık, cereyansız bir yerde (lambası açık, kapalı fırın) beklet.',
-   'Yaklaşık 250 g\'lık 4 parçaya böl; her birini düzleştir, kenarlarını ortaya katla, ters çevirip top yap.',
+   '{n} parçaya böl ({w} g); her birini düzleştir, kenarlarını ortaya katla, ters çevirip top yap.',
    'Nemli bir bez altında, iki katına çıkana kadar yaklaşık 2 saat beklet.','İrmikli tezgâhta ortadan kenara doğru iterek kenarı oluştur, sonra iki elinle aç.'],
-  bake:'Ev fırını: 220 °C\'de soslu hamuru en alt rafta 12 dakika pişir, mozzarellayı ekleyip üst rafta 5 dakika daha. Taşla: fırını taşla birlikte en yüksek ısıda 1 saat ısıt; soslu 3 dakika, mozzarellayla 2 dakika, sonra 1 dakika ızgara altında.',
+  bake:'Şefin ev fırını yöntemi: 220 °C\'de soslu hamuru en alt rafta 12 dakika pişir, mozzarellayı ekleyip üst rafta 5 dakika daha. Taşla: fırını taşla birlikte en yüksek ısıda 1 saat ısıt; soslu 3 dakika, mozzarellayla 2 dakika, sonra 1 dakika ızgara altında.',
+  fold:{k:3,gap:15,t:'sf',src:1,when:'Şefin kendi yöntemi: tuzu ekledikten hemen sonra, 15 dakika arayla 3 tur.'},
   src:[['Gustoblog (ev tarifi)','https://www.gustoblog.it/2025/04/04/pizza-sorbillo-la-ricetta-napoletana-a-casa-vostra'],['Panorama','https://www.panorama.it/panoramaditalia/napoli-la-doppia-pizza-di-gino-sorbillo']]},
  {id:'klasik',g:'b',n:'Klasik biga',who:'Standart İtalyan biga oranları',h:62.5,s:2.8,p:null,bw:45,by:1,fy:0,h1:'1. Biga · bir gün önce',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
-  m:'Biga, unun bir kısmının az su ve mayayla karıştırılıp uzun süre bekletildiği kuru bir ön mayadır. Hamur daha hafif ve aromalı, kenarlar daha kabarık olur. Biga oranını ve bekletmeyi sen seçersin.',
-  st:['Biga ununu geniş bir kaba al. Mayayı biga suyunda erit (instant maya ise doğrudan una karıştır).',
+  m:'Biga, unun bir kısmının az su ve mayayla karıştırılıp uzun süre bekletildiği kuru bir ön mayadır. Hamur daha hafif ve aromalı, kenarlar daha kabarık olur. Biga oranını ve bekletmeyi Hesapla sekmesinde seçersin.',
+  st:['Biga ununu ({Fb}) geniş bir kaba al. {Yb} {yn} biga suyunda ({Wb}) erit (instant maya ise doğrudan una karıştır).',
    'Suyu una ekle ve yalnızca 2–3 dakika karıştır, yoğurma. Biga pürüzsüz bir hamur değil, iri ve kuru topaklar hâlinde kalmalı.',
    'Kabın ağzını kapat ve seçtiğin sürede beklet. Hazır biga hacmi artmış, hafif ekşi ve alkol kokulu olur.',
-   'Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yaklaşık %80\'ini ekle ve bigayı elinle parçalayarak suda dağıt.',
-   'Ana hamurun ununu azar azar ekleyerek yoğur; hamur toparlanınca kalan suyu yavaş yavaş ver.',
-   'Yoğurmanın sonunda tuzu ekle ve tuz tamamen dağılana kadar 5–8 dakika daha yoğur.',
-   'Üstü kapalı 30 dakika dinlendir, sonra seçtiğin ağırlıkta böl ve gergin toplar yap.',
+   'Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yaklaşık %80\'ini ({Wm*.8}) ekle ve bigayı elinle parçalayarak suda dağıt.',
+   'Ana hamurun ununu ({Fm}) azar azar ekleyerek yoğur; hamur toparlanınca kalan suyu ({Wm*.2}) yavaş yavaş ver.',
+   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve tuz tamamen dağılana kadar 5–8 dakika daha yoğur.',
+   'Üstü kapalı dinlendir ve katlama planını uygula, sonra {n} parçaya böl ({w} g) ve gergin toplar yap.',
    'Toplar 22–24 °C\'de 3–4 saat, iki katına yakın kabarana kadar beklesin; sonra açıp pişir.'],
-  note:'Ana hamura ayrıca maya eklenmez; maya hamura bigayla girer. Biga oranları: biga ununa göre %45 su ve %1 yaş maya (ya da karşılığı kuru maya).'},
+  note:'Ana hamura ayrıca maya eklenmez; maya hamura bigayla girer. Biga oranları: biga ununa göre %45 su ve %1 yaş maya (ya da karşılığı kuru maya).',
+  fold:{k:3,gap:30,t:'sf',src:0,when:'Ana hamur yoğrulup tuz eklendikten sonra, toplara bölmeden önceki 1,5 saatte.'}},
  {id:'cont',g:'b',n:'%70 contemporanea',who:'Napoli usulü, çok kabarık kenar',h:70,s:2.8,p:50,bw:45,by:1,fy:0,h1:'1. Biga · bir gün önce',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
   m:'Yüksek hidrasyonlu "contemporanea": havalı, çok kabarık kenar. Standart biga oranlarıyla hazırlanmış tarif; güçlü un ister.',
-  st:['Mayayı biga suyunda erit, biga ununa ekle ve 2–3 dakika karıştır; iri, kuru topaklar hâlinde kalsın. Ağzı kapalı kapta 18 °C\'de 16–18 saat beklet.',
-   'Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yarısını ekleyip bigayı parçalayarak dağıt.',
-   'Ana hamurun ununu ekle ve hamur toparlanana kadar yoğur.',
-   'Kalan suyu birkaç seferde ekle; her seferinde önceki su tamamen emilince yenisini ver. Hamur her eklemede önce dağılır, sonra toparlanır.',
-   'En sonda tuzu ekle ve hamur pürüzsüz, parlak ve kabın kenarından ayrılır hâle gelene kadar yoğur.',
-   'Hamuru kapalı kapta 1 saat dinlendir; bu sürede 15–20 dakika arayla 2–3 kez kenarlarından kaldırıp ortaya katla.',
-   'Toplara böl ve gergin topla. Hamur yapışkandır; ellerini hafifçe ıslat.',
+  st:['{Yb} {yn} biga suyunda ({Wb}) erit, biga ununa ({Fb}) ekle ve 2–3 dakika karıştır; iri, kuru topaklar hâlinde kalsın. Ağzı kapalı kapta 18 °C\'de 16–18 saat beklet.',
+   'Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yarısını ({Wm*.5}) ekleyip bigayı parçalayarak dağıt.',
+   'Ana hamurun ununu ({Fm}) ekle ve hamur toparlanana kadar yoğur.',
+   'Kalan suyu ({Wm*.5}) birkaç seferde ekle; her seferinde önceki su tamamen emilince yenisini ver. Hamur her eklemede önce dağılır, sonra toparlanır.',
+   'En sonda tuzu ({Sa}) ekle ve hamur pürüzsüz, parlak ve kabın kenarından ayrılır hâle gelene kadar yoğur.',
+   'Hamuru kapalı kapta 1 saat dinlendir; bu sürede 20 dakika arayla 3 kez bobin katlama yap.',
+   '{n} parçaya böl ({w} g) ve gergin topla. Hamur yapışkandır; ellerini hafifçe ıslat.',
    'Toplar üstü kapalı 20–22 °C\'de 5–6 saat, belirgin şekilde kabarana kadar beklesin.',
-   'Kenara dokunmadan, havayı ortadan kenarlara iterek aç ve fırının en yüksek ısısında pişir.'],
-  note:'%70 hidrasyon için proteini yüksek (en az %12,5–13) güçlü un kullan; zayıf un bu suyu tutamaz. Hamur çok yapışkan gelirse son suyun bir kısmını ekleme.'},
+   'Kenara dokunmadan, havayı ortadan kenarlara iterek aç ve pişir.'],
+  note:'%70 hidrasyon için proteini yüksek (en az %12,5–13) güçlü un kullan; zayıf un bu suyu tutamaz. Hamur çok yapışkan gelirse son suyun bir kısmını ekleme.',
+  fold:{k:3,gap:20,t:'coil',src:1,when:'Tarifin kendi adımı: ana hamur yoğrulduktan sonraki 1 saatlik dinlenmede.'}},
  {id:'soguk',g:'b',n:'48 saat · biga + buzdolabı',who:'Üç güne yayılan soğuk mayalanma',h:62.5,s:2.8,p:50,bw:45,by:1,fy:0,h1:'1. Gün · biga',h2:'2. Gün · ana hamur',salt:'Tuz en sonda',
   m:'1. gün biga, 2. gün hamur ve buzdolabı, 3. gün pişirme. Soğuk mayalanma aromayı derinleştirir ve pişirme saatini esnek bırakır.',
-  st:['1. gün akşam: mayayı biga suyunda erit, biga ununa ekle ve 2–3 dakika karıştır; topaklı ve kuru kalsın. Ağzı kapalı kapta 18 °C\'de 16–18 saat beklet.',
-   '2. gün öğlen: bigayı suyun %80\'inde parçalayarak dağıt, kalan unu ekleyip yoğur, kalan suyu yavaş yavaş ver.',
-   'Yoğurmanın sonunda tuzu ekle ve 5–8 dakika daha yoğur.','Hamuru oda sıcaklığında 1 saat dinlendir.',
-   'Toplara böl, gergin topla ve hafif yağlanmış, kapaklı kaplara koy.','Topları hemen buzdolabına (4 °C) al ve 24 saat beklet.',
+  st:['1. gün akşam: {Yb} {yn} biga suyunda ({Wb}) erit, biga ununa ({Fb}) ekle ve 2–3 dakika karıştır; topaklı ve kuru kalsın. Ağzı kapalı kapta 18 °C\'de 16–18 saat beklet.',
+   '2. gün öğlen: bigayı {Wm*.8} suda parçalayarak dağıt, kalan unu ({Fm}) ekleyip yoğur, kalan suyu ({Wm*.2}) yavaş yavaş ver.',
+   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve 5–8 dakika daha yoğur.','Hamuru oda sıcaklığında 1 saat dinlendir; bu sürede 30 dakika arayla 2 set katla.',
+   '{n} parçaya böl ({w} g), gergin topla ve hafif yağlanmış, kapaklı kaplara koy.','Topları hemen buzdolabına (4 °C) al ve 24 saat beklet.',
    '3. gün: pişirmeden 3–4 saat önce topları buzdolabından çıkar; kapağı kapalı, oda sıcaklığına gelip yumuşayana kadar beklet.','Aç ve pişir.'],
-  note:'Toplar buzdolabında 36 saate kadar bekleyebilir. Buzdolabından çıkan toplar ısınmadan açmaya çalışma; hamur yırtılır.'},
- {id:'esp',g:'b',n:'Davide Esposito · 48 saat biga',who:'Pizzaiolo, "Pizza Napoletana DOC"',h:66,s:3.3,p:50,bw:34,by:1,fy:0.014,h1:'1. Biga · 48 saat',h2:'2. Ana hamur',salt:'Tuz en sonda',
+  note:'Toplar buzdolabında 36 saate kadar bekleyebilir. Buzdolabından çıkan toplar ısınmadan açmaya çalışma; hamur yırtılır.',
+  fold:{k:2,gap:30,t:'sf',src:1,when:'Tarifin kendi adımı: 2. gün, hamur yoğrulduktan sonraki 1 saatlik dinlenmede.'}},
+ {id:'esp',g:'b',n:'Davide Esposito · 48 saat biga',who:'Pizzaiolo, "Pizza Napoletana DOC"',h:66,s:3.3,p:50,bw:34,by:1,fy:0.014,w:250,h1:'1. Biga · 48 saat',h2:'2. Ana hamur',salt:'Tuz en sonda',
   m:'48 saatlik çok kuru biga (%34 su), %66 hidrasyon, %3,3 tuz; toplam yaklaşık 4 gün. Kaynak tuzun ne zaman ekleneceğini yazmıyor; burada tuz en sonda.',
-  st:['Biga ununu, yaklaşık 20 °C suyu ve yaş mayayı 8 dakika karıştır. Biga ununa göre %34 su ve %1 maya kullanılır; çok kuru bir biga olur.',
+  st:['Biga ununu ({Fb}), {Wb} su (yaklaşık 20 °C) ve {Yb} {yn} 8 dakika karıştır. Çok kuru bir biga olur.',
    'Bigayı 24 saat buzdolabında (5 °C), ardından 24 saat 18 °C\'de beklet.',
-   'Ana hamur: bigayı kalan un, yaklaşık 14–15 °C soğuk su ve çok az maya ile 8 dakika yoğur; hedef hamur sıcaklığı 18 °C. Tuzu yoğurmanın sonunda ekle.',
-   'Hamuru toplu hâlde 18 °C\'de 24 saat, ardından 3 saat buzdolabında beklet.','250 g\'lık toplara böl.','Toplar 18 °C\'de 24 saat mayalansın, sonra açıp pişir.'],
+   'Ana hamur: bigayı kalan unla ({Fm}), {Wm} soğuk suyla (14–15 °C) ve {Yf} mayayla 8 dakika yoğur; hedef hamur sıcaklığı 18 °C. Tuzu ({Sa}) yoğurmanın sonunda ekle.',
+   'Hamuru toplu hâlde 18 °C\'de 24 saat, ardından 3 saat buzdolabında beklet.','{n} parçaya böl ({w} g).','Toplar 18 °C\'de 24 saat mayalansın, sonra açıp pişir.'],
   note:'Şef biga için güçlü bir un (W 410 civarı, yaklaşık %15 protein), ana hamur için W 360 civarı un öneriyor. Kaynakta pişirme sıcaklığı ve süresi yok. Orijinal ölçü 10 top × 250 g içindir.',
+  fold:{k:2,gap:30,t:'sf',src:0,when:'Kaynakta katlama yok. İstersen ana hamuru yoğurduktan sonra, 24 saatlik toplu mayalanmanın başında 2 set yap.'},
   src:[['Pizza Napoletana DOC','https://www.pizzanapoletanadoc.it/ricetta-della-pizza-napoletana-doc-con-biga/']]}
 ];
+const HOW={
+ sf:['Germe ve katlama','Elini ıslat. Hamurun bir kenarını alttan tut, kopmadan yukarı doğru ger ve hamurun üstüne, ortaya katla. Kabı çeyrek tur çevir ve tekrarla. 4 katlama = 1 set. Sonunda hamuru ters çevirip düzgün tarafı üste getir.'],
+ coil:['Bobin (coil) katlama','Yüksek sulu hamurda daha nazik yöntem. İki elini ıslat, hamuru ortasından kaldır; uçlar sarkıp kendi altına kıvrılsın. Kabı çeyrek tur çevir ve tekrarla. 4 kaldırma = 1 set. Hamuru yırtma, sadece kaldır ve bırak.']};
+const OV={
+ stone:[
+  {t:'Ön ısıtma',c:'En yüksek derece · 250–275 °C',m:'Alt-üst ısıtma, fan kapalı · 45–60 dk',r:1,min:50,grill:0,d:'Taşı ya da çeliği üstten 2. rafa koy (üst rezistansa yaklaşık 15–18 cm) ve fırınla birlikte en az 45–60 dakika ısıt. Taş, fırın göstergesi ısındı dese de daha geç ısınır.'},
+  {t:'Izgarayı aç',c:'Izgara (grill) en yüksek',m:'Pizzayı atmadan 5 dakika önce',r:1,min:5,grill:1,d:'Pizzayı atmadan 5 dakika önce ızgarayı aç; taşın yüzeyi daha da ısınır, kenarlar daha hızlı kabarır.'},
+  {t:'Pişirme',c:'250–275 °C + ızgara',m:'5–7 dakika',r:1,min:6,grill:1,pz:1,d:'Pizzayı küreğe irmik serperek taşın üstüne tek hamlede kaydır. Yarısında kürekle 180° çevir ki her yanı eşit kızarsın.'},
+  {t:'Son kızartma',c:'Izgara',m:'1–2 dakika, gözünü ayırma',r:0,min:1,grill:1,pz:1,d:'Kenarlar benekli kızarmadıysa pizzayı en üst rafa yaklaştır ya da 1–2 dakika daha ızgara altında tut. Çok çabuk yanar; kapağın önünden ayrılma.'}],
+ tray:[
+  {t:'Ön ısıtma',c:'En yüksek derece · 250 °C',m:'Alt-üst ısıtma, fan kapalı · 30 dk',r:3,min:30,grill:0,d:'Kalın bir tepsiyi ters çevirip en alt rafa koy ve fırınla birlikte 30 dakika ısıt. Ters tepsi, taş gibi tabanı alttan hızla pişirir.'},
+  {t:'1. aşama: taban',c:'250 °C · en alt raf',m:'Sadece sos ve zeytinyağıyla · 5–6 dk',r:3,min:6,grill:0,pz:1,d:'Pizzayı yağlı kâğıt ya da irmik üstünde sıcak tepsiye kaydır. Peynirsiz, sadece sosla en alt rafta pişir; taban bu aşamada çıtırlaşır.'},
+  {t:'2. aşama: peynir',c:'250 °C · orta-üst raf',m:'Mozzarellayı ekle · 4–6 dk',r:1,min:5,grill:0,pz:1,d:'Mozzarellayı ve diğer malzemeyi ekle, tepsiyi orta-üst rafa al. Peynir eriyip kenarlar altın rengi olana kadar pişir.'},
+  {t:'Bitiş',c:'Izgara (isteğe bağlı)',m:'1 dakika',r:1,min:1,grill:1,pz:1,d:'Kenarlar soluk kaldıysa son 1 dakika ızgarayı aç. Çıkınca tel ızgarada 1 dakika beklet.'}]};
+const CRISP=[
+ ['Uzun ön ısıtma','Taş ya da çelikle en az 45–60 dakika, tepsiyle 30 dakika. Taban, sıcak yüzeye değdiği ilk saniyelerde çıtırlaşır.'],
+ ['Fan kapalı, alt-üst ısıtma','Fan üstü kurutur ama tabanı yeterince ısıtmaz. Fanlı pişireceksen dereceyi 10–20 °C düşür.'],
+ ['Tabana irmik','Küreğe ve tabana un yerine irmik serp: hem kaydırması kolaylaşır hem taban çıtır olur.'],
+ ['Sos ince ve koyu','Domates sosunu ince sür; sulu sosu süzgeçte birkaç dakika beklet. Fazla sos tabanı ıslatır.'],
+ ['Mozzarellayı kurut','Az nemli (pizza) mozzarella kullan. Taze mozzarellayı dilimle, kâğıt havluya ya da süzgece alıp 30 dakika suyunu çektir.'],
+ ['Önce taban, sonra peynir','Tepside pişiriyorsan önce sadece sosla alt rafta, peyniri sonra ekle. Sorbillo da evde böyle pişiriyor.'],
+ ['Az malzeme','Malzeme arttıkça buhar artar. Mantar, biber gibi sulu sebzeleri önceden kısa sotele.'],
+ ['Elle aç, oklava yok','Hamuru ortadan kenara parmaklarınla it; oklava havayı kaçırır, kenar kabarmaz. Direnç gösterirse 5 dakika dinlendir.'],
+ ['Hidrasyonu seç','Daha çıtır ve ince taban için %60–63 su; %68 ve üstü daha yumuşak, havalı ve kabarık kenar verir.'],
+ ['Tel ızgarada dinlendir','Pişen pizzayı tahtaya değil tel ızgaraya al; altta biriken buhar tabanı yumuşatır.']];
+const REFS=[['Baking Steel: ev fırınında sıcaklık','https://bakingsteel.com/blogs/recipes/what-temperature-to-bake-pizza'],['King Arthur: ev fırını pizza fırınına','https://www.kingarthurbaking.com/blog/2021/10/04/how-to-turn-any-home-oven-into-a-pizza-oven'],['Breville: çıtır pizza tabanı','https://www.breville.com/us/en/blog/cooking/how-to-make-crispy-pizza-crust.html'],['Yemek.com: pizza kaç derecede pişer','https://yemek.com/pizza-kac-derecede-piser/'],['The Daily Meal: irmik','https://www.thedailymeal.com/1385845/easy-crispy-pizza-crust-semolina-flour-tip'],['King Arthur: bobin katlama','https://www.kingarthurbaking.com/bread-book/coil-fold'],['Germe-katlama ve bobin katlama','https://doughformula.pages.dev/techniques/stretch-folds-vs-coil-folds/'],['America\'s Test Kitchen: hamur açma','https://www.americastestkitchen.com/articles/6171-6-tips-for-stretching-pizza-dough']];
+
 const byId=id=>R.find(r=>r.id===id)||R[0];
 const radio=n=>document.querySelector(`input[name="${n}"]:checked`)?.value;
 const setRadio=(n,v)=>{const e=document.querySelector(`input[name="${n}"][value="${v}"]`);if(e)e.checked=true};
+const num=(id,d)=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:d};
 
-// tarif seçici
 const chip=r=>`<label class="chip"><input type="radio" name="r" id="r-${r.id}" value="${r.id}"${r.id==='std'?' checked':''}><span>${esc(r.n)}</span></label>`;
 $('pick').innerHTML=`<div class="grp">Doğrudan hamur</div><div class="chips">${R.filter(r=>r.g==='d').map(chip).join('')}</div>
 <div class="grp">Bigalı (ön mayalı)</div><div class="chips">${R.filter(r=>r.g==='b').map(chip).join('')}</div>`;
 const presets=[[230,'Küçük'],[250,'Napoliten'],[280,'NY usulü'],[350,'Büyük']];
 $('wp').innerHTML=presets.map(([w,t])=>`<button type="button" data-w="${w}">${w} g · ${t}</button>`).join('');
 
-// durum kaydı
-const KEY='pizza-hamuru-v2';let S={done:{}};
+const KEY='pizza-hamuru-v2';let S={done:{},view:'tar',stage:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 if(S.v){for(const k of['n','w','h','s','y','bp','bf'])if(S.v[k]!=null)$(k).value=S.v[k];
- for(const k of['r','yt','fm'])if(S.v[k])setRadio(k,S.v[k])}
+ for(const k of['r','yt','fm','ov'])if(S.v[k])setRadio(k,S.v[k])}
 
 const cur=()=>byId(radio('r'));
-const applyR=r=>{$('h').value=r.h;$('s').value=r.s;
+const applyR=r=>{$('h').value=r.h;$('s').value=r.s;if(r.w)$('w').value=r.w;
  if(r.g==='d'){if(r.f){setRadio('yt','3');setRadio('fm','c');$('y').value=+(r.f/3).toFixed(4)}else{setRadio('yt','1');setRadio('fm','0.2')}}};
 
+// genel hesap: h,s,yi oran (0–1), ym maya çarpanı, p biga oranı
+function calcR(r,n,w,h,s,ym,yi,p){
+ const T=n*w;
+ if(r.g==='d'){const Y=yi*ym,F=T/(1+h+s+Y);return{T,F,Fl:F,Wa:F*h,Sa:F*s,Ye:F*Y,Yp:Y}}
+ const by=r.by/100/3*ym,fy=r.fy/100/3*ym,F=T/(1+h+s+p*by+(1-p)*fy),Fb=F*p,Wb=Fb*r.bw/100,Yb=Fb*by,Yf=(F-Fb)*fy;
+ return{T,F,Fl:F,Wa:F*h,Sa:F*s,Ye:Yb+Yf,Yp:(Yb+Yf)/F,Fb,Wb,Yb,Yf,Fm:F-Fb,Wm:F*h-Wb};
+}
 function model(){
- const r=cur(),n=Math.max(1,Math.round(+$('n').value||1)),w=+$('w').value,T=n*w;
- const h=+$('h').value/100,s=+$('s').value/100,ym=+radio('yt'),yn=YN[radio('yt')];
- const m={r,n,w,T,h,s,yn};
+ const r=cur(),n=Math.max(1,Math.round(num('n',4))),w=Math.max(1,num('w',250));
+ const h=num('h',62.5)/100,s=num('s',2.8)/100,yk=radio('yt'),ym=+yk,fm=radio('fm');
+ const yi=(fm==='c'?num('y',0.2):+fm)/100,p=(r.p??+$('bp').value)/100;
+ const m=Object.assign({r,n,w,h,s,yn:YN[yk],fm},calcR(r,n,w,h,s,ym,yi,p));
  if(r.g==='d'){
-  const fm=radio('fm'),Y=(fm==='c'?+$('y').value||0:+fm)/100*ym,F=T/(1+h+s+Y);
-  Object.assign(m,{F,Fl:F,Wa:F*h,Sa:F*s,Ye:F*Y,Yp:Y});
-  m.list=[[null,[['Un',F],['Su',F*h],[yn,F*Y],['Tuz',F*s]]]];
-  m.ex=r.ex?[['Zeytinyağı',Math.round(F*r.ex.oil/100)+' ml'],['Şeker',g(F*r.ex.sug/100)]]:[];
+  m.list=[[null,[['Un',m.Fl],['Su',m.Wa],[m.yn,m.Ye],['Tuz',m.Sa]]]];
+  if(r.ex){m.oil=m.F*r.ex.oil/100;m.sug=m.F*r.ex.sug/100}
+  m.ex=r.ex?[['Zeytinyağı',Math.round(m.oil)+' ml'],['Şeker',g(m.sug)]]:[];
  }else{
-  const p=(r.p??+$('bp').value)/100,by=r.by/100/3*ym,fy=r.fy/100/3*ym;
-  const F=T/(1+h+s+p*by+(1-p)*fy),Fb=F*p,Wb=Fb*r.bw/100,Yb=Fb*by,Yf=(F-Fb)*fy;
-  Object.assign(m,{F,p,Fl:F,Wa:F*h,Sa:F*s,Ye:Yb+Yf,Yp:(Yb+Yf)/F});
-  m.list=[[r.h1+(r.id==='klasik'?' · '+$('bf').selectedOptions[0].text:''),[['Un',Fb],['Su',Wb],[yn,Yb]]],
-   [r.h2,[['Biga (hepsi)',Fb+Wb+Yb],['Un',F-Fb],['Su',F*h-Wb],[yn+' (çok az)',Yf],['Tuz (en sonda)',F*s]].filter(x=>x[1]>.005)]];
+  m.p=p;
+  m.list=[[r.h1+(r.id==='klasik'?' · '+$('bf').selectedOptions[0].text:''),[['Un',m.Fb],['Su',m.Wb],[m.yn,m.Yb]]],
+   [r.h2,[['Biga (hepsi)',m.Fb+m.Wb+m.Yb],['Un',m.Fm],['Su',m.Wm],[m.yn+' (çok az)',m.Yf],['Tuz (en sonda)',m.Sa]].filter(x=>x[1]>.005)]];
   m.ex=[];
  }
  return m;
 }
+// adımlardaki {Fl}, {Wa*.9} gibi yerleri gramajla doldurur
+const tpl=(t,m,html)=>t.replace(/\{(\w+)(?:\*([\d.]+))?\}/g,(_,k,x)=>{
+ let v;if(k==='yn')v=m.yn.toLowerCase();else if(k==='n'||k==='w')v=String(Math.round(m[k]));
+ else if(k==='oil')v=Math.round(m.oil||0)+' ml';else v=g((m[k]||0)*(x?+x:1));
+ return html?`<b>${esc(v)}</b>`:v});
 
 function tray(n,w,h){
  const k=Math.min(n,12),rows=k>6?2:1,cols=Math.ceil(k/rows),cw=400/cols,ch=134/rows;
- const r=Math.min(cw,ch)/2*.86*(.55+.45*Math.cbrt(w/500)),ry=r*Math.max(.6,Math.min(.92,1-(h-.55)*1.3));
+ const r=Math.min(cw,ch)/2*.86*(.55+.45*Math.cbrt(Math.min(w,700)/500)),ry=r*Math.max(.6,Math.min(.92,1-(h-.55)*1.3));
  let o='<defs><radialGradient id="dg" cx=".38" cy=".3" r=".8"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9cf9c"/></radialGradient></defs>';
  o+='<rect x="2" y="110" width="396" height="36" rx="18" fill="rgb(0 0 0/.16)"/>';
  for(let i=0;i<k;i++){const row=Math.floor(i/cols),inRow=row?k-cols:Math.min(k,cols),c=i-row*cols,x=(400-inRow*cw)/2+cw*(c+.5),y=(rows===1?120:row?128:84)-ry;
@@ -398,70 +504,118 @@ function tray(n,w,h){
  if(n>k)o+=`<text x="396" y="20" text-anchor="end" fill="#fff" font-size="16" font-weight="700">+${n-k} top daha</text>`;
  return o;
 }
+const hm=min=>`${Math.floor(min/60)}:${String(min%60).padStart(2,'0')}`;
 
-let M,txt='';
+function oven(){
+ const L=OV[radio('ov')||'stone'],i=Math.min(S.stage|0,L.length-1),st=L[i];
+ $('stg').innerHTML=L.map((x,j)=>`<button type="button" data-st="${j}" class="${j===i?'on':''}" aria-pressed="${j===i}"><i>${j+1}</i><span><b>${esc(x.t)}</b><small>${esc(x.c)} · ${esc(x.m)}</small></span></button>`).join('');
+ const ry=[52,98,144,190];let o='<rect x="10" y="10" width="300" height="230" rx="18" fill="var(--sand)" stroke="var(--line)" stroke-width="3"/>';
+ o+=`<path d="M40 30 l15 8 l15 -8 l15 8 l15 -8 l15 8 l15 -8 l15 8 l15 -8 l15 8 l15 -8 l15 8 l15 -8 l15 8 l15 -8" fill="none" stroke="${st.grill?'#e5452f':'var(--mut)'}" stroke-width="${st.grill?5:3}" stroke-linecap="round"/>`;
+ if(st.grill)o+='<path d="M60 44 v10 M120 44 v10 M180 44 v10 M240 44 v10" stroke="#e5452f" stroke-width="3" stroke-linecap="round" opacity=".7"/>';
+ o+='<path d="M40 222 h240" stroke="#e5452f" stroke-width="4" stroke-linecap="round" opacity=".55"/>';
+ ry.forEach((y,j)=>{const on=j===st.r;o+=`<path d="M24 ${y} h272" stroke="${on?'var(--acc)':'var(--line)'}" stroke-width="${on?5:3}" stroke-linecap="round"/><text x="300" y="${y-6}" text-anchor="end" font-size="12" font-weight="700" fill="${on?'var(--accd)':'var(--mut)'}">${j+1}. raf</text>`});
+ const y=ry[st.r];o+=`<rect x="70" y="${y-9}" width="180" height="8" rx="3" fill="${radio('ov')==='tray'?'#8a8a8a':'#5b4a42'}"/>`;
+ if(st.pz)o+=`<ellipse cx="160" cy="${y-14}" rx="70" ry="8" fill="#e9c27e"/><ellipse cx="160" cy="${y-15}" rx="58" ry="5.5" fill="#c4452d"/><circle cx="140" cy="${y-16}" r="4" fill="#fff8ec"/><circle cx="176" cy="${y-15}" r="4" fill="#fff8ec"/>`;
+ o+=`<text x="24" y="${st.r===3?178:236}" font-size="13" font-weight="800" fill="var(--accd)">${esc(st.c)}</text>`;
+ $('ovsvg').innerHTML=o;
+ $('sd').innerHTML=`<div class="kv">${esc(st.t)} <span>${esc(st.m)}</span></div><div>${esc(st.d)}</div><div class="big"><button type="button" class="btn" data-tm="${st.min}" data-tl="${esc(st.t)}">${st.min} dk zamanlayıcı başlat</button></div>`;
+}
+
+let txt='';
 function render(){
- const m=M=model(),r=m.r,bigA=r.g==='b';
- $('wo').textContent=m.w+' g';$('ho').textContent='%'+pct(m.h*100);$('so').textContent='%'+pct(m.s*100);
+ const m=model(),r=m.r,bigA=r.g==='b',fm=m.fm;
  $('hh').textContent=`Her 100 g una ${pct(m.h*100)} g su`;
  document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',+b.dataset.w===m.w));
- const fm=radio('fm');$('fmw').hidden=bigA;$('yw').hidden=bigA||fm!=='c';$('bgw').hidden=r.id!=='klasik';
- const changed=Math.abs(m.h*100-r.h)>.01||Math.abs(m.s*100-r.s)>.001||(!bigA&&(r.f?(fm!=='c'||radio('yt')!=='3'||Math.abs(+$('y').value-r.f/3)>.0005):false));
+ $('fmw').hidden=bigA;$('yw').hidden=bigA||fm!=='c';$('bgw').hidden=r.id!=='klasik';
+ const changed=Math.abs(m.h*100-r.h)>.01||Math.abs(m.s*100-r.s)>.001||(!bigA&&r.f&&(fm!=='c'||radio('yt')!=='3'||Math.abs(num('y',0)-r.f/3)>.0005));
  $('mod').hidden=!changed;$('modt').textContent=`${r.n} tarifinden değiştirildi`;
  $('tray').innerHTML=tray(m.n,m.w,m.h);
- $('tl').textContent=`${m.n} top × ${m.w} g`;$('tot').textContent=g(m.T);
+ $('tl').textContent=`${m.n} top × ${pct(m.w)} g`;$('tot').textContent=g(m.T);
  const saltWhen=r.salt.startsWith('Tuz başta')?'başta, suyla':'en sonda';
  const it=[['Un',m.Fl,'--fl','%100'],['Su',m.Wa,'--wa','%'+pct(m.h*100)],['Tuz',m.Sa,'--sa','%'+pct(m.s*100)+' · '+saltWhen],[m.yn,m.Ye,'--ye','%'+pct(m.Yp*100)]];
  $('ings').innerHTML=it.map(([k,v,c,p])=>`<div class="ing" style="--c:var(${c})"><span><i></i>${esc(k)}</span><b>${g(v)}</b><small>${esc(p)}</small></div>`).join('');
  $('bar').innerHTML=it.map(([k,v,c])=>`<div style="width:${v/m.T*100}%;background:var(${c})" title="${esc(k)}"></div>`).join('');
- $('phs').innerHTML=bigA?`<div class="ph">${m.list.map(([t,rows])=>`<div><h3>${esc(t)}</h3><ul>${rows.map(([k,v])=>`<li><span>${esc(k)}</span><b>${g(v)}</b></li>`).join('')}</ul></div>`).join('')}</div>`:'';
+ const lst=rows=>`<ul>${rows.map(([k,v])=>`<li><span>${esc(k)}</span><b>${g(v)}</b></li>`).join('')}</ul>`;
+ $('phs').innerHTML=bigA?`<div class="ph">${m.list.map(([t,rows])=>`<div><h3>${esc(t)}</h3>${lst(rows)}</div>`).join('')}</div>`:'';
  $('ex').textContent=m.ex.length?'Ayrıca: '+m.ex.map(([k,v])=>k+' '+v).join(', '):'';
  $('per').textContent=`Bir topta: ${g(m.Fl/m.n)} un · ${g(m.Wa/m.n)} su · ${g(m.Sa/m.n)} tuz · ${g(m.Ye/m.n)} maya`;
  $('mbar').innerHTML=it.map(([k,v])=>`<div>${esc(k.split(' ')[0])}<b>${g(v)}</b></div>`).join('');
  // yapılış
  $('yn').textContent=r.n;$('ysalt').textContent=r.salt;$('ym').textContent=r.m;
- $('yl').innerHTML=`<h3>${m.n} top × ${m.w} g · %${pct(m.h*100)} su</h3>`+m.list.map(([t,rows])=>(t?`<h3>${esc(t)}</h3>`:'')+`<ul>${rows.map(([k,v])=>`<li><span>${esc(k)}</span><b>${g(v)}</b></li>`).join('')}</ul>`).join('')+(m.ex.length?`<ul>${m.ex.map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('')}</ul>`:'');
+ $('yl').innerHTML=`<h3>${m.n} top × ${pct(m.w)} g · %${pct(m.h*100)} su</h3>`+m.list.map(([t,rows])=>(t?`<h3>${esc(t)}</h3>`:'')+lst(rows)).join('')+(m.ex.length?`<ul>${m.ex.map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('')}</ul>`:'');
  const d=S.done[r.id]||[];
- $('st').innerHTML=r.st.map((x,i)=>`<li class="${/tuz\S*\s[^.]*\bekle/i.test(x)?'salt':''}"><label><input type="checkbox" data-i="${i}"${d.includes(i)?' checked':''}><span>${esc(x)}</span></label></li>`).join('');
- $('bake').innerHTML=r.bake?`<b>Pişirme:</b> ${esc(r.bake)}`:'';
+ $('st').innerHTML=r.st.map((x,i)=>{const plain=tpl(x,m);return `<li class="${/tuz\S*\s[^.]*\bekle/i.test(plain)?'salt':''}"><label><input type="checkbox" data-i="${i}"${d.includes(i)?' checked':''}><span>${tpl(esc(x),m,1)}</span></label></li>`}).join('');
  $('yno').innerHTML=(r.note?esc(r.note)+' ':'')+(r.src?'Kaynak: '+r.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · '):'');
  prog();
- document.querySelectorAll('.rcard').forEach(c=>c.classList.toggle('on',c.dataset.id===r.id));
+ // katlama
+ const F=r.fold,hw=HOW[F.t];
+ $('fsub').textContent=F.when;
+ $('fh').textContent=`${F.k} set ${hw[0].toLowerCase()} · ${F.gap} dakika arayla`+(F.src?'':' (önerimiz)');
+ const rows=[[0,'Yoğurma biter: kabın ağzını kapat, hamur dinlensin.',0]];
+ for(let k=1;k<=F.k;k++)rows.push([k*F.gap,`${k}. set: 4 ${F.t==='coil'?'kaldırma':'katlama'}. Hamur ${k===1?'gevşek ve yapışkan; nazik ol':k===F.k?'artık pürüzsüz ve gergin olmalı':'her sette biraz daha toparlanır'}.`,1]);
+ rows.push([F.k*F.gap+F.gap,'Pencere testi: misket kadar hamuru parmaklarınla ince bir zar gibi ger. Yırtılmadan ışık geçiriyorsa gluten hazır; yırtılıyorsa bir set daha yap.',0]);
+ rows.push([F.k*F.gap+F.gap,`Sonra tarifteki mayalanmaya devam et; toplara bölerken (${pct(m.w)} g) kenarları alta kıvırıp yüzeyi gerginleştir.`,0]);
+ $('ftl').innerHTML=rows.map(([t,x,f])=>`<li class="${f?'f':''}"><time>${hm(t)}</time><span>${esc(x)}</span></li>`).join('');
+ $('fhow').innerHTML=`<h3 style="margin-top:0">${esc(hw[0])} nasıl yapılır?</h3><p>${esc(hw[1])}</p>
+<h3>Ne zaman durmalı?</h3><p>Hamur gerilmeye direnç gösterip kopmaya başlarsa o seti bitir; gluten dinlenince sonraki sette yine esner. Her sette hamur daha pürüzsüz, daha az yapışkan olmalı.</p>
+<h3>Püf noktaları</h3><p>Elini un yerine suyla ıslat; un eklemek hidrasyonu bozar. Kabı kapalı tut ki yüzey kurumasın. Biga ya da yüksek sulu (%68+) hamurda bobin katlama daha nazik, %65'in altında germe-katlama yeterli. Toplara böldükten sonra hamur direnirse 15–20 dakika dinlendirip öyle topla; açarken direnirse birkaç dakika bekle.</p>`;
+ $('cbake').innerHTML=r.bake?`<b>${esc(r.n)} için kaynağın notu:</b> ${esc(r.bake)}`:'Fanlı fırında dereceyi 10–20 °C düşür. Fırın göstergesi gerçek ısıyı yansıtmayabilir; fırın termometresi işini kolaylaştırır.';
+ oven();
+ // tarif kartları
+ document.querySelectorAll('.rcard').forEach(c=>{c.classList.toggle('on',c.dataset.id===r.id);
+  const x=byId(c.dataset.id),q=x.g==='d'?calcR(x,m.n,m.w,x.h/100,x.s/100,x.f?3:1,x.f?x.f/300:.002,0):calcR(x,m.n,m.w,x.h/100,x.s/100,3,0,(x.p??50)/100);
+  c.querySelector('.mine').innerHTML=`${m.n} top × ${pct(m.w)} g için: <em>${g(q.Fl)}</em> un · <em>${g(q.Wa)}</em> su · <em>${g(q.Sa)}</em> tuz · <em>${g(q.Ye)}</em> ${x.f||x.g==='b'?'yaş':'instant'} maya`});
  // kopya metni
- txt=`Pizza hamuru — ${r.n}\n${m.n} top × ${m.w} g (toplam ${g(m.T)}), %${pct(m.h*100)} hidrasyon, %${pct(m.s*100)} tuz\n`+
+ txt=`Pizza hamuru — ${r.n}\n${m.n} top × ${pct(m.w)} g (toplam ${g(m.T)}), %${pct(m.h*100)} hidrasyon, %${pct(m.s*100)} tuz\n`+
   m.list.map(([t,rows])=>(t?`\n${t}:\n`:'\n')+rows.map(([k,v])=>`${k}: ${g(v)}`).join('\n')).join('\n')+
   (m.ex.length?'\n'+m.ex.map(([k,v])=>`${k}: ${v}`).join('\n'):'')+(bigA?'':`\nFermantasyon: ${fm==='c'?'kendi oranım':document.querySelector('input[name="fm"]:checked+span').innerText.replace('\n',' ')}`)+
-  `\n${r.salt}.\n\nYapılış:\n`+r.st.map((x,i)=>`${i+1}. ${x}`).join('\n');
- S.v={n:$('n').value,w:$('w').value,h:$('h').value,s:$('s').value,y:$('y').value,bp:$('bp').value,bf:$('bf').value,r:r.id,yt:radio('yt'),fm};save();
+  `\n${r.salt}.\n\nYapılış:\n`+r.st.map((x,i)=>`${i+1}. ${tpl(x,m)}`).join('\n')+
+  `\n\nKatlama: ${F.k} set, ${F.gap} dakika arayla (${hw[0].toLowerCase()}).`;
+ S.v={n:$('n').value,w:$('w').value,h:$('h').value,s:$('s').value,y:$('y').value,bp:$('bp').value,bf:$('bf').value,r:r.id,yt:radio('yt'),fm,ov:radio('ov')};save();
 }
 const prog=()=>{const b=[...$('st').querySelectorAll('input')],c=b.filter(x=>x.checked).length;
  $('pg').style.width=(b.length?c/b.length*100:0)+'%';$('pgt').textContent=`${c}/${b.length} adım`};
 
-// tarif kartları
 const card=r=>{const pills=[`Su %${pct(r.h)}`,`Tuz %${pct(r.s)}`];
  if(r.f)pills.push(`Yaş maya %${pct(r.f)}`);if(r.g==='b')pills.push(r.p?`Biga %${r.p}`:'Biga %30–100');
  return `<article class="card rcard" data-id="${r.id}"><h3>${esc(r.n)}</h3><div class="who">${esc(r.who)}</div>
 <div class="pills">${pills.map(p=>`<span>${esc(p)}</span>`).join('')}<span>${esc(r.salt)}</span></div>
-${r.ing?`<ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<p>${esc(r.m)}</p>
-${r.src?`<div class="src">${r.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div>`:''}
+${r.ing?`<ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<p>${esc(r.m)}</p><div class="mine"></div>
+${r.src?`<div class="src" style="margin:0">${r.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div>`:''}
 <button type="button" data-use="${r.id}">Bununla hesapla</button></article>`};
 $('rcs').innerHTML=`<div class="sect">Doğrudan hamur</div><div class="rc">${R.filter(r=>r.g==='d').map(card).join('')}</div>
 <div class="sect">Bigalı (ön mayalı)</div><div class="rc">${R.filter(r=>r.g==='b').map(card).join('')}</div>`;
+$('crisp').innerHTML=CRISP.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
+$('refs').innerHTML='Fırın, katlama ve çıtırlık bilgilerinin kaynakları: '+REFS.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ');
+
+// zamanlayıcı
+let T=null,iv=null;
+const beep=()=>{try{const a=new(window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=a.createOscillator(),v=a.createGain();o.frequency.value=880;v.gain.value=.2;o.connect(v);v.connect(a.destination);o.start(a.currentTime+t);o.stop(a.currentTime+t+.2)})}catch{}navigator.vibrate?.([200,100,200])};
+const tick=()=>{if(!T)return;const left=Math.max(0,Math.round((T.end-Date.now())/1000));
+ $('tbt').textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,'0')}`;
+ if(left===0&&!T.rung){T.rung=1;beep();$('tbar').classList.add('ring');$('tbl').textContent=T.doneL;$('tba').textContent=T.next?'Yaptım, sonraki':'Tamam'}};
+const startT=(label,min,doneL,next)=>{T={end:Date.now()+min*60000,doneL,next};$('tbar').hidden=false;$('tbar').classList.remove('ring');$('tbl').textContent=label;$('tba').textContent='Bitir';clearInterval(iv);iv=setInterval(tick,1000);tick()};
+const stopT=()=>{T=null;clearInterval(iv);$('tbar').hidden=true;$('tbar').classList.remove('ring')};
+const fold=k=>{const F=cur().fold;startT(`${k}. katlamaya kalan`,F.gap,`${k}. seti şimdi yap (4 ${F.t==='coil'?'kaldırma':'katlama'})`,k<F.k?()=>fold(k+1):()=>{startT('Pencere testine kalan',F.gap,'Katlamalar bitti · pencere testini yap',null)})};
+$('fgo').addEventListener('click',()=>fold(1));
+$('tba').addEventListener('click',()=>{if(T?.rung&&T.next){T.next()}else stopT()});
+$('tbx').addEventListener('click',stopT);
+$('sd').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b)startT(b.dataset.tl+' · kalan',+b.dataset.tm,b.dataset.tl+' bitti',null)});
+$('stg').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){S.stage=+b.dataset.st;save();oven()}});
+document.querySelectorAll('input[name="ov"]').forEach(x=>x.addEventListener('change',()=>{S.stage=0;render()}));
 
 // görünümler
-let view='calc';
-const show=v=>{view=v;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
- for(const x of['calc','yap','tar'])$('v-'+x).hidden=x!==v;scrollTo(0,0);bar()};
+const show=v=>{S.view=v;save();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
+ for(const x of['tar','calc','yap'])$('v-'+x).hidden=x!==v;scrollTo(0,0);bar()};
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
 $('go').addEventListener('click',()=>show('yap'));
 
-// olaylar
 $('pick').addEventListener('change',e=>{if(e.target.name==='r'){applyR(cur());render()}});
 $('f').addEventListener('input',render);
-$('f').addEventListener('change',render);
+$('f').addEventListener('change',e=>{const i=e.target;if(i.type==='number'){const v=num(i.id,NaN);if(!isFinite(v))i.value=i.defaultValue;else i.value=+Math.min(+i.max,Math.max(+i.min,v)).toFixed(3)}render()});
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.s){const i=$(b.dataset.s);i.value=Math.min(+i.max,Math.max(+i.min,(+i.value||0)+ +b.dataset.d))}
+ if(b.dataset.s){const i=$(b.dataset.s),d=+b.dataset.d;i.value=+Math.min(+i.max,Math.max(+i.min,num(b.dataset.s,0)+d)).toFixed(3)}
  if(b.dataset.w)$('w').value=b.dataset.w;
  if(b.id==='rst')applyR(cur());
  render()});
@@ -472,13 +626,13 @@ $('cp').addEventListener('click',async()=>{const b=$('cp');
  try{const nb=window.webkit?.messageHandlers?.copy;if(nb)nb.postMessage(txt);else await navigator.clipboard.writeText(txt);b.textContent='Kopyalandı ✓'}catch{b.textContent='Kopyalanamadı'}
  setTimeout(()=>b.textContent='Tarifi kopyala',1800)});
 
-// telefonda alt özet çubuğu
 let resIn=true;
-const bar=()=>{$('mbar').hidden=!(view==='calc'&&!resIn&&innerWidth<=860);document.body.style.paddingBottom=$('mbar').hidden?'':'72px'};
+const bar=()=>{$('mbar').hidden=!(S.view==='calc'&&!resIn&&innerWidth<=860);document.body.style.paddingBottom=$('mbar').hidden?'':'72px'};
 const io=new IntersectionObserver(es=>{resIn=es[0].isIntersecting;bar()});io.observe($('res'));
 addEventListener('resize',bar);
 
 render();
+show(['tar','calc','yap'].includes(S.view)?S.view:'tar');
 }
 </script>
 

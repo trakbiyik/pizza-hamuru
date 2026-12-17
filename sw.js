@@ -1,6 +1,6 @@
 // İlk açılışta tüm dosyaları saklar; internet yoksa saklananla açılır.
 // Sayfanın kendisi önce internetten denenir, böylece güncellemeler ilk açılışta gelir.
-const C = 'pizza-hamuru-v4';
+const C = 'pizza-hamuru-v5';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
