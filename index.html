@@ -157,6 +157,11 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 .rcard ul{margin:0;padding-left:18px;font-size:14px}
 .rcard p{margin:0;font-size:14px}
 .rcard .mine{background:var(--tint);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:600}
+.czt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:10px}
+.czt div{background:var(--sand);border-radius:18px;padding:12px 16px;font-size:14px}
+.czt div.m{background:var(--hero);color:#fff}
+.czt b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
+.rcard .coz{background:var(--sand);border-radius:12px;padding:8px 10px;font-size:14px}
 .rcard .mine em{font-style:normal;color:var(--accd)}
 .rcard button{margin-top:auto;min-height:46px;border-radius:14px;border:0;background:var(--hero);color:#fff;font-weight:700}
 .sect{margin:26px 0 10px;font-size:15px;font-weight:700;color:var(--mut)}
@@ -197,11 +202,11 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 <div class="calc">
 <form class="card ctl" id="f" autocomplete="off">
 <div>
-<div class="lab"><label for="n">Top sayısı</label></div>
-<div class="num"><button type="button" data-s="n" data-d="-1" aria-label="Bir top azalt">−</button><div><input id="n" type="number" inputmode="numeric" min="1" max="60" step="1" value="4"><u>top</u></div><button type="button" data-s="n" data-d="1" aria-label="Bir top arttır">+</button></div>
+<div class="lab"><label for="n" id="nl">Top sayısı</label></div>
+<div class="num"><button type="button" data-s="n" data-d="-1" aria-label="Bir top azalt">−</button><div><input id="n" type="number" inputmode="numeric" min="1" max="60" step="1" value="4"><u id="nu">top</u></div><button type="button" data-s="n" data-d="1" aria-label="Bir top arttır">+</button></div>
 </div>
 <div>
-<div class="lab"><label for="w">Top ağırlığı</label></div>
+<div class="lab"><label for="w" id="wl">Top ağırlığı</label></div>
 <div class="num"><button type="button" data-s="w" data-d="-10" aria-label="10 gram azalt">−</button><div><input id="w" type="number" inputmode="numeric" min="50" max="2000" step="any" value="250"><u>g</u></div><button type="button" data-s="w" data-d="10" aria-label="10 gram arttır">+</button></div>
 <div class="pre" id="wp"></div>
 </div>
@@ -212,8 +217,8 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 </div>
 <div>
 <div class="lab"><label for="s">Tuz</label></div>
-<div class="num"><button type="button" data-s="s" data-d="-0.1" aria-label="0,1 puan azalt">−</button><div><u class="l">%</u><input id="s" type="number" inputmode="decimal" min="0" max="5" step="any" value="2.8"></div><button type="button" data-s="s" data-d="0.1" aria-label="0,1 puan arttır">+</button></div>
-<div class="hint">Una göre. Napoliten için %2,5–3 arası tipik.</div>
+<div class="num"><button type="button" data-s="s" data-d="-0.1" aria-label="0,1 puan azalt">−</button><div><u class="l">%</u><input id="s" type="number" inputmode="decimal" min="0" max="5" step="any" value="2"></div><button type="button" data-s="s" data-d="0.1" aria-label="0,1 puan arttır">+</button></div>
+<div class="hint" id="sh">Una göre. Napoliten için %2,5–3 arası tipik.</div>
 </div>
 <div>
 <div class="lab"><span id="ytl">Maya türü</span></div>
@@ -278,13 +283,15 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 <div class="card how" id="fhow"></div>
 </div>
 
-<h2>Ev fırınında pişirme</h2>
-<p class="sub">Ev fırını pizzacı fırınından çok daha serin çalışır; sırrı uzun ön ısıtma ve doğru raf. Aşamaya dokun, fırındaki yerini ve derecesini gör; süreyi zamanlayıcıyla başlat.</p>
+<h2 id="oh">Ev fırınında pişirme</h2>
+<p class="sub" id="osub">Ev fırını pizzacı fırınından çok daha serin çalışır; sırrı uzun ön ısıtma ve doğru raf. Aşamaya dokun, fırındaki yerini ve derecesini gör; süreyi zamanlayıcıyla başlat.</p>
+<div id="czt"></div>
 <div class="two">
 <div class="card">
-<div class="seg" role="radiogroup" aria-label="Fırında ne kullanacaksın?">
-<label><input type="radio" name="ov" id="ov1" value="stone" checked><span>Pizza taşı ya da çeliği var</span></label>
-<label><input type="radio" name="ov" id="ov2" value="tray"><span>Sadece tepsi var</span></label>
+<div class="seg" id="ovw" role="radiogroup" aria-label="Fırında ne kullanacaksın?">
+<label><input type="radio" name="ov" id="ov0" value="cz" checked><span>Cozze 17" gazlı<br>döner taş</span></label>
+<label id="ovs"><input type="radio" name="ov" id="ov1" value="stone"><span>Ev fırını<br>taş ya da çelik</span></label>
+<label><input type="radio" name="ov" id="ov2" value="tray"><span>Ev fırını<br>sadece tepsi</span></label>
 </div>
 <div class="stg" id="stg"></div>
 </div>
@@ -293,8 +300,9 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 <p class="note" id="cbake"></p></div>
 </div>
 
-<h2>Çıtır pizza için püf noktaları</h2>
+<h2 id="ch">Çıtır pizza için püf noktaları</h2>
 <div class="tips crisp" id="crisp"></div>
+<div id="gaz"></div>
 
 <h2>Hamur püf noktaları</h2>
 <div class="tips">
@@ -319,8 +327,8 @@ const g=v=>v>=100?Math.round(v)+' g':v>=10?fx(v,1)+' g':fx(v,2)+' g';
 const pct=v=>String(+(+v).toFixed(2)).replace('.',',');
 const YN={'1':'İnstant maya','1.25':'Aktif kuru maya','3':'Yaş maya'};
 const R=[
- {id:'std',g:'d',n:'Benim tarifim · %68',who:'Bu uygulamanın temel tarifi',h:68,s:2.8,salt:'Tuz en sonda',
-  m:'%68 hidrasyon: her 100 g una 68 g su. Yumuşak, havalı ve kabarık kenarlı bir Napoliten hamuru; elini ıslatarak çalış.',
+ {id:'std',g:'d',n:'Benim tarifim · %68',who:'Bu uygulamanın temel tarifi',h:68,s:2,salt:'Tuz en sonda',
+  m:'%68 hidrasyon ve %2 tuz: her 100 g una 68 g su, 2 g tuz. Yumuşak, havalı ve kabarık kenarlı bir Napoliten hamuru; elini ıslatarak çalış.',
   st:["Suyun yaklaşık %90'ını ({Wa*.9}) kaba al, {Ye} {yn} içinde erit (yaş mayayı ufala). Kalan {Wa*.1} suyu ve {Sa} tuzu bir kenarda beklet.",
    "{Fl} unu azar azar ekleyerek karıştır; un bitince kalan suyu da yavaş yavaş ver.",
    "Hamur toparlanıp pürüzsüzleşmeye başlayınca, yani yoğurmanın sonunda, tuzu ({Sa}) ekle.",
@@ -387,6 +395,38 @@ const R=[
   bake:'Elektrikli fırında pişiriyor; yağı bu yüzden %6\'ya çıkarmış (normalde en fazla %3): kızarma, çıtır kenar ve yumuşak iç için. Pişirme derecesi ve süresi videoda yok; ev fırını için aşağıdaki aşamaları kullan.',
   fold:{k:2,gap:10,t:'sf',src:0,when:'Moccia katlama yapmıyor; makinede yoğurup 10 dakika dinlendiriyor. %60 suda katlama şart değil. Elle yoğuruyorsan dinlenme sırasında 1–2 set germe-katlama hamuru pürüzsüzleştirir.'},
   src:[['YouTube – Paolo Moccia hamuru (Italian Food Craftsmen)','https://www.youtube.com/watch?v=0-dlkFnc2CU'],['Pizza e Pasta Italiana – röportaj','https://www.pizzaepastaitaliana.it/archivio/paolo-moccia-sul-gradino-piu-alto-del-podio-un-pizzaiolo-normale']]},
+ {id:'pide1',g:'d',pd:1,n:'Ramazan pidesi · tekli',who:'Fırıncı usulü · pişmiş yaklaşık 250 g',h:75,s:1.8,yi:1,w:300,ex:{sug:1.2},tp:[['Yumurta sarısı',0.5,'adet'],['Yoğurt',1,'yemek kaşığı'],['Susam',1,'tatlı kaşığı'],['Çörek otu',0.5,'tatlı kaşığı']],salt:'Tuz en sonda',
+  m:'Tek kişilik ya da iki kişilik klasik boy. 300 g hamur, pişince yaklaşık 250 g pide olur. Sütsüz ve yağsız, %75 sulu yumuşak hamur.',
+  st:['{Ye} {yn} ve {sug} şekeri ılık suyun bir kısmında ({Wa*.2}) erit, 5 dakika beklet.',
+   '{Fl} unu geniş bir kaba al. Mayalı suyu ve kalan suyu ({Wa*.8}) azar azar vererek karıştır; hamur yumuşak ve ele yapışan kıvamda olur.',
+   'Yaklaşık 10 dakika yoğur: hamuru tezgâha vurup kendi üstüne katla. Un ekleme, elini ıslat.',
+   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve hamur pürüzsüz olana kadar 5–10 dakika daha yoğur.',
+   'Üstünü ört, 30 dakika dinlendir; aşağıdaki katlamaları bu sırada yap.',
+   '{n} parçaya böl ({w} g), gergin yuvarla ve üstü kapalı 1 saat 15 dakika mayalandır. Son 30 dakikada fırını ısıt.',
+   'Kepekli un ya da irmik serpilmiş yağlı kâğıda al; parmak uçlarınla yaklaşık 24–26 cm çapında, kenarı biraz kalın bir yuvarlak aç.',
+   'Yumurta sarısı ve yoğurdu çırpıp üstüne sür. Parmaklarını sosa batırıp önce kenarı çevreleyen bir çizgi, sonra içine baklava deseni bas; tabana kadar in ama delme.',
+   'Susam ve çörek otu serp, 15–20 dakika dinlendir. Desen kapandıysa fırına vermeden hemen önce yeniden bas.',
+   'Pideleri tek tek pişir: 230 °C\'de 5 dakika, sonra 200 °C\'de 8–10 dakika.',
+   'Çıkınca tel ızgaraya al, temiz bir beze sar ve 10–15 dakika beklet; kabuk yumuşar, içi nemli kalır.'],
+  bake:'Kaynaklar 230 °C\'de 5 dakika, sonra 200 °C\'de 15 dakika diyor; 300 g\'lık tekli pide daha küçük olduğu için ikinci süre 8–10 dakikaya indirildi (tahmin). Rengine bakarak çıkar.',note:'Kaynaktaki 1 kg un, 750 ml su, 10 g instant maya ölçüsü. Kaşık ölçüsü verilen tuz (18 g) ve şeker (12 g) grama çevrildi. Kaynakta maya en son giriyor; burada maya suyla başta, tuz en sonda. Şeker ve üst sos hamur ağırlığına dahil değil.',
+  fold:{k:2,gap:10,t:'coil',src:0,when:'Kaynakta katlama yok. %75 suda hamur yapışkan olduğundan, yoğurmadan sonraki 30 dakikalık dinlenmede 10 dakika arayla 2 set öneriyoruz.'},
+  src:[['Yemek.com – Fırıncı Ramazan pidesi (hamur)','https://yemek.com/tarif/firinci-ramazan-pidesi/'],['Yemek.com – Tam ölçülü pide (üst sos)','https://yemek.com/tarif/tam-olculu-ramazan-pidesi/'],['Yemek.com – pişirme dereceleri','https://yemek.com/ramazan-pidesi-kac-kalori/'],['Aydınlık – tekli ve çiftli gramajı','https://www.aydinlik.com.tr/haber/antalyada-uygun-fiyatli-ramazan-pidesi-satilacak-iste-pide-fiyatlari-511947']]},
+ {id:'pide2',g:'d',pd:1,n:'Ramazan pidesi · çiftli',who:'Fırıncı usulü · pişmiş yaklaşık 400 g',h:75,s:1.8,yi:1,w:480,ex:{sug:1.2},tp:[['Yumurta sarısı',1,'adet'],['Yoğurt',1.5,'yemek kaşığı'],['Susam',1.5,'tatlı kaşığı'],['Çörek otu',1,'tatlı kaşığı']],salt:'Tuz en sonda',
+  m:'Aile boyu: tekliden büyük tek pide. 480 g hamur, pişerken yaklaşık altıda birini kaybedip 400 g pide olur. Hamur oranları tekliyle aynı, pişme süresi daha uzun.',
+  st:['{Ye} {yn} ve {sug} şekeri ılık suyun bir kısmında ({Wa*.2}) erit, 5 dakika beklet.',
+   '{Fl} unu geniş bir kaba al. Mayalı suyu ve kalan suyu ({Wa*.8}) azar azar vererek karıştır; hamur yumuşak ve ele yapışan kıvamda olur.',
+   'Yaklaşık 10 dakika yoğur: hamuru tezgâha vurup kendi üstüne katla. Un ekleme, elini ıslat.',
+   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve hamur pürüzsüz olana kadar 5–10 dakika daha yoğur.',
+   'Üstünü ört, 30 dakika dinlendir; aşağıdaki katlamaları bu sırada yap.',
+   '{n} parçaya böl ({w} g), gergin yuvarla ve üstü kapalı 1 saat 15 dakika mayalandır. Son 30 dakikada fırını ısıt.',
+   'Kepekli un ya da irmik serpilmiş yağlı kâğıda al; parmak uçlarınla yaklaşık 30–32 cm çapında, kenarı biraz kalın bir yuvarlak aç.',
+   'Yumurta sarısı ve yoğurdu çırpıp üstüne sür. Parmaklarını sosa batırıp önce kenarı çevreleyen bir çizgi, sonra içine baklava deseni bas; tabana kadar in ama delme.',
+   'Susam ve çörek otu serp, 15–20 dakika dinlendir. Desen kapandıysa fırına vermeden hemen önce yeniden bas.',
+   'Pideleri tek tek pişir: 230 °C\'de 5 dakika, sonra 200 °C\'de 12–14 dakika.',
+   'Çıkınca tel ızgaraya al, temiz bir beze sar ve 10–15 dakika beklet; kabuk yumuşar, içi nemli kalır.'],
+  bake:'Kaynaklar 230 °C\'de 5 dakika, sonra 200 °C\'de 15 dakika diyor; 480 g\'lık çiftli pidede ikinci süre 12–14 dakika (tahmin). Üstü erken kızarırsa folyoyla ört.',note:'Kaynaktaki 1 kg un, 750 ml su, 10 g instant maya ölçüsü. Kaşık ölçüsü verilen tuz (18 g) ve şeker (12 g) grama çevrildi. Kaynakta maya en son giriyor; burada maya suyla başta, tuz en sonda. Şeker ve üst sos hamur ağırlığına dahil değil. 30–32 cm pide tepsine sığmıyorsa oval aç.',
+  fold:{k:2,gap:10,t:'coil',src:0,when:'Kaynakta katlama yok. %75 suda hamur yapışkan olduğundan, yoğurmadan sonraki 30 dakikalık dinlenmede 10 dakika arayla 2 set öneriyoruz.'},
+  src:[['Yemek.com – Fırıncı Ramazan pidesi (hamur)','https://yemek.com/tarif/firinci-ramazan-pidesi/'],['Yemek.com – Tam ölçülü pide (üst sos)','https://yemek.com/tarif/tam-olculu-ramazan-pidesi/'],['Yemek.com – pişirme dereceleri','https://yemek.com/ramazan-pidesi-kac-kalori/'],['Aydınlık – tekli ve çiftli gramajı','https://www.aydinlik.com.tr/haber/antalyada-uygun-fiyatli-ramazan-pidesi-satilacak-iste-pide-fiyatlari-511947']]},
  {id:'klasik',g:'b',n:'Klasik biga',who:'Standart İtalyan biga oranları',h:62.5,s:2.8,p:null,bw:45,by:1,fy:0,h1:'1. Biga · bir gün önce',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
   m:'Biga, unun bir kısmının az su ve mayayla karıştırılıp uzun süre bekletildiği kuru bir ön mayadır. Hamur daha hafif ve aromalı, kenarlar daha kabarık olur. Biga oranını ve bekletmeyi Hesapla sekmesinde seçersin.',
   st:['Biga ununu ({Fb}) geniş bir kaba al. {Yb} {yn} biga suyunda ({Wb}) erit (instant maya ise doğrudan una karıştır).',
@@ -445,6 +485,88 @@ const OV={
   {t:'1. aşama: taban',c:'250 °C · en alt raf',m:'Sadece sos ve zeytinyağıyla · 5–6 dk',r:3,min:6,grill:0,pz:1,d:'Pizzayı yağlı kâğıt ya da irmik üstünde sıcak tepsiye kaydır. Peynirsiz, sadece sosla en alt rafta pişir; taban bu aşamada çıtırlaşır.'},
   {t:'2. aşama: peynir',c:'250 °C · orta-üst raf',m:'Mozzarellayı ekle · 4–6 dk',r:1,min:5,grill:0,pz:1,d:'Mozzarellayı ve diğer malzemeyi ekle, tepsiyi orta-üst rafa al. Peynir eriyip kenarlar altın rengi olana kadar pişir.'},
   {t:'Bitiş',c:'Izgara (isteğe bağlı)',m:'1 dakika',r:1,min:1,grill:1,pz:1,d:'Kenarlar soluk kaldıysa son 1 dakika ızgarayı aç. Çıkınca tel ızgarada 1 dakika beklet.'}]};
+OV.pide1=[
+  {t:'Ön ısıtma',c:'230 °C',m:'Alt-üst ısıtma, fan kapalı · 30 dk',r:2,min:30,grill:0,d:'Tepsiyi orta-alt rafa koyup fırınla birlikte ısıt. İstersen fırının tabanına ısıya dayanıklı küçük bir kapta sıcak su koy; buhar pidenin kabarmasına yardım eder (önerimiz).'},
+  {t:'1. aşama: kabarma',c:'230 °C · orta-alt raf',m:'5 dakika',r:2,min:5,grill:0,pz:1,d:'Pideyi yağlı kâğıdıyla sıcak tepsiye kaydır. İlk 5 dakikada kapağı açma; pide bu sırada kabarır.'},
+  {t:'2. aşama: pişirme',c:'200 °C · orta-alt raf',m:'8–10 dakika',r:2,min:9,grill:0,pz:1,d:'Dereceyi 200 °C\'ye düşür, üstü nar gibi kızarana kadar pişir. Tabanına vurunca tok bir ses gelmeli.'},
+  {t:'Dinlendirme',c:'Fırın dışında',m:'Beze sarılı · 10–15 dk',r:2,min:10,grill:0,d:'Tel ızgaraya al ve temiz bir beze sar. Kabuk yumuşar, içi nemli kalır.'}];
+OV.pide2=[
+  {t:'Ön ısıtma',c:'230 °C',m:'Alt-üst ısıtma, fan kapalı · 30 dk',r:2,min:30,grill:0,d:'Tepsiyi orta-alt rafa koyup fırınla birlikte ısıt. İstersen fırının tabanına ısıya dayanıklı küçük bir kapta sıcak su koy; buhar pidenin kabarmasına yardım eder (önerimiz).'},
+  {t:'1. aşama: kabarma',c:'230 °C · orta-alt raf',m:'5 dakika',r:2,min:5,grill:0,pz:1,d:'Pideyi yağlı kâğıdıyla sıcak tepsiye kaydır. İlk 5 dakikada kapağı açma; pide bu sırada kabarır.'},
+  {t:'2. aşama: pişirme',c:'200 °C · orta-alt raf',m:'12–14 dakika',r:2,min:13,grill:0,pz:1,d:'Dereceyi 200 °C\'ye düşür, üstü nar gibi kızarana kadar pişir. Yarısında tepsiyi çevir; üstü erken kızarırsa folyoyla ört.'},
+  {t:'Dinlendirme',c:'Fırın dışında',m:'Beze sarılı · 10–15 dk',r:2,min:10,grill:0,d:'Tel ızgaraya al ve temiz bir beze sar. Kabuk yumuşar, içi nemli kalır.'}];
+// Cozze 17" Premium Rotate: taş sıcaklığı ve süre hamura göre
+const cz=(T,flame,time,min,d3,d4,pre)=>[
+ {t:'Ön ısıtma',c:`Taş ${T} °C`,m:`${pre||'Alev en yüksek · 20–25 dk'}`,min:20,fl:3,d:'Fırını yak, alevi en yükseğe al ve döner taşı çalıştır ki taş her yerinden eşit ısınsın. Havayı değil taşın ortasını ölç; kızılötesi termometre en doğrusunu gösterir.'},
+ {t:'Alevi kıs, at',c:`Taş ${T} °C`,m:'Atmadan hemen önce',min:1,fl:flame,d:'Alevi kıs. Küreğe ince irmik ya da un serp, fazlasını silkele ve hamuru dönen taşın ortasına tek hamlede bırak. Yağlı kâğıt kullanma: açık alevde tutuşur.'},
+ {t:'Pişirme',c:`Taş ${T} °C`,m:time,min,fl:flame,pz:1,d:d3},
+ {t:'Bitiş',c:'Rengi kontrol et',m:'Sonrakinden önce 3–5 dk',min:4,fl:3,d:d4}];
+const CZ={
+ std:cz('370–400',1,'100 saniye – 2 dakika',2,'%68 sulu hamur yumuşaktır; tabanın tutması için ilk 30 saniye dokunma. Kenar benekli, altı kahverengi noktalı olunca çıkar.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 370 °C üstüne çıkınca sonrakini at.'),
+ danilo:cz('290–320',1,'3–4 dakika',3.5,'Bu hamurda çok yağ ve şeker var; yüksek ısıda dışı yanar, içi çiğ kalır. En düşük alevde, altını sık kontrol ederek pişir.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 290 °C üstüne çıkınca sonrakini at.'),
+ pepe:cz('380–410',1,'90 saniye – 2 dakika',2,'Yağsız, klasik Napoli hamuru yüksek ısıyı sever. Kenar kabarıp benek benek kızarınca çıkar.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 380 °C üstüne çıkınca sonrakini at.'),
+ coccia:cz('380–410',1,'90 saniye – 2 dakika',2,'Yağsız, az sulu klasik Napoli hamuru; en hızlı pişen tariflerden. Kenar benek benek kızarınca hemen çıkar.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 380 °C üstüne çıkınca sonrakini at.'),
+ sorbillo:cz('350–380',1,'2–2,5 dakika',2.5,'%70 sulu ve ince açılan hamur: taş biraz daha serin, süre biraz daha uzun. Ev fırınındaki iki aşamaya gerek yok; sosu ve suyu süzülmüş mozzarellayı baştan koy.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 350 °C üstüne çıkınca sonrakini at.'),
+ moccia:cz('310–340',1,'2,5–3,5 dakika',3,'%6 yağlı hamur çabuk renk alır; bu yüzden taş daha serin, süre daha uzun. Kenar altın rengi ve çıtır, içi yumuşak olunca çıkar.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 310 °C üstüne çıkınca sonrakini at.'),
+ klasik:cz('380–410',1,'90 saniye – 2 dakika',2,'Bigalı kenar hızlı ve yüksek kabarır, aleve yaklaşır; üstü erken kızarırsa alevi en düşüğe al.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 380 °C üstüne çıkınca sonrakini at.'),
+ cont:cz('350–380',1,'2–2,5 dakika',2.5,'Kenar çok yüksek kabarır ve aleve yaklaşır. Alevi en düşükte tut; içinin pişmesi için süre biraz daha uzun.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 350 °C üstüne çıkınca sonrakini at.'),
+ soguk:cz('370–400',1,'100 saniye – 2 dakika',2,'Uzun soğuk mayalanan hamur daha çabuk kızarır; son 30 saniye gözünü ayırma.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 370 °C üstüne çıkınca sonrakini at.'),
+ esp:cz('370–400',1,'100 saniye – 2 dakika',2,'Uzun mayalanan, %66 sulu hamur çabuk renk alır; kenarı ve altını birlikte kontrol et.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 370 °C üstüne çıkınca sonrakini at.'),
+ pide1:cz('230–250',1,'6–8 dakika',7,'En düşük alevde, taş dönerken pişir. İlk 2 dakikadan sonra sık bak: üst alev yakın olduğundan susam çabuk yanar. Üstü kızardı ama altı hazır değilse alevi kapat, kalan ısıyla 1–2 dakika daha tut.','Pideyi tel ızgaraya al, beze sar ve 10–15 dakika beklet. Taş 250 °C üstüne çıktıysa sonraki pideden önce soğumasını bekle.','Alev düşük-orta · yaklaşık 10–15 dk'),
+ pide2:cz('225–245',1,'8–10 dakika',9,'En düşük alevde, taş dönerken pişir. 480 g hamur tekliden kalın; taş bu yüzden biraz serin, süre biraz uzun. Üstü erken kızarırsa alevi 1–2 dakika kapatıp kalan ısıyla pişir, sonra yeniden en düşükte yak.','Pideyi tel ızgaraya al, beze sar ve 10–15 dakika beklet. Taş 245 °C üstüne çıktıysa sonraki pideden önce soğumasını bekle.','Alev düşük-orta · yaklaşık 10–15 dk')};
+for(const k of['pide1','pide2']){CZ[k][0].fl=2;CZ[k][0].min=12;Object.assign(CZ[k][3],{fl:0,t:'Dinlendirme',c:'Fırın dışında',m:'Beze sarılı · 10–15 dk',min:10})}
+// fırın içi (hava) aralığı ve hedef taş sıcaklığı
+const CZT={std:['420–450',385],danilo:['330–360',305],pepe:['430–470',395],coccia:['430–470',395],sorbillo:['400–430',365],moccia:['350–380',325],klasik:['430–470',395],cont:['400–430',365],soguk:['420–450',385],esp:['420–450',385],pide1:['260–290',240],pide2:['250–280',235]};
+const rng=id=>CZ[id][0].c.replace('Taş ','').replace(' °C','');
+for(const id in CZ){const[a,t]=CZT[id],hi=rng(id).split('–')[1],pd=id.startsWith('pide');
+ CZ[id][0].d=(pd?'Alevi en yükseğe alma; döner taşı çalıştır ve düşük-orta alevde ısıt. ':'Alevi en yükseğe al, döner taşı çalıştır. ')+`Fırın içi ${a} °C'ye taştan önce gelir; ona güvenip atma. Taşın ortası ${t} °C olana kadar bekle, sonra 3–5 dakika daha ısıt ki ısı taşın içine işlesin.`;
+ CZ[id][1].d=`Taşın ortasını son kez ölç: hedef ${t} °C. ${hi} °C'nin üstündeyse alevi kısıp soğumasını bekle, yoksa taban yanar. Alevi kıs, küreğe ince irmik ya da un serp ve hamuru dönen taşın ortasına bırak. Yağlı kâğıt kullanma: açık alevde tutuşur.`}
+for(const k of['danilo','moccia'])Object.assign(CZ[k][0],{m:'Alev yüksek · yaklaşık 15–20 dk',min:15});
+const czOf=r=>CZ[r.id];
+const CZSTEP={
+ 5:'{n} parçaya böl ({w} g), gergin yuvarla ve üstü kapalı 1 saat 15 dakika mayalandır. Cozze\'yi hemen yakma; pideyi atmadan 10–15 dakika önce ısıtmaya başla.',
+ 6:'Kepekli un ya da irmik serpilmiş küreğe al (yağlı kâğıt kullanma, alevde tutuşur); parmak uçlarınla {cm} cm çapında, kenarı biraz kalın bir yuvarlak aç.',
+ 9:'Pideleri tek tek pişir: taş {tt} °C, fırın içi {ta} °C, en düşük alev, {tm}. Ayrıntı aşağıdaki fırın aşamalarında.'};
+const CZR={
+ danilo:{6:'{n} parçaya böl ({w} g), unlu ve üstü kapalı bir yüzeyde 30 dakika daha dinlendir (tepsi gerekmez).',7:'Tezgâhı ve hamuru hafifçe unla, elle aç; irmik serpilmiş küreğe al. Tepsiyle Cozze\'ye koyma.'},
+ sorbillo:{7:'İrmikli tezgâhta ortadan kenara doğru iterek kenarı oluştur, iki elinle aç ve irmikli küreğe al.'},
+ klasik:{7:'Toplar 22–24 °C\'de 3–4 saat, iki katına yakın kabarana kadar beklesin; sonra elle aç.'},
+ cont:{8:'Kenara dokunmadan, havayı ortadan kenarlara iterek aç.'},
+ soguk:{7:'Havayı ortadan kenarlara iterek elle aç.'},
+ esp:{5:'Toplar 18 °C\'de 24 saat mayalansın, sonra elle aç.'}};
+const stepsOf=r=>{
+ if(radio('ov')!=='cz')return r.st;
+ const c=CZ[r.id],o=r.pd?CZSTEP:CZR[r.id]||{},T=c[0].c.toLocaleLowerCase('tr').replace(' °c',' °C').replace('taş ','');
+ const l=r.st.map((x,i)=>o[i]?o[i].replace('{cm}',r.id==='pide1'?'24–26':'30–32').replace('{tt}',T.replace(' °C','')).replace('{ta}',CZT[r.id][0]).replace('{tm}',c[2].m):x);
+ if(!r.pd)l.push(`Cozze\'de pişir: fırın içi ${CZT[r.id][0]} °C, taşın ortası ${CZT[r.id][1]} °C olunca (uygun aralık ${T}) alevi düşüğe al, malzemeyi az koy ve pizzayı at. Taş dönerken ${c[2].m} pişir.`);
+ return l};
+const GAZ=[
+ ['29 mbar uygun','Cozze 30 mbar için tasarlanmış. 29 mbar ile güç yaklaşık 7,9 kW olur (etikette 8 kW); fark %2 kadardır. Hedef sıcaklıklar değişmez, ısınma en fazla bir iki dakika uzar.'],
+ ['Etiketi kontrol et','Fırının altındaki ya da arkasındaki etikette 28–30 mbar yazmalı. 50 mbar yazıyorsa (Almanya ve Avusturya modeli) 29 mbar ile güç 6 kW civarına düşer. Dedantörü kendin büyütme, yetkili servise danış.'],
+ ['Büyük tüp avantajlı','Fırın en yüksekte saatte yaklaşık 0,6 kg gaz yakar. Büyük tüp bu debiyi daha rahat verir. Dedantörün debisi en az 1 kg/saat olsun.'],
+ ['Doğru alev','Mavi, düzgün ve sesi sabit olmalı; uçlarda hafif sarı normaldir. Tamamen sarı, isli ya da brülörden kopan alevde fırını kapat, brülörü ve bağlantıyı kontrol ettir.'],
+ ['Alev zayıfsa','Tüp boşalıyor, çok soğuk ya da hortum kıvrılmış olabilir. Tüpü ısıtmaya çalışma; dik ve serbest havada dursun.'],
+ ['25 dakikada ısınmıyorsa','Taş 25–30 dakikada 380 °C olmuyorsa rüzgârı kes, tüpü ve dedantörü kontrol ettir. Süreyi değil taşın derecesini esas al.'],
+ ['Kaçak testi','Her tüp değişiminde bağlantılara köpük sür; kabarcık varsa vanayı kapat, yakma. Tüpü fırından uzakta ve dik tut.']];
+const CZTIPS=[
+ ['Taban yandı, üst soluk','Taş fazla sıcak: 20–30 °C soğumasını bekle. Pişirirken alevi biraz arttır.'],
+ ['Üst yandı, taban soluk','Taş soğuk: 5 dakika daha ısıt. Pişirirken alevi en düşüğe al.'],
+ ['Isıtırken yüksek, pişirirken düşük','Taş ısınana kadar alev yüksek, hamuru atarken düşük olsun. Yüksek alevde üst yanar, taban çiğ kalır.'],
+ ['Taş hep dönsün','Isıtırken de pişirirken de döndür; duran taşta aleve yakın taraf yanar.'],
+ ['Alçak tut','İç yükseklik 9 cm, alev yakın. Malzemeyi az koy; kabaran kenar ve yüksek malzeme çabuk yanar.'],
+ ['En fazla 38–40 cm','Taş 42,5 cm. Kenarda pay bırak ki hamur taştan taşmasın.'],
+ ['Fazla unu silkele','Taşta kalan un yanıp acılaşır. İki pizza arasında kuru fırçayla süpür.'],
+ ['Taşı ıslatma','Sıcak taşa su dökme, yıkama; ani soğuma taşı çatlatır. Soğuyunca kuru temizle.'],
+ ['Güvenlik','Gazlı fırını yalnız açık havada kullan, yanarken başından ayrılma, hortum bağlantısını köpükle kontrol et. Yakma ve kapatma için kılavuzuna uy.']];
+const PTIPS=[
+ ['Yumuşak hamur','Hamur ele yapışır; un ekleme, elini ıslat. Un eklenen pide sert olur.'],
+ ['Desen derin olsun','Parmaklarını tabana kadar bastır ama delme. Sığ desen fırında kapanır.'],
+ ['Deseni tazele','Fırına vermeden hemen önce baklava desenini bir kez daha bas.'],
+ ['Kenar kalın kalsın','Kenarda iki parmak genişliğinde pay bırak; pide ortadan değil kenardan kabarır.'],
+ ['Tek tek pişir','İki pideyi aynı anda koyarsan ısı düşer, üstleri eşit kızarmaz.'],
+ ['Beze sar','Fırından çıkınca bezde 10–15 dakika bekletmek kabuğu yumuşatır.'],
+ ['Tekli mi, çiftli mi?','Hamur aynıdır. Tekli daha ince kabuklu ve çabuk pişer; çiftli büyük açılır ve daha uzun pişer.'],
+ ['Saklama','Soğuyunca dilimleyip poşette dondur; 180 °C fırında 4–5 dakikada tazelenir.']];
 const CRISP=[
  ['Uzun ön ısıtma','Taş ya da çelikle en az 45–60 dakika, tepsiyle 30 dakika. Taban, sıcak yüzeye değdiği ilk saniyelerde çıtırlaşır.'],
  ['Fan kapalı, alt-üst ısıtma','Fan üstü kurutur ama tabanı yeterince ısıtmaz. Fanlı pişireceksen dereceyi 10–20 °C düşür.'],
@@ -456,7 +578,7 @@ const CRISP=[
  ['Elle aç, oklava yok','Hamuru ortadan kenara parmaklarınla it; oklava havayı kaçırır, kenar kabarmaz. Direnç gösterirse 5 dakika dinlendir.'],
  ['Hidrasyonu seç','Daha çıtır ve ince taban için %60–63 su; %68 ve üstü daha yumuşak, havalı ve kabarık kenar verir.'],
  ['Tel ızgarada dinlendir','Pişen pizzayı tahtaya değil tel ızgaraya al; altta biriken buhar tabanı yumuşatır.']];
-const REFS=[['Baking Steel: ev fırınında sıcaklık','https://bakingsteel.com/blogs/recipes/what-temperature-to-bake-pizza'],['King Arthur: ev fırını pizza fırınına','https://www.kingarthurbaking.com/blog/2021/10/04/how-to-turn-any-home-oven-into-a-pizza-oven'],['Breville: çıtır pizza tabanı','https://www.breville.com/us/en/blog/cooking/how-to-make-crispy-pizza-crust.html'],['Yemek.com: pizza kaç derecede pişer','https://yemek.com/pizza-kac-derecede-piser/'],['The Daily Meal: irmik','https://www.thedailymeal.com/1385845/easy-crispy-pizza-crust-semolina-flour-tip'],['King Arthur: bobin katlama','https://www.kingarthurbaking.com/bread-book/coil-fold'],['Germe-katlama ve bobin katlama','https://doughformula.pages.dev/techniques/stretch-folds-vs-coil-folds/'],['America\'s Test Kitchen: hamur açma','https://www.americastestkitchen.com/articles/6171-6-tips-for-stretching-pizza-dough']];
+const REFS=[['Cozze 17" Premium Rotate','https://www.cozzebbq.com/products-pizza-oven/premium-rotate-17'],['Cozze Avustralya: ön ısıtma süresi','https://cozze.com.au/product/premium-rotate-17/'],['Alfa Forni: taş ve fırın sıcaklığı','https://help.alfaforni.com/en/the-ideal-temperature-for-baking-neapolitan-pizza'],['ThermoWorks: taş fırın sıcaklıkları','https://blog.thermoworks.com/stone-fired-pizza-temps/'],['Homes & Gardens: pizza fırını sıcaklıkları','https://homesandgardens.com/gardens/how-to-use-a-pizza-oven'],['Baking Steel: ev fırınında sıcaklık','https://bakingsteel.com/blogs/recipes/what-temperature-to-bake-pizza'],['King Arthur: ev fırını pizza fırınına','https://www.kingarthurbaking.com/blog/2021/10/04/how-to-turn-any-home-oven-into-a-pizza-oven'],['Breville: çıtır pizza tabanı','https://www.breville.com/us/en/blog/cooking/how-to-make-crispy-pizza-crust.html'],['Yemek.com: pizza kaç derecede pişer','https://yemek.com/pizza-kac-derecede-piser/'],['The Daily Meal: irmik','https://www.thedailymeal.com/1385845/easy-crispy-pizza-crust-semolina-flour-tip'],['King Arthur: bobin katlama','https://www.kingarthurbaking.com/bread-book/coil-fold'],['Germe-katlama ve bobin katlama','https://doughformula.pages.dev/techniques/stretch-folds-vs-coil-folds/'],['America\'s Test Kitchen: hamur açma','https://www.americastestkitchen.com/articles/6171-6-tips-for-stretching-pizza-dough']];
 
 const byId=id=>R.find(r=>r.id===id)||R[0];
 const radio=n=>document.querySelector(`input[name="${n}"]:checked`)?.value;
@@ -464,21 +586,26 @@ const setRadio=(n,v)=>{const e=document.querySelector(`input[name="${n}"][value=
 const num=(id,d)=>{const v=parseFloat(String($(id).value).replace(',','.'));return isFinite(v)?v:d};
 
 const chip=r=>`<label class="chip"><input type="radio" name="r" id="r-${r.id}" value="${r.id}"${r.id==='std'?' checked':''}><span>${esc(r.n)}</span></label>`;
-$('pick').innerHTML=`<div class="grp">Doğrudan hamur</div><div class="chips">${R.filter(r=>r.g==='d').map(chip).join('')}</div>
-<div class="grp">Bigalı (ön mayalı)</div><div class="chips">${R.filter(r=>r.g==='b').map(chip).join('')}</div>`;
+const DG=[['Pizza · doğrudan hamur',r=>r.g==='d'&&!r.pd],['Pizza · bigalı (ön mayalı)',r=>r.g==='b'],['Ramazan pidesi',r=>r.pd]];
+$('pick').innerHTML=DG.map(([t,f])=>`<div class="grp">${t}</div><div class="chips">${R.filter(f).map(chip).join('')}</div>`).join('');
 const presets=[[230,'Küçük'],[250,'Napoliten'],[280,'NY usulü'],[350,'Büyük']];
-$('wp').innerHTML=presets.map(([w,t])=>`<button type="button" data-w="${w}">${w} g · ${t}</button>`).join('');
+const PP=[[300,'Tekli'],[480,'Çiftli']];
+const pre=l=>{$('wp').innerHTML=l.map(([w,t])=>`<button type="button" data-w="${w}">${w} g · ${t}</button>`).join('')};
 
 const KEY='pizza-hamuru-v2';let S={done:{},view:'tar',stage:0};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
 if(S.v){for(const k of['n','w','h','s','y','bp','bf'])if(S.v[k]!=null)$(k).value=S.v[k];
  for(const k of['r','yt','fm','ov'])if(S.v[k])setRadio(k,S.v[k]);
- if(S.v.r==='std'&&+S.v.h===62.5)$('h').value=68}
+ if(!S.cz)setRadio('ov','cz');
+ if(S.v.r==='std'&&+S.v.h===62.5)$('h').value=68;
+ if(!S.m3){if(S.v.r==='std'&&+S.v.s===2.8)$('s').value=2;if(S.v.r==='pide2'&&+S.v.w===600)$('w').value=480}}
+S.m3=1;
 
+S.cz=1;
 const cur=()=>byId(radio('r'));
-const applyR=r=>{$('h').value=r.h;$('s').value=r.s;if(r.w)$('w').value=r.w;
- if(r.g==='d'){if(r.f){setRadio('yt','3');setRadio('fm','c');$('y').value=+(r.f/3).toFixed(4)}else{setRadio('yt','1');setRadio('fm',r.fm||'0.2')}}};
+const applyR=r=>{$('h').value=r.h;$('s').value=r.s;if(r.w)$('w').value=r.w;else if(byId(S.v?.r).pd)$('w').value=250;
+ if(r.yi){setRadio('yt','1');setRadio('fm','c');$('y').value=r.yi}else if(r.g==='d'){if(r.f){setRadio('yt','3');setRadio('fm','c');$('y').value=+(r.f/3).toFixed(4)}else{setRadio('yt','1');setRadio('fm',r.fm||'0.2')}}};
 
 // genel hesap: h,s,yi oran (0–1), ym maya çarpanı, p biga oranı
 function calcR(r,n,w,h,s,ym,yi,p){
@@ -489,13 +616,13 @@ function calcR(r,n,w,h,s,ym,yi,p){
 }
 function model(){
  const r=cur(),n=Math.max(1,Math.round(num('n',4))),w=Math.max(1,num('w',250));
- const h=num('h',68)/100,s=num('s',2.8)/100,yk=radio('yt'),ym=+yk,fm=radio('fm');
+ const h=num('h',68)/100,s=num('s',2)/100,yk=radio('yt'),ym=+yk,fm=radio('fm');
  const yi=(fm==='c'?num('y',0.2):+fm)/100,p=(r.p??+$('bp').value)/100;
  const m=Object.assign({r,n,w,h,s,yn:YN[yk],fm},calcR(r,n,w,h,s,ym,yi,p));
  if(r.g==='d'){
   m.list=[[null,[['Un',m.Fl],['Su',m.Wa],[m.yn,m.Ye],['Tuz',m.Sa]]]];
-  if(r.ex){m.oil=m.F*r.ex.oil/100;m.sug=m.F*(r.ex.sug||0)/100}
-  m.ex=r.ex?[[r.ex.oilN||'Zeytinyağı',Math.round(m.oil)+' ml'],...(r.ex.sug?[['Şeker',g(m.sug)]]:[])]:[];
+  const E=r.ex||{};m.oil=m.F*(E.oil||0)/100;m.sug=m.F*(E.sug||0)/100;
+  m.ex=[...(E.oil?[[E.oilN||'Zeytinyağı',Math.round(m.oil)+' ml']]:[]),...(E.sug?[['Şeker',g(m.sug)]]:[]),...(r.tp||[]).map(([k,q,u])=>[k,pct(q*n)+' '+u])];
  }else{
   m.p=p;
   m.list=[[r.h1+(r.id==='klasik'?' · '+$('bf').selectedOptions[0].text:''),[['Un',m.Fb],['Su',m.Wb],[m.yn,m.Yb]]],
@@ -522,31 +649,50 @@ function tray(n,w,h){
 }
 const hm=min=>`${Math.floor(min/60)}:${String(min%60).padStart(2,'0')}`;
 
+function czSvg(st,pd){
+ const f=st.fl,h=[0,20,36,56][f];
+ let o='<path d="M30 200 V120 Q30 40 160 40 Q290 40 290 120 V200 Z" fill="#4a4643"/><path d="M52 192 V126 Q52 66 160 66 Q268 66 268 126 V192 Z" fill="#231f1d"/><path d="M60 200 v28 M260 200 v28" stroke="#4a4643" stroke-width="10" stroke-linecap="round"/>';
+ for(let i=0;i<9;i++){const x=76+i*21,k=h*(i%2?1:.78);o+=`<path d="M${x-7} 158 Q${x-8} ${158-k*.6} ${x} ${158-k} Q${x+8} ${158-k*.6} ${x+7} 158Z" fill="#f08a3c"/><path d="M${x-3.5} 158 Q${x-4} ${158-k*.35} ${x} ${158-k*.6} Q${x+4} ${158-k*.35} ${x+3.5} 158Z" fill="#7db7ff"/>`}
+ o+='<ellipse cx="160" cy="176" rx="98" ry="15" fill="#8d7a68"/><ellipse cx="160" cy="172" rx="98" ry="15" fill="#c9b49a"/>';
+ if(st.pz)o+=pd?'<ellipse cx="160" cy="168" rx="76" ry="11" fill="#d9973f"/><path d="M112 164 l40 11 M144 159 l46 13 M182 160 l28 8 M138 160 l-30 9 M176 159 l-44 15 M208 163 l-38 12" stroke="#9c5f1e" stroke-width="1.6"/>':'<ellipse cx="160" cy="168" rx="76" ry="11" fill="#e9c27e"/><ellipse cx="160" cy="167" rx="63" ry="8" fill="#c4452d"/><circle cx="136" cy="166" r="5" fill="#fff8ec"/><circle cx="168" cy="169" r="5" fill="#fff8ec"/><circle cx="188" cy="164" r="4" fill="#fff8ec"/>';
+ o+='<path d="M92 210 Q160 228 222 211" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round"/><path d="M214 204 l12 6 l-9 10" fill="none" stroke="var(--acc)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>';
+ return o+`<text x="160" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="var(--accd)">${esc(st.c)} · alev ${['kapalı','düşük','orta','yüksek'][f]}</text><text x="160" y="244" text-anchor="middle" font-size="12" font-weight="700" fill="var(--mut)">döner taş · 42,5 cm</text>`;
+}
 function oven(){
- const L=OV[radio('ov')||'stone'],i=Math.min(S.stage|0,L.length-1),st=L[i];
+ const isC=radio('ov')==='cz',L=isC?czOf(cur()):OV[cur().pd?cur().id:radio('ov')||'stone'],i=Math.min(S.stage|0,L.length-1),st=L[i];
  $('stg').innerHTML=L.map((x,j)=>`<button type="button" data-st="${j}" class="${j===i?'on':''}" aria-pressed="${j===i}"><i>${j+1}</i><span><b>${esc(x.t)}</b><small>${esc(x.c)} · ${esc(x.m)}</small></span></button>`).join('');
+ if(isC)$('ovsvg').innerHTML=czSvg(st,cur().pd);else{
  const ry=[52,98,144,190];let o='<rect x="10" y="10" width="300" height="230" rx="18" fill="var(--sand)" stroke="var(--line)" stroke-width="3"/>';
  o+=`<path d="M40 30 l15 8 l15 -8 l15 8 l15 -8 l15 8 l15 -8 l15 8 l15 -8 l15 8 l15 -8 l15 8 l15 -8 l15 8 l15 -8" fill="none" stroke="${st.grill?'#e5452f':'var(--mut)'}" stroke-width="${st.grill?5:3}" stroke-linecap="round"/>`;
  if(st.grill)o+='<path d="M60 44 v10 M120 44 v10 M180 44 v10 M240 44 v10" stroke="#e5452f" stroke-width="3" stroke-linecap="round" opacity=".7"/>';
  o+='<path d="M40 222 h240" stroke="#e5452f" stroke-width="4" stroke-linecap="round" opacity=".55"/>';
  ry.forEach((y,j)=>{const on=j===st.r;o+=`<path d="M24 ${y} h272" stroke="${on?'var(--acc)':'var(--line)'}" stroke-width="${on?5:3}" stroke-linecap="round"/><text x="300" y="${y-6}" text-anchor="end" font-size="12" font-weight="700" fill="${on?'var(--accd)':'var(--mut)'}">${j+1}. raf</text>`});
- const y=ry[st.r];o+=`<rect x="70" y="${y-9}" width="180" height="8" rx="3" fill="${radio('ov')==='tray'?'#8a8a8a':'#5b4a42'}"/>`;
- if(st.pz)o+=`<ellipse cx="160" cy="${y-14}" rx="70" ry="8" fill="#e9c27e"/><ellipse cx="160" cy="${y-15}" rx="58" ry="5.5" fill="#c4452d"/><circle cx="140" cy="${y-16}" r="4" fill="#fff8ec"/><circle cx="176" cy="${y-15}" r="4" fill="#fff8ec"/>`;
+ const y=ry[st.r];o+=`<rect x="70" y="${y-9}" width="180" height="8" rx="3" fill="${radio('ov')==='tray'||cur().pd?'#8a8a8a':'#5b4a42'}"/>`;
+ if(st.pz&&cur().pd)o+=`<ellipse cx="160" cy="${y-15}" rx="74" ry="9" fill="#d9973f"/><path d="M110 ${y-18} l24 7 M140 ${y-22} l36 11 M172 ${y-22} l34 9 M134 ${y-22} l-24 8 M170 ${y-23} l-36 13 M206 ${y-19} l-34 10" stroke="#9c5f1e" stroke-width="1.6"/>`;
+ else if(st.pz)o+=`<ellipse cx="160" cy="${y-14}" rx="70" ry="8" fill="#e9c27e"/><ellipse cx="160" cy="${y-15}" rx="58" ry="5.5" fill="#c4452d"/><circle cx="140" cy="${y-16}" r="4" fill="#fff8ec"/><circle cx="176" cy="${y-15}" r="4" fill="#fff8ec"/>`;
  o+=`<text x="24" y="${st.r===3?178:236}" font-size="13" font-weight="800" fill="var(--accd)">${esc(st.c)}</text>`;
- $('ovsvg').innerHTML=o;
- $('sd').innerHTML=`<div class="kv">${esc(st.t)} <span>${esc(st.m)}</span></div><div>${esc(st.d)}</div><div class="big"><button type="button" class="btn" data-tm="${st.min}" data-tl="${esc(st.t)}">${st.min} dk zamanlayıcı başlat</button></div>`;
+ $('ovsvg').innerHTML=o;}
+ $('sd').innerHTML=`<div class="kv">${esc(st.t)} <span>${esc(st.m)}</span></div><div>${esc(st.d)}</div><div class="big"><button type="button" class="btn" data-tm="${st.min}" data-tl="${esc(st.t)}">${pct(st.min)} dk zamanlayıcı başlat</button></div>`;
 }
 
 let txt='';
 function render(){
  const m=model(),r=m.r,bigA=r.g==='b',fm=m.fm;
+ const U=r.pd?'pide':'top',UC=r.pd?'Pide':'Top';
+ $('nl').textContent=UC+' sayısı';$('wl').textContent=r.pd?'Pide başına hamur':'Top ağırlığı';$('nu').textContent=U;pre(r.pd?PP:presets);
+ $('sh').textContent=r.pd?'Una göre. Pide ve ekmekte %1,8–2 arası tipik.':'Una göre. Napoliten için %2,5–3 arası tipik.';
+ if(r.pd&&radio('ov')==='stone')setRadio('ov','tray');
+ const C=radio('ov')==='cz';$('ovs').hidden=!!r.pd;$('oh').textContent=C?'Cozze 17" Premium Rotate ile pişirme':'Ev fırınında pişirme';
+ $('ch').textContent=(r.pd?'Ramazan pidesi':C?'Cozze fırında pizza':'Çıtır pizza')+(r.pd||C?' püf noktaları':' için püf noktaları');
+ $('osub').textContent=C?`Bu fırın çok daha sıcak ve hızlı: önce taş ısınır, sonra alev kısılıp ${U==='pide'?'pide':'pizza'} atılır. Aşamaya dokun, taş sıcaklığını ve alevi gör; süreyi zamanlayıcıyla başlat. Tarife göre sıcaklık değişir.`:r.pd?'Pide önce yüksek ısıda kabarır, sonra düşük ısıda kızarır. Aşamaya dokun, raf ve dereceyi gör; süreyi zamanlayıcıyla başlat.':'Ev fırını pizzacı fırınından çok daha serin çalışır; sırrı uzun ön ısıtma ve doğru raf. Aşamaya dokun, fırındaki yerini ve derecesini gör; süreyi zamanlayıcıyla başlat.';
+ $('crisp').innerHTML=(C?[...CZTIPS,...(r.pd?PTIPS:[])]:r.pd?PTIPS:CRISP).map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
  $('hh').textContent=`Her 100 g una ${pct(m.h*100)} g su`;
  document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',+b.dataset.w===m.w));
  $('fmw').hidden=bigA;$('yw').hidden=bigA||fm!=='c';$('bgw').hidden=r.id!=='klasik';
- const changed=Math.abs(m.h*100-r.h)>.01||Math.abs(m.s*100-r.s)>.001||(!bigA&&r.f&&(fm!=='c'||radio('yt')!=='3'||Math.abs(num('y',0)-r.f/3)>.0005))||(!bigA&&!r.f&&fm!==(r.fm||'0.2'));
+ const changed=Math.abs(m.h*100-r.h)>.01||Math.abs(m.s*100-r.s)>.001||(!bigA&&r.f&&(fm!=='c'||radio('yt')!=='3'||Math.abs(num('y',0)-r.f/3)>.0005))||(!bigA&&!r.f&&!r.yi&&fm!==(r.fm||'0.2'))||(r.yi&&(fm!=='c'||Math.abs(num('y',0)-r.yi)>.0005));
  $('mod').hidden=!changed;$('modt').textContent=`${r.n} tarifinden değiştirildi`;
  $('tray').innerHTML=tray(m.n,m.w,m.h);
- $('tl').textContent=`${m.n} top × ${pct(m.w)} g`;$('tot').textContent=g(m.T);
+ $('tl').textContent=`${m.n} ${U} × ${pct(m.w)} g`;$('tot').textContent=g(m.T);
  const saltWhen=r.salt.startsWith('Tuz başta')?'başta, suyla':'en sonda';
  const it=[['Un',m.Fl,'--fl','%100'],['Su',m.Wa,'--wa','%'+pct(m.h*100)],['Tuz',m.Sa,'--sa','%'+pct(m.s*100)+' · '+saltWhen],[m.yn,m.Ye,'--ye','%'+pct(m.Yp*100)]];
  $('ings').innerHTML=it.map(([k,v,c,p])=>`<div class="ing" style="--c:var(${c})"><span><i></i>${esc(k)}</span><b>${g(v)}</b><small>${esc(p)}</small></div>`).join('');
@@ -554,13 +700,13 @@ function render(){
  const lst=rows=>`<ul>${rows.map(([k,v])=>`<li><span>${esc(k)}</span><b>${g(v)}</b></li>`).join('')}</ul>`;
  $('phs').innerHTML=bigA?`<div class="ph">${m.list.map(([t,rows])=>`<div><h3>${esc(t)}</h3>${lst(rows)}</div>`).join('')}</div>`:'';
  $('ex').textContent=m.ex.length?'Ayrıca: '+m.ex.map(([k,v])=>k+' '+v).join(', '):'';
- $('per').textContent=`Bir topta: ${g(m.Fl/m.n)} un · ${g(m.Wa/m.n)} su · ${g(m.Sa/m.n)} tuz · ${g(m.Ye/m.n)} maya`;
+ $('per').textContent=`Bir ${U}${r.pd?'de':'ta'}: ${g(m.Fl/m.n)} un · ${g(m.Wa/m.n)} su · ${g(m.Sa/m.n)} tuz · ${g(m.Ye/m.n)} maya`;
  $('mbar').innerHTML=it.map(([k,v])=>`<div>${esc(k.split(' ')[0])}<b>${g(v)}</b></div>`).join('');
  // yapılış
  $('yn').textContent=r.n;$('ysalt').textContent=r.salt;$('ym').textContent=r.m;
- $('yl').innerHTML=`<h3>${m.n} top × ${pct(m.w)} g · %${pct(m.h*100)} su</h3>`+m.list.map(([t,rows])=>(t?`<h3>${esc(t)}</h3>`:'')+lst(rows)).join('')+(m.ex.length?`<ul>${m.ex.map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('')}</ul>`:'');
+ $('yl').innerHTML=`<h3>${m.n} ${U} × ${pct(m.w)} g · %${pct(m.h*100)} su</h3>`+m.list.map(([t,rows])=>(t?`<h3>${esc(t)}</h3>`:'')+lst(rows)).join('')+(m.ex.length?`<ul>${m.ex.map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('')}</ul>`:'');
  const d=S.done[r.id]||[];
- $('st').innerHTML=r.st.map((x,i)=>{const plain=tpl(x,m);return `<li class="${/tuz\S*\s[^.]*\bekle/i.test(plain)?'salt':''}"><label><input type="checkbox" data-i="${i}"${d.includes(i)?' checked':''}><span>${tpl(esc(x),m,1)}</span></label></li>`}).join('');
+ $('st').innerHTML=stepsOf(r).map((x,i)=>{const plain=tpl(x,m);return `<li class="${/tuz\S*\s[^.]*\bekle/i.test(plain)?'salt':''}"><label><input type="checkbox" data-i="${i}"${d.includes(i)?' checked':''}><span>${tpl(esc(x),m,1)}</span></label></li>`}).join('');
  $('yno').innerHTML=(r.note?esc(r.note)+' ':'')+(r.src?'Kaynak: '+r.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · '):'');
  prog();
  // katlama
@@ -570,22 +716,24 @@ function render(){
  const rows=[[0,'Yoğurma biter: kabın ağzını kapat, hamur dinlensin.',0]];
  for(let k=1;k<=F.k;k++)rows.push([k*F.gap,`${k}. set: 4 ${F.t==='coil'?'kaldırma':'katlama'}. Hamur ${k===1?'gevşek ve yapışkan; nazik ol':k===F.k?'artık pürüzsüz ve gergin olmalı':'her sette biraz daha toparlanır'}.`,1]);
  rows.push([F.k*F.gap+F.gap,'Pencere testi: misket kadar hamuru parmaklarınla ince bir zar gibi ger. Yırtılmadan ışık geçiriyorsa gluten hazır; yırtılıyorsa bir set daha yap.',0]);
- rows.push([F.k*F.gap+F.gap,`Sonra tarifteki mayalanmaya devam et; toplara bölerken (${pct(m.w)} g) kenarları alta kıvırıp yüzeyi gerginleştir.`,0]);
+ rows.push([F.k*F.gap+F.gap,`Sonra tarifteki mayalanmaya devam et; ${r.pd?'parçalara':'toplara'} bölerken (${pct(m.w)} g) kenarları alta kıvırıp yüzeyi gerginleştir.`,0]);
  $('ftl').innerHTML=rows.map(([t,x,f])=>`<li class="${f?'f':''}"><time>${hm(t)}</time><span>${esc(x)}</span></li>`).join('');
  $('fhow').innerHTML=`<h3 style="margin-top:0">${esc(hw[0])} nasıl yapılır?</h3><p>${esc(hw[1])}</p>
 <h3>Ne zaman durmalı?</h3><p>Hamur gerilmeye direnç gösterip kopmaya başlarsa o seti bitir; gluten dinlenince sonraki sette yine esner. Her sette hamur daha pürüzsüz, daha az yapışkan olmalı.</p>
 <h3>Püf noktaları</h3><p>Elini un yerine suyla ıslat; un eklemek hidrasyonu bozar. Kabı kapalı tut ki yüzey kurumasın. Biga ya da yüksek sulu (%68+) hamurda bobin katlama daha nazik, %65'in altında germe-katlama yeterli. Toplara böldükten sonra hamur direnirse 15–20 dakika dinlendirip öyle topla; açarken direnirse birkaç dakika bekle.</p>`;
- $('cbake').innerHTML=r.bake?`<b>${esc(r.n)} için kaynağın notu:</b> ${esc(r.bake)}`:'Fanlı fırında dereceyi 10–20 °C düşür. Fırın göstergesi gerçek ısıyı yansıtmayabilir; fırın termometresi işini kolaylaştırır.';
+ $('czt').innerHTML=C?`<div class="czt"><div class="m">Taş hedefi (asıl ölçü)<b>${CZT[r.id][1]} °C</b>uygun aralık ${rng(r.id)} °C</div><div>Fırın içi<b>${CZT[r.id][0]} °C</b>kubbe altındaki hava</div><div>Pişirme<b>${esc(CZ[r.id][2].m.replace('saniye','sn').replace('dakika','dk'))}</b>düşük alev, taş dönerken</div></div><p class="note" style="margin:0 0 14px">Kararı taş verir: fırın içi hazır görünse de taş soğuksa üst yanar, taban çiğ kalır. Taş çok sıcaksa taban yanar. Cozze\'nin ekranı ile taşın gerçek sıcaklığı farklı olabilir; kızılötesi termometreyle taşın ortasını ölç.</p>`:'';
+ $('gaz').innerHTML=C?`<h2>Tüp ve alev: 29 mbar dedantör</h2><div class="tips">${GAZ.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div>`:'';
+ $('cbake').innerHTML=C?'Değerler, Napoliten pizza için yayımlanan taş (343–450 °C) ve fırın içi (430–500 °C) sıcaklıkları ile hamurun suyu, yağı ve şekerine göre belirlendi. Yağlı hamur ve pide değerleri tahmindir; ilk denemede gözünle ayarla.':r.bake?`<b>${esc(r.n)} için kaynağın notu:</b> ${esc(r.bake)}`:'Fanlı fırında dereceyi 10–20 °C düşür. Fırın göstergesi gerçek ısıyı yansıtmayabilir; fırın termometresi işini kolaylaştırır.';
  oven();
  // tarif kartları
  document.querySelectorAll('.rcard').forEach(c=>{c.classList.toggle('on',c.dataset.id===r.id);
-  const x=byId(c.dataset.id),q=x.g==='d'?calcR(x,m.n,m.w,x.h/100,x.s/100,x.f?3:1,x.f?x.f/300:+(x.fm||'0.2')/100,0):calcR(x,m.n,m.w,x.h/100,x.s/100,3,0,(x.p??50)/100);
-  c.querySelector('.mine').innerHTML=`${m.n} top × ${pct(m.w)} g için: <em>${g(q.Fl)}</em> un · <em>${g(q.Wa)}</em> su · <em>${g(q.Sa)}</em> tuz · <em>${g(q.Ye)}</em> ${x.f||x.g==='b'?'yaş':'instant'} maya`});
+  const x=byId(c.dataset.id),cw=x.pd||r.pd?(x===r?m.w:x.w||250):m.w,q=x.g==='d'?calcR(x,m.n,cw,x.h/100,x.s/100,x.f?3:1,x.f?x.f/300:+(x.yi||x.fm||'0.2')/100,0):calcR(x,m.n,cw,x.h/100,x.s/100,3,0,(x.p??50)/100);
+  c.querySelector('.mine').innerHTML=`${m.n} ${x.pd?'pide':'top'} × ${pct(cw)} g için: <em>${g(q.Fl)}</em> un · <em>${g(q.Wa)}</em> su · <em>${g(q.Sa)}</em> tuz · <em>${g(q.Ye)}</em> ${x.f||x.g==='b'?'yaş':'instant'} maya`});
  // kopya metni
- txt=`Pizza hamuru — ${r.n}\n${m.n} top × ${pct(m.w)} g (toplam ${g(m.T)}), %${pct(m.h*100)} hidrasyon, %${pct(m.s*100)} tuz\n`+
+ txt=`${r.pd?'':'Pizza hamuru — '}${r.n}\n${m.n} ${U} × ${pct(m.w)} g (toplam ${g(m.T)}), %${pct(m.h*100)} hidrasyon, %${pct(m.s*100)} tuz\n`+
   m.list.map(([t,rows])=>(t?`\n${t}:\n`:'\n')+rows.map(([k,v])=>`${k}: ${g(v)}`).join('\n')).join('\n')+
   (m.ex.length?'\n'+m.ex.map(([k,v])=>`${k}: ${v}`).join('\n'):'')+(bigA?'':`\nFermantasyon: ${fm==='c'?'kendi oranım':document.querySelector('input[name="fm"]:checked+span').innerText.replace('\n',' ')}`)+
-  `\n${r.salt}.\n\nYapılış:\n`+r.st.map((x,i)=>`${i+1}. ${tpl(x,m)}`).join('\n')+
+  `\n${r.salt}.\n\nYapılış:\n`+stepsOf(r).map((x,i)=>`${i+1}. ${tpl(x,m)}`).join('\n')+
   `\n\nKatlama: ${F.k} set, ${F.gap} dakika arayla (${hw[0].toLowerCase()}).`;
  S.v={n:$('n').value,w:$('w').value,h:$('h').value,s:$('s').value,y:$('y').value,bp:$('bp').value,bf:$('bf').value,r:r.id,yt:radio('yt'),fm,ov:radio('ov')};save();
 }
@@ -593,15 +741,13 @@ const prog=()=>{const b=[...$('st').querySelectorAll('input')],c=b.filter(x=>x.c
  $('pg').style.width=(b.length?c/b.length*100:0)+'%';$('pgt').textContent=`${c}/${b.length} adım`};
 
 const card=r=>{const pills=[`Su %${pct(r.h)}`,`Tuz %${pct(r.s)}`];
- if(r.f)pills.push(`Yaş maya %${pct(r.f)}`);if(r.g==='b')pills.push(r.p?`Biga %${r.p}`:'Biga %30–100');
+ if(r.yi)pills.push(`İnstant maya %${pct(r.yi)}`);if(r.f)pills.push(`Yaş maya %${pct(r.f)}`);if(r.g==='b')pills.push(r.p?`Biga %${r.p}`:'Biga %30–100');
  return `<article class="card rcard" data-id="${r.id}"><h3>${esc(r.n)}</h3><div class="who">${esc(r.who)}</div>
 <div class="pills">${pills.map(p=>`<span>${esc(p)}</span>`).join('')}<span>${esc(r.salt)}</span></div>
-${r.ing?`<ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<p>${esc(r.m)}</p><div class="mine"></div>
+${r.ing?`<ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<p>${esc(r.m)}</p><div class="coz"><b>Cozze 17"</b> · taş <b>${CZT[r.id][1]} °C</b> (${rng(r.id)}) · fırın içi ${CZT[r.id][0]} °C · düşük alev · ${esc(CZ[r.id][2].m)}</div><div class="mine"></div>
 ${r.src?`<div class="src" style="margin:0">${r.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div>`:''}
 <button type="button" data-use="${r.id}">Bununla hesapla</button></article>`};
-$('rcs').innerHTML=`<div class="sect">Doğrudan hamur</div><div class="rc">${R.filter(r=>r.g==='d').map(card).join('')}</div>
-<div class="sect">Bigalı (ön mayalı)</div><div class="rc">${R.filter(r=>r.g==='b').map(card).join('')}</div>`;
-$('crisp').innerHTML=CRISP.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
+$('rcs').innerHTML=DG.map(([t,f])=>`<div class="sect">${t}</div><div class="rc">${R.filter(f).map(card).join('')}</div>`).join('');
 $('refs').innerHTML='Fırın, katlama ve çıtırlık bilgilerinin kaynakları: '+REFS.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ');
 
 // zamanlayıcı
