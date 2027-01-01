@@ -7,171 +7,246 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<meta name="theme-color" content="#c96442">
+<meta name="theme-color" content="#c45530">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pizza Hamuru">
-
-<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, internetsiz çalışan interaktif uygulama. Doğrudan hamurlar (kendi %68 tarifim, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo, Paolo Moccia, Otronto W400 Direkt 24s Poolish'siz, Otronto W400 Direkt 48–72s Poolish'siz), ön mayalı biga ve Poolish tarifleri (7thfloorpizza %100 Biga, Otronto W400 Biga %50 Poolish'siz ve Otronto W400 Poolish %30 dahil) ve Ramazan pidesi. Sos/peynir/semola ölçüsü, geriye dönük zaman planlayıcı, katlama zamanlayıcısı, Cozze 17 canlı fazlı pişirme sayacı, Otronto W400 teknik kimlik ve hızlı sorun giderme içerir.">
+<meta name="description" content="Otronto Tipo 00 (W 400), Biga, Poolish, doğrudan Napoliten pizza hamuru ve Ramazan pidesi için internetsiz fırıncı yüzdesi hesaplayıcı, zaman planlayıcı ve detaylı adım adım yapılış rehberi.">
+<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, internetsiz çalışan interaktif uygulama. Doğrudan hamurlar (kendi %68 tarifim, Danilo Zanna, Otronto W400 Direkt 24s Poolish'siz, Otronto W400 Direkt 48–72s Poolish'siz), ön mayalı biga ve Poolish tarifleri (Klasik biga, %70 contemporanea, 48 saat biga, Davide Esposito, 7thfloorpizza %100 Biga, Otronto W400 Biga %50 Poolish'siz, Otronto W400 Poolish %30) ve Ramazan pidesi. Sos/peynir/semola ölçüsü, geriye dönük zaman planlayıcı, detaylı adım adım yapılış, katlama zamanlayıcısı, Cozze 17 canlı fazlı pişirme sayacı, Otronto W400 teknik kimlik ve hızlı sorun giderme içerir.">
 <style>
-:root{color-scheme:light dark;--f:-apple-system,system-ui,sans-serif;
---bg:light-dark(#faf9f5,#1f1e1d);--card:light-dark(#fff,#2a2927);--sand:light-dark(#f0eee6,#30302e);
---ink:light-dark(#141413,#f5f4ee);--mut:light-dark(#6b6a64,#a8a69e);--line:light-dark(#e6e3d8,#3d3c38);
---acc:#d97757;--accd:light-dark(#b4532f,#ec9a7d);--hero:light-dark(#c96442,#a9502e);--tint:light-dark(#fbeee8,#3a2a23);
+:root{color-scheme:light dark;
+--f:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+--fd:Georgia,'Iowan Old Style','Palatino Linotype',serif;
+--bg:light-dark(#f9f6f0,#1a1816);
+--card:light-dark(#fffdf9,#252320);
+--sand:light-dark(#f1ece2,#302d29);
+--ink:light-dark(#1c1815,#f5f1ea);
+--mut:light-dark(#6c655c,#a9a196);
+--line:light-dark(#e6dfd2,#3b3732);
+--acc:#d97048;
+--accd:light-dark(#a84523,#f29c7a);
+--hero:light-dark(#c45530,#a34424);
+--hero2:light-dark(#9a3b1c,#7b2e15);
+--tint:light-dark(#fcede6,#382720);
+--ok:light-dark(#2e6642,#7fd19b);
+--okbg:light-dark(#eaf5ee,#203328);
+--sh:light-dark(0 2px 10px rgb(35 22 10/.05),0 2px 12px rgb(0 0 0/.28));
+--sh2:light-dark(0 10px 28px rgb(35 22 10/.09),0 10px 28px rgb(0 0 0/.38));
 --fl:#f6e7c8;--wa:#a9d6f2;--sa:#fff;--ye:#f6c453}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased}
 .pad{padding-left:max(16px,4vw,env(safe-area-inset-left));padding-right:max(16px,4vw,env(safe-area-inset-right))}
 .w{max-width:1180px;margin:0 auto}
 [hidden]{display:none!important}
-button{font:inherit;cursor:pointer;color:inherit}
-a{color:var(--accd)}
+button{font:inherit;cursor:pointer;color:inherit;transition:transform .12s ease,background .15s ease,border-color .15s ease,box-shadow .15s ease}
+button:active{transform:scale(.98)}
+a{color:var(--accd);text-underline-offset:2px}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+header{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
 header .w{display:flex;align-items:center;gap:10px 16px;flex-wrap:wrap;padding-block:10px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;margin-right:auto}
-.logo svg{flex:none}
-nav{display:flex;gap:4px;background:var(--sand);padding:4px;border-radius:999px}
-nav button{border:0;background:none;border-radius:999px;padding:0 16px;min-height:44px;font-weight:600;color:var(--mut)}
-nav button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 4px rgb(0 0 0/.14)}
-#inst{border:0;background:var(--hero);color:#fff;border-radius:999px;min-height:44px;padding:0 16px;font-weight:700}
-main{padding-block:22px 48px}
-h1{font-size:clamp(32px,5vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
-h2{font-size:24px;line-height:1.2;margin:34px 0 6px;font-weight:800}
-h3{font-size:18px;margin:0;font-weight:700}
-.sub{color:var(--mut);margin:0 0 18px;max-width:66ch}
-.grp{font-size:13px;font-weight:600;color:var(--mut);margin:12px 0 6px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--fd);font-weight:700;font-size:20px;letter-spacing:-.01em;margin-right:auto}
+.logo svg{flex:none;filter:drop-shadow(0 2px 4px rgb(0 0 0/.14))}
+nav{display:flex;gap:4px;background:var(--sand);padding:4px;border-radius:999px;border:1px solid var(--line)}
+nav button{border:0;background:none;border-radius:999px;padding:0 18px;min-height:42px;font-weight:700;font-size:15px;color:var(--mut)}
+nav button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgb(0 0 0/.12)}
+main{padding-block:24px 56px}
+h1{font-family:var(--fd);font-size:clamp(30px,4.8vw,44px);line-height:1.08;margin:0 0 8px;font-weight:700;letter-spacing:-.02em}
+h2{font-family:var(--fd);font-size:clamp(22px,3vw,28px);line-height:1.2;margin:38px 0 8px;font-weight:700;letter-spacing:-.015em}
+h3{font-size:18px;margin:0;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--mut);margin:0 0 18px;max-width:68ch;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh)}
+
+/* Tarifler araç çubuğu & kartları */
+.tarbar{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px 18px;box-shadow:var(--sh);display:grid;gap:12px;margin-bottom:16px}
+.tb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tb-lbl{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);min-width:86px}
+@media(max-width:600px){.tb-row{flex-direction:column;align-items:stretch;gap:6px}.tb-lbl{min-width:0}}
+.flt{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.flt button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;min-height:38px;padding:0 14px;font-size:14px;font-weight:700;color:var(--mut)}
+.flt button:hover{border-color:var(--acc);color:var(--ink)}
+.flt button.on{background:var(--hero);border-color:var(--hero);color:#fff;box-shadow:0 2px 8px rgb(196 85 48/.28)}
+.pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tarbar .pre{margin-top:0;flex:1}
+.pre button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;min-height:38px;padding:0 13px;font-size:14px;font-weight:700;color:var(--ink)}
+.pre button:hover{border-color:var(--acc)}
+.pre button.on{border-color:var(--hero);background:var(--tint);color:var(--accd)}
+.tfl-in{position:relative;display:inline-flex;align-items:center}
+.tfl-in input{font:inherit;font-size:15px;font-weight:800;color:var(--ink);background:var(--bg);border:1.5px solid var(--hero);border-radius:999px;min-height:38px;width:116px;padding:0 26px 0 12px;text-align:center;font-variant-numeric:tabular-nums}
+.tfl-in u{position:absolute;right:11px;text-decoration:none;color:var(--mut);font-size:13px;font-weight:700;pointer-events:none}
+.sect{margin:26px 0 12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.sect::after{content:"";flex:1;height:1px;background:var(--line)}
+.rc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:16px}
+.rcard{display:flex;flex-direction:column;gap:10px;padding:18px 20px;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.rcard:hover{transform:translateY(-2px);box-shadow:var(--sh2)}
+.rcard.on{border-color:var(--hero);box-shadow:0 0 0 2px var(--hero),var(--sh2)}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.rc-top h3{font-family:var(--fd);font-size:19px;line-height:1.2}
+.rc-sel{flex:none;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;background:var(--hero);color:#fff;padding:3px 9px;border-radius:999px}
+.rcard .who{font-size:13px;color:var(--mut);margin-top:-4px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pills span{font-size:12px;font-weight:700;background:var(--sand);color:var(--ink);border-radius:999px;padding:3px 10px}
+.pills span.ok{background:var(--okbg);color:var(--ok)}
+.pills span.hi{background:var(--tint);color:var(--accd)}
+.rcard p{margin:0;font-size:14px;color:var(--mut);line-height:1.5}
+.mgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--tint);border-radius:14px;padding:10px 8px;text-align:center}
+.mgrid div{display:flex;flex-direction:column;gap:1px}
+.mgrid span{font-size:11px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.mgrid b{font-size:15px;font-weight:800;color:var(--accd);font-variant-numeric:tabular-nums;line-height:1.2}
+.mgrid small{font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.rcard .coz{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--sand);border-radius:12px;padding:8px 12px;font-size:13px}
+.rc-det{font-size:13px;color:var(--mut)}
+.rc-det summary{cursor:pointer;font-weight:700;color:var(--accd);list-style:none;display:inline-flex;align-items:center;gap:4px}
+.rc-det summary::-webkit-details-marker{display:none}
+.rc-det summary::before{content:"▸";font-size:12px;transition:transform .15s}
+.rc-det[open] summary::before{transform:rotate(90deg)}
+.rc-det ul{margin:6px 0 4px;padding-left:18px;color:var(--ink)}
+.rcard .usebtn{margin-top:auto;min-height:46px;border-radius:14px;border:0;background:var(--hero);color:#fff;font-weight:700;font-size:15px;box-shadow:0 2px 8px rgb(196 85 48/.24)}
+.rcard .usebtn:hover{background:var(--hero2)}
+
+/* Hesapla sekmesi */
+.grp{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:12px 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
 .chip{position:relative;flex:none}
 @media(max-width:600px){.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:2px 16px 6px;scrollbar-width:none}}
 .chip input,.seg input{position:absolute;opacity:0;pointer-events:none}
-.chip span{display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:600;cursor:pointer}
-.chip input:checked+span{background:var(--hero);border-color:var(--hero);color:#fff}
+.chip span{display:flex;align-items:center;min-height:42px;padding:0 15px;border-radius:999px;background:var(--card);border:1.5px solid var(--line);font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip span:hover{border-color:var(--acc)}
+.chip input:checked+span{background:var(--hero);border-color:var(--hero);color:#fff;box-shadow:0 2px 10px rgb(196 85 48/.28)}
 .chip input:focus-visible+span,.seg input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
-.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:20px;align-items:start;margin-top:18px}
+.calc{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1.08fr);gap:22px;align-items:start;margin-top:18px}
 @media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}.res{order:-1}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px}
-.ctl{display:grid;gap:18px}
-.lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;margin-bottom:6px}
-.hint{font-size:13px;color:var(--mut);margin-top:5px}
-.num{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;gap:8px}
-.num button,.ghost{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--sand);font-size:24px;font-weight:600;line-height:1}
+.ctl{display:grid;gap:20px}
+.csec{display:grid;gap:14px}
+.csec+.csec{border-top:1px solid var(--line);padding-top:18px}
+.csec-h{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--accd);display:flex;align-items:center;gap:8px}
+.lab{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:15px;margin-bottom:6px}
+.hint{font-size:13px;color:var(--mut);margin-top:6px;line-height:1.4}
+.num{display:grid;grid-template-columns:50px minmax(0,1fr) 50px;gap:8px}
+.num button,.ghost{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--sand);font-size:22px;font-weight:700;line-height:1}
+.num button:hover,.ghost:hover{border-color:var(--acc)}
 .num div{position:relative}
-.num input,select{font:inherit;font-size:20px;font-weight:800;text-align:center;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;min-height:50px;width:100%;padding:0 34px;font-variant-numeric:tabular-nums}
+.num input,select{font:inherit;font-size:20px;font-weight:800;text-align:center;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;min-height:48px;width:100%;padding:0 34px;font-variant-numeric:tabular-nums}
 .num input::-webkit-inner-spin-button,.num input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .num input{-moz-appearance:textfield;appearance:textfield}
-.num u{position:absolute;right:12px;top:50%;transform:translateY(-50%);text-decoration:none;color:var(--mut);font-weight:600;font-size:15px;pointer-events:none}
+.num u{position:absolute;right:12px;top:50%;transform:translateY(-50%);text-decoration:none;color:var(--mut);font-weight:700;font-size:14px;pointer-events:none}
 .num u.l{right:auto;left:12px}
-select{font-size:16px;font-weight:500;text-align:left;padding:0 12px}
-.pre{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
-.pre button{border:1.5px solid var(--line);background:var(--bg);border-radius:999px;min-height:40px;padding:0 12px;font-size:14px;font-weight:600}
-.pre button.on{border-color:var(--acc);color:var(--accd)}
-.tfl-in{position:relative;display:inline-flex;align-items:center}
-.tfl-in input{font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid var(--acc);border-radius:999px;min-height:40px;width:116px;padding:0 28px 0 12px;text-align:center;font-variant-numeric:tabular-nums}
-.tfl-in u{position:absolute;right:12px;text-decoration:none;color:var(--mut);font-size:14px;font-weight:600;pointer-events:none}
-.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,120px),1fr));gap:6px}
+select{font-size:15px;font-weight:600;text-align:left;padding:0 12px}
+.rng{width:100%;accent-color:var(--hero);height:6px;margin:10px 0 2px;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,116px),1fr));gap:6px}
 .seg label{position:relative}
-.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:4px 10px;border-radius:14px;border:1.5px solid var(--line);font-size:14px;font-weight:600;line-height:1.25;cursor:pointer;background:var(--bg)}
-.seg input:checked+span{border-color:var(--acc);background:var(--tint);color:var(--accd)}
+.seg span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;padding:4px 10px;border-radius:14px;border:1.5px solid var(--line);font-size:13.5px;font-weight:700;line-height:1.25;cursor:pointer;background:var(--bg)}
+.seg input:checked+span{border-color:var(--hero);background:var(--tint);color:var(--accd)}
 .mod{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--sand);border-radius:14px;padding:8px 8px 8px 14px;font-size:14px}
-.mod button{border:0;background:var(--card);border-radius:10px;min-height:40px;padding:0 12px;font-weight:600}
-.res{background:var(--hero);color:#fff;border-radius:26px;padding:20px;position:sticky;top:86px}
+.mod button{border:0;background:var(--card);border-radius:10px;min-height:38px;padding:0 12px;font-weight:700}
+
+/* Sonuç kartı */
+.res{background:linear-gradient(155deg,var(--hero),var(--hero2));color:#fff;border-radius:26px;padding:22px;position:sticky;top:84px;box-shadow:0 14px 36px rgb(160 60 28/.28)}
 @media(max-width:860px){.res{position:static}}
 .res svg{display:block;width:100%;height:auto}
-.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;border-top:1px solid rgb(255 255 255/.25);padding-top:12px;margin-top:6px}
-.tot b{font-size:clamp(26px,4vw,36px);font-weight:800}
+.tot{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:600;border-top:1px solid rgb(255 255 255/.24);padding-top:12px;margin-top:6px}
+.tot b{font-size:clamp(26px,4vw,36px);font-weight:800;font-variant-numeric:tabular-nums}
 .ings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.ing{background:rgb(0 0 0/.14);border-radius:18px;padding:12px 14px}
-.ing span{display:flex;align-items:center;gap:7px;font-size:14px;font-weight:600}
+.ing{background:rgb(0 0 0/.16);border:1px solid rgb(255 255 255/.12);border-radius:18px;padding:12px 14px}
+.ing span{display:flex;align-items:center;gap:7px;font-size:13.5px;font-weight:600;opacity:.95}
 .ing i{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
-.ing b{display:block;font-size:clamp(28px,4.6vw,40px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums}
-.ing small{font-size:13px;font-weight:500}
-.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:14px 0 6px;background:rgb(0 0 0/.15)}
+.ing b{display:block;font-size:clamp(26px,4.4vw,38px);line-height:1.1;font-weight:800;font-variant-numeric:tabular-nums;margin-top:2px}
+.ing small{font-size:12.5px;font-weight:500;opacity:.9}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:14px 0 6px;background:rgb(0 0 0/.18)}
 .bar div{height:100%}
 .ph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
 @media(max-width:420px){.ph{grid-template-columns:minmax(0,1fr)}}
-.ph div{background:rgb(0 0 0/.14);border-radius:18px;padding:12px 14px}
-.ph h3{font-size:15px;margin-bottom:4px}
+.ph div{background:rgb(0 0 0/.16);border:1px solid rgb(255 255 255/.12);border-radius:18px;padding:12px 14px}
+.ph h3{font-size:14.5px;margin-bottom:4px}
 .ph ul,.ylist ul{list-style:none;margin:0;padding:0}
-.ph li,.ylist li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed rgb(255 255 255/.25)}
+.ph li,.ylist li{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px dashed rgb(255 255 255/.24);font-size:14.5px}
 .ph li:last-child,.ylist li:last-child{border:0}
 .ph b,.ylist b{font-variant-numeric:tabular-nums}
-.per{font-size:14px;font-weight:500;margin-top:12px}
-.ex{font-size:14px;font-weight:600;margin-top:8px}
+.per{font-size:13.5px;font-weight:500;margin-top:12px;opacity:.95}
+.ex{font-size:14px;font-weight:700;margin-top:8px}
 .acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:16px}
 .acts button{min-height:48px;border-radius:14px;font-weight:700;border:2px solid #fff;background:#fff;color:var(--hero)}
-.acts button+button{background:none;color:#fff}
-.mbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--hero);color:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgb(0 0 0/.18);font-size:13px;text-align:center}
-.mbar b{display:block;font-size:18px;font-variant-numeric:tabular-nums}
-.yg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px;align-items:start}
-@media(max-width:860px){.yg{grid-template-columns:minmax(0,1fr)}}
+.acts button+button{background:rgb(255 255 255/.12);color:#fff}
+.acts button+button:hover{background:rgb(255 255 255/.22)}
+.mbar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--hero);color:#fff;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:8px max(12px,env(safe-area-inset-left)) calc(8px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgb(0 0 0/.2);font-size:12.5px;text-align:center}
+.mbar b{display:block;font-size:17px;font-variant-numeric:tabular-nums}
+
+/* Yapılış sekmesi */
 .yhead{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:6px}
-.badge{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:var(--hero);color:#fff;font-weight:700;font-size:14px}
-.ylist{background:var(--hero);color:#fff;border-radius:22px;padding:18px 20px}
-.ylist h3{font-size:15px;margin:10px 0 4px}.ylist h3:first-child{margin-top:0}
-.prog{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.badge{display:inline-flex;align-items:center;min-height:30px;padding:0 12px;border-radius:999px;background:var(--hero);color:#fff;font-weight:700;font-size:13.5px}
+.ymeta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px;margin:14px 0 20px}
+.ymeta div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:var(--sh)}
+.ymeta span{display:block;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+.ymeta b{display:block;font-size:16px;font-weight:800;color:var(--ink);margin-top:2px}
+.yg{display:grid;grid-template-columns:minmax(0,.74fr) minmax(0,1.26fr);gap:22px;align-items:start}
+@media(max-width:860px){.yg{grid-template-columns:minmax(0,1fr)}}
+.ylist{background:linear-gradient(155deg,var(--hero),var(--hero2));color:#fff;border-radius:22px;padding:20px;box-shadow:0 10px 28px rgb(160 60 28/.22);position:sticky;top:84px}
+@media(max-width:860px){.ylist{position:static}}
+.ylist h3{font-size:14.5px;margin:14px 0 6px;padding-top:10px;border-top:1px solid rgb(255 255 255/.22)}
+.ylist h3:first-child{margin-top:0;padding-top:0;border-top:0;font-size:16px}
+.ychk{font-size:13px;opacity:.92;line-height:1.5;margin-top:6px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:14px}
 .prog div{flex:1;height:10px;border-radius:5px;background:var(--sand);overflow:hidden}
-.prog i{display:block;height:100%;background:var(--acc);width:0}
-.prog span{font-weight:700;font-variant-numeric:tabular-nums}
+.prog i{display:block;height:100%;background:var(--hero);width:0}
+.prog span{font-weight:800;font-size:14px;font-variant-numeric:tabular-nums}
 .ghost{font-size:14px;padding:0 14px;min-height:40px}
-ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
-ol.steps li{counter-increment:s}
-ol.steps label{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:12px}
+ol.steps li{counter-increment:s;background:var(--bg);border:1.5px solid var(--line);border-radius:18px;padding:14px 16px;transition:border-color .15s ease,background .15s ease}
+ol.steps li.salt{background:var(--tint);border-color:color-mix(in srgb,var(--hero) 45%,var(--line))}
+ol.steps label{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;cursor:pointer;align-items:start}
 ol.steps input{position:absolute;opacity:0}
-ol.steps label::before{content:counter(s);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--line);font-weight:700;font-size:15px}
-ol.steps input:checked~span{color:var(--mut);text-decoration:line-through;text-decoration-color:var(--acc)}
-ol.steps li:has(input:checked) label::before{content:"✓";background:var(--acc);border-color:var(--acc);color:#fff}
-ol.steps li:has(input:focus-visible) label{outline:3px solid var(--acc);outline-offset:2px;border-radius:10px}
-ol.steps .salt label{background:var(--tint);border-radius:12px;border-bottom-color:transparent}
-ol.steps .salt span::before{content:"Tuz";display:inline-block;background:var(--hero);color:#fff;border-radius:6px;padding:0 7px;margin-right:8px;font-size:13px;font-weight:700}
-ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
-.note{font-size:14px;color:var(--mut);margin:12px 0 0}
+ol.steps label::before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px;margin-top:2px;flex:none}
+ol.steps li:has(input:checked){opacity:.74;background:var(--sand)}
+ol.steps li:has(input:checked) .st-body{text-decoration:line-through;text-decoration-color:var(--acc);color:var(--mut)}
+ol.steps li:has(input:checked) label::before{content:"✓";background:var(--ok);border-color:var(--ok);color:#fff}
+ol.steps li:has(input:focus-visible){outline:3px solid var(--acc);outline-offset:2px}
+.st-top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:5px}
+.st-ttl{font-weight:800;font-size:15.5px;color:var(--ink)}
+.st-meta{font-size:12px;font-weight:700;background:var(--sand);color:var(--mut);padding:2px 9px;border-radius:999px;font-variant-numeric:tabular-nums}
+ol.steps .salt .st-ttl::before{content:"Tuz";display:inline-block;background:var(--hero);color:#fff;border-radius:6px;padding:1px 7px;margin-right:7px;font-size:12px;font-weight:800;vertical-align:1px}
+.st-body{display:block;font-size:15px;line-height:1.58;color:var(--ink)}
+.st-body b{font-variant-numeric:tabular-nums;color:var(--accd)}
+.stip{margin-top:9px;padding:9px 12px;border-radius:12px;background:var(--card);border-left:3px solid var(--acc);font-size:13.5px;line-height:1.48;color:var(--mut)}
+.stip b{color:var(--ink)}
+.st-act{margin:10px 0 0 48px;display:flex;flex-wrap:wrap;gap:8px}
+.st-tm{border:1.5px solid var(--line);background:var(--card);color:var(--accd);border-radius:999px;min-height:34px;padding:0 12px;font-size:13px;font-weight:700}
+.st-tm:hover{border-color:var(--hero);background:var(--tint)}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0;line-height:1.5}
+
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;align-items:start}
 .tl{list-style:none;margin:12px 0 0;padding:0}
 .tl li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .tl time{font-weight:800;font-variant-numeric:tabular-nums;color:var(--accd)}
 .tl li.f time{background:var(--hero);color:#fff;border-radius:10px;text-align:center;align-self:start;padding:2px 0}
-.how h3{margin:14px 0 4px;font-size:16px}.how p{margin:0;font-size:15px}
-.src{font-size:13px;color:var(--mut);margin-top:12px}
+.how h3{margin:14px 0 4px;font-size:16px}.how p{margin:0;font-size:14.5px;color:var(--mut);line-height:1.55}
+.src{font-size:13px;color:var(--mut);margin-top:16px}
 .big{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px}
 .btn{min-height:48px;border-radius:14px;border:0;background:var(--hero);color:#fff;font-weight:700;padding:0 18px}
+.btn:hover{background:var(--hero2)}
 .oven svg{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}
 .stg{display:grid;gap:8px;margin-top:12px}
 .stg button{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:16px;padding:12px}
 .stg button i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--sand);font-weight:800}
-.stg button.on{border-color:var(--acc);background:var(--tint)}
+.stg button.on{border-color:var(--hero);background:var(--tint)}
 .stg button.on i{background:var(--hero);color:#fff}
-.stg b{display:block}.stg small{display:block;color:var(--mut);font-size:14px}
+.stg b{display:block}.stg small{display:block;color:var(--mut);font-size:13.5px}
 .sd{margin-top:12px;background:var(--sand);border-radius:16px;padding:14px 16px}
 .sd .kv{display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;margin-bottom:6px}
 .sd .kv span{color:var(--accd)}
 .tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin-top:12px}
-.tips div{background:var(--sand);border-radius:18px;padding:14px 16px;font-size:15px}
-.tips b{display:block;color:var(--accd);margin-bottom:2px}
-.crisp div{background:var(--tint)}
-.rc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
-.rcard{display:flex;flex-direction:column;gap:8px}
-.rcard.on{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
-.rcard .who{font-size:14px;color:var(--mut);margin-top:-4px}
-.pills{display:flex;flex-wrap:wrap;gap:6px}
-.pills span{font-size:13px;font-weight:600;background:var(--sand);border-radius:8px;padding:3px 9px}
-.rcard ul{margin:0;padding-left:18px;font-size:14px}
-.rcard p{margin:0;font-size:14px}
-.rcard .mine{background:var(--tint);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:600}
+.tips div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px;font-size:14.5px;box-shadow:var(--sh);line-height:1.5}
+.tips b{display:block;color:var(--accd);margin-bottom:3px;font-size:15px}
+.crisp div{background:var(--tint);border-color:transparent;box-shadow:none}
 .czt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-bottom:10px}
-.czt div{background:var(--sand);border-radius:18px;padding:12px 16px;font-size:14px}
-.czt div.m{background:var(--hero);color:#fff}
+.czt div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px;font-size:14px;box-shadow:var(--sh)}
+.czt div.m{background:linear-gradient(155deg,var(--hero),var(--hero2));color:#fff;border-color:transparent}
 .czt b{display:block;font-size:26px;line-height:1.2;font-variant-numeric:tabular-nums}
-.rcard .coz{background:var(--sand);border-radius:12px;padding:8px 10px;font-size:14px}
-.rcard .mine em{font-style:normal;color:var(--accd)}
-.rcard button{margin-top:auto;min-height:46px;border-radius:14px;border:0;background:var(--hero);color:#fff;font-weight:700}
-.sect{margin:26px 0 10px;font-size:15px;font-weight:700;color:var(--mut)}
-.tbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:7;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:var(--ink);color:var(--bg);border-radius:20px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px rgb(0 0 0/.3);width:min(560px,calc(100% - 24px))}
+.tbar{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));z-index:12;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;background:var(--ink);color:var(--bg);border-radius:20px;padding:8px 8px 8px 16px;box-shadow:0 10px 30px rgb(0 0 0/.32);width:min(560px,calc(100% - 24px))}
 .tbar b{font-size:24px;font-variant-numeric:tabular-nums}
 .tbar span{flex:1;font-weight:600;font-size:14px}
-.tbar button{border:0;border-radius:12px;min-height:44px;padding:0 14px;font-weight:700;background:var(--acc);color:#fff}
+.tbar button{border:0;border-radius:12px;min-height:42px;padding:0 14px;font-weight:700;background:var(--acc);color:#fff}
 .tbar button+button{background:rgb(127 127 127/.3);color:inherit}
 .tbar.ring{animation:ring 1s infinite}
 @keyframes ring{50%{background:var(--hero);color:#fff}}
@@ -182,8 +257,8 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 .sgrid div{background:var(--sand);border-radius:14px;padding:10px 12px;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:14px}
 .sgrid span{color:var(--mut);font-size:13px}.sgrid b{font-variant-numeric:tabular-nums;white-space:nowrap}
 .dtrow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
-.dtrow label{font-size:14px;font-weight:600;color:var(--mut)}
-.dtrow input{flex:1;min-width:190px;font:inherit;font-size:16px;font-weight:600;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:44px;padding:0 12px}
+.dtrow label{font-size:14px;font-weight:700;color:var(--mut)}
+.dtrow input{flex:1;min-width:190px;font:inherit;font-size:15.5px;font-weight:700;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:12px;min-height:42px;padding:0 12px}
 .ptl{list-style:none;margin:14px 0 0;padding:0}
 .ptl li{display:grid;grid-template-columns:16px minmax(0,1fr);gap:10px;padding:0 0 12px;position:relative}
 .ptl li:last-child{padding-bottom:0}
@@ -191,7 +266,7 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 .ptl li:last-child::before{background:var(--hero)}
 .ptl li:not(:last-child)::after{content:"";position:absolute;left:7px;top:16px;bottom:0;width:2px;background:var(--line)}
 .ptl .phdr{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;font-weight:700}
-.ptl time{font-size:13px;font-weight:700;color:var(--accd);font-variant-numeric:tabular-nums}
+.ptl time{font-size:13px;font-weight:800;color:var(--accd);font-variant-numeric:tabular-nums}
 .ptl small{display:block;font-size:13px;color:var(--mut);margin-top:2px}
 .czlive{margin:0 0 16px}
 .czl-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
@@ -210,17 +285,17 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 .specs div{background:var(--sand);border-radius:14px;padding:10px 12px;font-size:13px;color:var(--mut)}
 .specs b{display:block;font-size:16px;color:var(--ink);margin-top:2px}
 .faq{display:grid;gap:8px;margin-top:12px}
-.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:var(--sh)}
 .faq summary{font-weight:700;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"+";font-size:20px;font-weight:700;color:var(--accd);flex:none}
 .faq details[open] summary::after{content:"−"}
-.faq p{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.faq p{margin:8px 0 0;font-size:14px;color:var(--mut);line-height:1.5}
 </style>
 </head>
 <body>
 <header class="pad"><div class="w">
-<div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#d97757"/><circle cx="17" cy="17" r="12" fill="#f6e7c8"/><circle cx="17" cy="17" r="9.5" fill="#c4452d"/><circle cx="13" cy="14" r="2.6" fill="#fff8ec"/><circle cx="21" cy="15" r="2.6" fill="#fff8ec"/><circle cx="16" cy="21" r="2.6" fill="#fff8ec"/><ellipse cx="20.5" cy="20.5" rx="2.6" ry="1.4" fill="#3c8a3f" transform="rotate(30 20.5 20.5)"/></svg>Pizza hamuru</div>
+<div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="16" fill="#c45530"/><circle cx="17" cy="17" r="12" fill="#f6e7c8"/><circle cx="17" cy="17" r="9.5" fill="#b83b24"/><circle cx="13" cy="14" r="2.6" fill="#fff8ec"/><circle cx="21" cy="15" r="2.6" fill="#fff8ec"/><circle cx="16" cy="21" r="2.6" fill="#fff8ec"/><ellipse cx="20.5" cy="20.5" rx="2.6" ry="1.4" fill="#3c8a3f" transform="rotate(30 20.5 20.5)"/></svg>Pizza hamuru</div>
 <nav role="tablist" aria-label="Bölümler">
 <button type="button" role="tab" data-v="tar" aria-selected="true">Tarifler</button>
 <button type="button" role="tab" data-v="calc" aria-selected="false">Hesapla</button>
@@ -232,50 +307,48 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 
 <section id="v-tar" role="tabpanel">
 <h1>Tarifini seç</h1>
-<p class="sub">Her kartta orijinal ölçüler ile seçtiğin un miktarı ve tarifin hidrasyon oranına göre çıkan gramajlar var. "Bununla hesapla" dersen hesaplayıcı ve yapılış adımları o tarife geçer.</p>
-<div class="pre" id="tflp" style="margin:0 0 10px"></div>
+<p class="sub">Un miktarını seç veya yaz; tüm tariflerin su, tuz, maya ve çıkacak beze sayısını anında karşılaştır. İstediğin karttan tek dokunuşla hesaplamaya ve detaylı yapılışa geç.</p>
+<div class="tarbar" id="tarBar">
+<div class="tb-row"><span class="tb-lbl">Filtrele</span><div class="flt" id="tflt"></div></div>
+<div class="tb-row"><span class="tb-lbl">Un miktarı</span><div class="pre" id="tflp"></div></div>
+</div>
 <div id="rcs"></div>
 </section>
 
 <section id="v-calc" role="tabpanel" hidden>
-<h1>Ne kadar un?</h1>
-<p class="sub">Un miktarını ve hidrasyon oranını belirle; su, tuz, maya, toplam hamur ve beze ağırlıkları fırıncı yüzdesiyle anında hesaplansın.</p>
+<h1>Hamurunu hesapla</h1>
+<p class="sub">Un miktarı ve hidrasyon oranını ayarla; su, tuz, maya, ön maya dağılımı ve beze ağırlıkları fırıncı yüzdesiyle anında güncellensin.</p>
 <div id="pick"></div>
 
 <div class="calc">
 <form class="card ctl" id="f" autocomplete="off">
+<div class="csec">
+<div class="csec-h">1 · Un ve Hidrasyon</div>
 <div>
 <div class="lab"><label for="fl">Un miktarı</label></div>
 <div class="num"><button type="button" data-s="fl" data-d="-50" aria-label="50 gram azalt">−</button><div><input id="fl" type="number" inputmode="numeric" min="100" max="20000" step="any" value="1000"><u>g</u></div><button type="button" data-s="fl" data-d="50" aria-label="50 gram arttır">+</button></div>
 <div class="pre" id="flp"></div>
 </div>
 <div>
-<div class="lab"><label for="h">Hidrasyon (su)</label></div>
+<div class="lab"><label for="h">Hidrasyon (su oranı)</label></div>
 <div class="num"><button type="button" data-s="h" data-d="-0.5" aria-label="Yarım puan azalt">−</button><div><u class="l">%</u><input id="h" type="number" inputmode="decimal" min="40" max="100" step="any" value="68"></div><button type="button" data-s="h" data-d="0.5" aria-label="Yarım puan arttır">+</button></div>
+<input class="rng" id="hr" type="range" min="50" max="85" step="0.5" value="68" aria-label="Hidrasyon kaydırıcısı">
+<div class="pre" id="hp"></div>
 <div class="hint" id="hh"></div>
 </div>
+</div>
+
+<div class="csec">
+<div class="csec-h">2 · Beze ve Fermantasyon</div>
 <div>
 <div class="lab"><label for="n" id="nl">Bölünecek top sayısı</label></div>
 <div class="num"><button type="button" data-s="n" data-d="-1" aria-label="Bir top azalt">−</button><div><input id="n" type="number" inputmode="numeric" min="1" max="60" step="1" value="6"><u id="nu">top</u></div><button type="button" data-s="n" data-d="1" aria-label="Bir top arttır">+</button></div>
 <div class="hint" id="nh"></div>
 </div>
-<div>
-<div class="lab"><label for="s">Tuz</label></div>
-<div class="num"><button type="button" data-s="s" data-d="-0.1" aria-label="0,1 puan azalt">−</button><div><u class="l">%</u><input id="s" type="number" inputmode="decimal" min="0" max="5" step="any" value="2"></div><button type="button" data-s="s" data-d="0.1" aria-label="0,1 puan arttır">+</button></div>
-<div class="hint" id="sh">Una göre. Napoliten için %2,5–3 arası tipik.</div>
-</div>
-<div>
-<div class="lab"><span id="ytl">Maya türü</span></div>
-<div class="seg" role="radiogroup" aria-labelledby="ytl">
-<label><input type="radio" name="yt" id="yt1" value="1" checked><span>İnstant kuru</span></label>
-<label><input type="radio" name="yt" id="yt2" value="1.25"><span>Aktif kuru</span></label>
-<label><input type="radio" name="yt" id="yt3" value="3"><span>Yaş maya</span></label>
-</div>
-</div>
 <div id="fmw">
-<div class="lab"><span id="fml">Fermantasyon</span></div>
+<div class="lab"><span id="fml">Fermantasyon süresi</span></div>
 <div class="seg" role="radiogroup" aria-labelledby="fml">
-<label><input type="radio" name="fm" id="fm1" value="0.4"><span>Aynı gün<br>6–8 saat oda</span></label>
+<label><input type="radio" name="fm" id="fm1" value="0.4"><span>Aynı gün<br>6–8s oda</span></label>
 <label><input type="radio" name="fm" id="fm2" value="0.2" checked><span>24 saat<br>buzdolabı</span></label>
 <label><input type="radio" name="fm" id="fm3" value="0.1"><span>48–72 saat<br>buzdolabı</span></label>
 <label><input type="radio" name="fm" id="fm4" value="c"><span>Kendi<br>oranım</span></label>
@@ -291,7 +364,25 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 <div class="lab" style="margin-top:12px"><label for="bf">Biga bekletme</label></div>
 <select id="bf"><option value="18">18 °C'de 16–18 saat (klasik)</option><option value="4">Buzdolabında 24 saat (önce 1 saat oda)</option></select>
 </div>
+</div>
+
+<div class="csec">
+<div class="csec-h">3 · Tuz ve Maya Türü</div>
+<div>
+<div class="lab"><label for="s">Tuz oranı</label></div>
+<div class="num"><button type="button" data-s="s" data-d="-0.1" aria-label="0,1 puan azalt">−</button><div><u class="l">%</u><input id="s" type="number" inputmode="decimal" min="0" max="5" step="any" value="2"></div><button type="button" data-s="s" data-d="0.1" aria-label="0,1 puan arttır">+</button></div>
+<div class="hint" id="sh">Una göre. Napoliten için %2,5–3 arası tipik.</div>
+</div>
+<div>
+<div class="lab"><span id="ytl">Maya türü</span></div>
+<div class="seg" role="radiogroup" aria-labelledby="ytl">
+<label><input type="radio" name="yt" id="yt1" value="1" checked><span>İnstant kuru</span></label>
+<label><input type="radio" name="yt" id="yt2" value="1.25"><span>Aktif kuru</span></label>
+<label><input type="radio" name="yt" id="yt3" value="3"><span>Yaş maya</span></label>
+</div>
+</div>
 <div class="mod" id="mod" hidden><span id="modt"></span><button type="button" id="rst">Tarif değerlerine dön</button></div>
+</div>
 </form>
 
 <div class="res" id="res" aria-live="polite">
@@ -302,7 +393,7 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 <div id="phs"></div>
 <div class="ex" id="ex"></div>
 <div class="per" id="per"></div>
-<div class="acts"><button type="button" id="cp">Tarifi kopyala</button><button type="button" id="go">Yapılışa geç →</button></div>
+<div class="acts"><button type="button" id="go">Yapılışa geç →</button><button type="button" id="cp">Tarifi kopyala</button></div>
 </div>
 </div>
 
@@ -315,6 +406,7 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 <div class="card" id="planCard">
 <h3 style="margin:0">Zaman planlayıcı</h3>
 <p class="hint" style="margin:4px 0 0">Hedef pişirme saatini seç; ön maya, yoğurma, bezeleme ve fırın yakma saatlerini geriye doğru hesaplayalım.</p>
+<div class="pre" id="bkp"></div>
 <div class="dtrow"><label for="bkt">Pişirme:</label><input id="bkt" type="datetime-local"></div>
 <ol class="ptl" id="ptl"></ol>
 </div>
@@ -324,6 +416,7 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 <section id="v-yap" role="tabpanel" hidden>
 <div class="yhead"><h1 id="yn" style="margin:0"></h1><span class="badge" id="ysalt"></span></div>
 <p class="sub" id="ym"></p>
+<div class="ymeta" id="ymeta"></div>
 <div class="yg">
 <div class="ylist" id="yl"></div>
 <div class="card">
@@ -332,6 +425,10 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 <p class="note" id="yno"></p>
 </div>
 </div>
+
+<h2>Hamur kıvamı, testler &amp; elle açma rehberi</h2>
+<p class="sub">Her aşamada hamurun doğru yolda olduğunu gözünle ve dokunarak anlaman için dört temel mutfak kontrolü.</p>
+<div class="tips" id="guide"></div>
 
 <h2>Katlama: ne zaman, nasıl?</h2>
 <p class="sub" id="fsub"></p>
@@ -419,195 +516,204 @@ const fx=(v,d)=>v.toFixed(d).replace('.',',');
 const g=v=>v>=100?Math.round(v)+' g':v>=10?fx(v,1)+' g':fx(v,2)+' g';
 const pct=v=>String(+(+v).toFixed(2)).replace('.',',');
 const YN={'1':'İnstant maya','1.25':'Aktif kuru maya','3':'Yaş maya'};
+
+// Her tarifte st: adım metinleri, sd: [aşama, süre/ısı, usta ipucu & hazır işareti, hızlı zamanlayıcı dk]
 const R=[
- {id:'std',g:'d',n:'Benim tarifim · %68',who:'Bu uygulamanın temel tarifi',h:68,s:2,salt:'Tuz en sonda',
+ {id:'std',g:'d',n:'Benim tarifim · %68',who:'Bu uygulamanın temel Napoliten tarifi',h:68,s:2,ddt:'23–25 °C',dur:'24 saat (seçilebilir)',salt:'Tuz en sonda',
   m:'%68 hidrasyon ve %2 tuz: her 100 g una 68 g su, 2 g tuz. Yumuşak, havalı ve kabarık kenarlı bir Napoliten hamuru; elini ıslatarak çalış.',
-  st:["Suyun yaklaşık %90'ını ({Wa*.9}) kaba al, {Ye} {yn} içinde erit (yaş mayayı ufala). Kalan {Wa*.1} suyu ve {Sa} tuzu bir kenarda beklet.",
-   "{Fl} unu azar azar ekleyerek karıştır; un bitince kalan suyu da yavaş yavaş ver.",
-   "Hamur toparlanıp pürüzsüzleşmeye başlayınca, yani yoğurmanın sonunda, tuzu ({Sa}) ekle.",
-   "Tuz tamamen dağılana kadar 5–8 dakika daha yoğur; hamur pürüzsüz ve hafif yapışkan olsun.",
-   "Kabın ağzını kapat ve aşağıdaki katlama planını uygula (30 dakika arayla 3 set bobin katlama).",
-   "{n} parçaya böl ({w} g), gergin toplar yap ve seçtiğin fermantasyonu uygula.",
-   "Buzdolabından çıkan toplar pişirmeden önce 2–3 saat oda sıcaklığında açılsın."],
+  st:["Suyun yaklaşık %90'ını ({Wa*.9}) geniş bir kaba al; {Ye} {yn} ekleyip parmak uçlarınla ya da çırpıcıyla tamamen erit (yaş maya kullanıyorsan ufalayıp 1 dk beklet). Kalan {Wa*.1} suyu ve {Sa} tuzu bir kenarda hazır tut.",
+   "{Fl} unu tek seferde değil, 2–3 partide ekleyerek karıştır. Kuru un kalmayınca kalan {Wa*.1} suyu azar azar yedir; hamur başlangıçta ele yapışkan görünecek, kesinlikle ekstra un ekleme.",
+   "Hamur toparlanıp pürüzsüzleşmeye başlayınca, yani yoğurmanın sonunda, tuzu ({Sa}) ekle ve hamura yedir.",
+   "Tuz tamamen eriyip hamur kabın kenarlarından ayrılana kadar 5–8 dakika daha yoğur; tezgâhta 'slap & fold' (vur-katla) tekniği yüksek sulu hamuru hızla toparlar.",
+   "Kabın ağzını hava almayacak şekilde kapat. Toplu mayalanmanın ilk 1,5 saatinde 30 dakika arayla 3 set bobin katlama uygula.",
+   "Hamuru {n} eşit parçaya böl (~{w} g). Her parçanın kenarlarını alta kıvırarak yüzeyi gergin, altı sıkıca kapalı toplar yap ve seçtiğin fermantasyonu (oda veya +4 °C buzdolabı) uygula.",
+   "Buzdolabından çıkan topları pişirmeden 2–3 saat önce kapağı kapalı kutuda oda sıcaklığına (20–22 °C) al; soğuk hamur yırtılır ve geri toplar. Merdane kullanmadan semola üstünde elle aç."],
+  sd:[['Maya ve su hazırlığı','2 dk · 16–20 °C','Yazın soğuk (10–14 °C), kışın ılık (22–24 °C) su kullan; hamur çıkış ısısı 25 °C\'yi geçmemeli.'],
+   ['Unu yedirme','4–5 dk','%68 hidrasyonda hamurun başlangıçta yapışkan olması normaldir; un serpmek yerine elini hafifçe ıslat.'],
+   ['Tuz ekleme','2 dk','Tuz mayayla ilk anda temas etmediği için fermantasyon dengeli başlar ve gluten ağı hızla sıkılaşır.'],
+   ['Ana yoğurma','5–8 dk · 23–25 °C','Hazır işareti: Hamurun yüzeyi pürüzsüz, hafif parlak olur ve parmağınla bastırınca iz yavaşça geri çıkar.',8],
+   ['Bobin katlama','3×30 dk (1,5 saat)','Her sette 4 yönden kaldırıp kendi altına katla; hamuru yırtmadan gerginleştirir.',30],
+   ['Bezeleme ve fermantasyon','10 dk + dinlenme','Bezelerin altını iyice kapat; altı açık kalan beze açarken ortadan delinir.'],
+   ['Odaya alma ve elle açma','2–3 saat · 20–22 °C','Parmak izi hafifçe geri dönüyorsa beze pişirmeye hazırdır; kenardan 2 cm bırakıp havayı dışa it.']],
   fold:{k:3,gap:30,t:'coil',src:0,when:'Tuz eklenip yoğurma bittikten sonra, toplu mayalanmanın ilk 1,5 saatinde. %68 suda hamur yapışkandır; bobin katlama onu yırtmadan toparlar.'}},
- {id:'danilo',g:'d',n:'Danilo Zanna',who:'İtalyan şef, MasterChef Türkiye jürisi',h:76,s:3,f:2,ex:{oil:12,sug:2},salt:'Tuz en sonda',
+
+ {id:'danilo',g:'d',n:'Danilo Zanna',who:'İtalyan şef · yüksek sulu, zeytinyağlı hızlı hamur',h:76,s:3,f:2,ddt:'22–24 °C',dur:'3 saat (aynı gün)',ex:{oil:12,sug:2},salt:'Tuz en sonda',
   ing:['500 g un','380 g su','10 g yaş maya','15 g tuz','60 ml zeytinyağı','10 g şeker'],
-  m:'Mayayı soğuk suda biraz bal ya da şekerle eritir, unu azar azar ekler, suyu yavaş yavaş verir; tuzu hamur toparlandıktan sonra, en sonda ekler.',
-  st:['{Ye} {yn} soğuk suda erit, çok az bal ya da şeker ({sug}) ekle ve kısa bir süre beklet.','{Fl} unu ekleyip karıştırmaya başla.',
-   'Suyu ({Wa}) bir anda değil, azar azar ekle. Şefin püf noktası bu: hamurun dokusunu bu aşama belirler.',
-   'Un ve su yedikten sonra tuzu ({Sa}) en son ekle. Hamur önce cıvık görünür, yoğurdukça toparlanır. Zeytinyağını ({oil}) bu sırada yedir.',
-   'Kapaklı bir kapta ya da üstüne birkaç delik açılmış streç film altında 2 saat mayalandır.',
-   'Ellerini hafifçe yağlayıp hamuru tezgâhta tekrar yoğur; hamur hafif yumuşak, akışkan kalmalı.',
-   '{n} parçaya böl ({w} g), tepsiye al ve 30 dakika daha dinlendir.','Tezgâhı ve hamuru hafifçe unla, elle aç ve tepsiye yerleştir.'],
+  m:'Mayayı soğuk suda biraz bal ya da şekerle eritir, unu azar azar ekler, suyu yavaş yavaş verir; tuzu hamur toparlandıktan sonra, en sonda ekler. Aynı gün 3 saatte yumuşacık, dolgun hamur verir.',
+  st:['{Ye} {yn} soğuk suyun küçük bir kısmında erit; içine {sug} şeker (ya da aynı ölçüde bal) ekleyip 2–3 dakika aktive olmasını bekle.',
+   '{Fl} unu geniş kaba al ve mayalı karışımla harmanlamaya başla.',
+   'Kalan suyu ({Wa} toplam) bir anda değil, 3–4 seferde azar azar ekle. Her eklemede hamurun suyu tamamen emmesini bekle; şefin püf noktası dokuyu bu aşamada kurmaktır.',
+   'Un ve su tamamen bütünleşince tuzu ({Sa}) en son ekle. Hamur başlangıçta cıvık görünür; yoğurdukça toparlanır. Tuz yedikten sonra zeytinyağını ({oil}) 2–3 seferde hamura yedir.',
+   'Kapaklı bir kapta (ya da üstüne birkaç delik açılmış streç film altında) 2 saat mayalandır; ilk 1 saat 20 dakikada 20 dk arayla 4 set bobin katlama yapmak %76 suyu harika toparlar.',
+   'Ellerini hafifçe yağlayıp hamuru tezgâhta kısaca toparla; hamur yumuşak, havadar ve hafif akışkan kalmalı — ekstra unla sertleştirme.',
+   '{n} eşit parçaya böl (~{w} g), yağlanmış tepsiye veya kapalı kaba alıp 30 dakika daha dinlendir.',
+   'Tezgâhı ve hamuru hafifçe unla; parmak uçlarınla bastırarak merdanesiz aç ve tepsiye yerleştir.'],
+  sd:[['Maya aktivasyonu','3 dk · soğuk su','Şeker/bal hem mayayı hızlı uyandırır hem ev fırınında kenarların altın rengi kızarmasını sağlar.',3],
+   ['Unla buluşturma','2–3 dk','Geniş bir kap kullan; %76 su yüksek olduğundan hamur ilk dakikalarda cıvık görünür.'],
+   ['Kademeli su (bassinage)','6–8 dk','Suyu tek seferde dökersen gluten dağılır; azar azar eklemek ipeksi bir ağ oluşturur.'],
+   ['Tuz ve zeytinyağı','5–6 dk','Önce tuzu tamamen yedir, sonra yağı ekle; yağ gluten bağlarını kaplamadan önce ağ kurulmuş olmalı.'],
+   ['Toplu mayalanma & katlama','2 saat · 22 °C','Hacim 2 katına yaklaşmalı; katlamalarda elini ıslatarak ya da hafif yağlayarak çalış.',20],
+   ['Hafif toparlama','2 dk','Hamurun içindeki gazı tamamen söndürme; sadece şekil alacak kadar nazikçe katla.'],
+   ['Beze dinlenmesi','30 dk','Dinlenen gluten açarken geri toplamaz; üstü kurumasın diye ört.',30],
+   ['Açma ve pişirme','5 dk','Yüksek yağ ve şeker nedeniyle Cozze\'de taş 290–320 °C, ev fırınında 250 °C idealdir.']],
   bake:'Kaynağa göre pizza yaklaşık 10 dakikada pişiyor; fırın derecesi verilmemiş. Sos için salça değil, ezilmiş ya da soyulmuş domates, tuz ve zeytinyağı kullanır.',
-  fold:{k:4,gap:20,t:'coil',src:0,when:'Şef katlama yapmıyor; %76 su çok yüksek olduğundan 2 saatlik mayalanmanın ilk 1,5 saatinde bobin katlama hamuru toparlar.'},
+  fold:{k:4,gap:20,t:'coil',src:0,when:'Şef katlama yapmıyor; %76 su çok yüksek olduğundan 2 saatlik mayalanmanın ilk 1 saat 20 dakikasında bobin katlama hamuru toparlar.'},
   src:[['Gurme Tarif (ölçüler)','https://www.gurmetarif.com/danilo-sefin-5-dakikada-yapilan-odun-firini-kivaminda-pizza-tarifi/'],['Akşam (yöntem)','https://www.aksam.com.tr/mor-papatya/danilo-zannanin-pizza-hamuru-tarifi-nefis-ve-kivaminda/haber-1251151']]},
- {id:'pepe',g:'d',n:'Franco Pepe',who:'Pepe in Grani, Caiazzo',h:62.5,s:2.75,f:0.625,w:250,salt:'Tuz başta, suyla',
-  ing:['800 g 00 un','500 ml su','5 g yaş maya','22 g tuz','15 g ekşi maya'],
-  m:'Tam %62,5 hidrasyon. Küçük bir miktar ekşi maya ile yaş mayayı birlikte kullanır; 30 cm\'lik 6–7 top çıkar. Napoli geleneğine uyup tuzu en başta suda eritir.',
-  st:['Geniş bir kaba yaklaşık {Fl*.125} un koy, {Wa} suyu ve {Sa} tuzun tamamını ekle; tuz eriyene kadar elle karıştır.',
-   '{Fl*.4} unu azar azar ekleyerek karıştırmaya devam et.','{Ye} {yn} ufalayarak ekle, ardından {Fl*.019} ekşi mayayı ekle.',
-   'Kalan unu ({Fl*.475}) da azar azar elle yedir.','Hafif unlanmış tezgâhta, parmaklarına yapışmayana kadar yaklaşık 15 dakika yoğur.',
-   'Hamuru kaba geri koy, oda sıcaklığında 4–5 saat dinlendir.','{n} parçaya böl ({w} g; şef 240–260 g kullanır), top yap ve 2 saat daha dinlendir.'],
-  bake:'Kaynakta pişirme adımı yok. Bu ölçüyle 30 cm\'lik 6–7 pizza çıkar.',
-  fold:{k:3,gap:30,t:'sf',src:0,when:'Kaynakta katlama yok. İstersen 4–5 saatlik dinlenmenin ilk 1,5 saatinde 3 set yap; hamur daha gergin ve düzgün kabarır.'},
-  src:[['Young and Foodish','https://youngandfoodish.com/?p=20915']]},
- {id:'coccia',g:'d',n:'Enzo Coccia',who:'La Notizia, Napoli',h:61.5,s:2.77,f:0.185,w:240,salt:'Tuz başta, suyla',
-  ing:['1 l su','1600–1650 g un','3 g yaş (bira) maya','45 g deniz tuzu'],
-  m:'Klasik Napoliten hamur: 22–25 °C oda sıcaklığında toplam 10–12 saat mayalanma. Tuzu en başta soğuk suda eritir.',
-  st:['Geniş, yuvarlak bir kaba {Wa} soğuk su (8–12 °C) koy, {Sa} deniz tuzunu ekleyip karıştır.','{Ye} {yn} ve unun %30\'unu ({Fl*.3}) ekleyip karıştır.',
-   'Kalan unu ({Fl*.7}) yavaş yavaş ekleyerek yaklaşık 20 dakika yoğur; pürüzsüz, yumuşak ve yapışmayan tek bir kütle elde edene kadar.',
-   'Nemli bir bezle örtüp yaklaşık 6 saat mayalandır.','{n} parçaya böl ({w} g; şef 230–250 g kullanır) ve top yap.',
-   'Topları 22–25 °C\'de 6 saat daha beklet.','Açarken parmak uçlarınla havayı ortadan kenarlara doğru it, iki elinle çevirerek genişlet.'],
-  bake:'Kaynakta pişirme adımı yok. Toplam mayalanma 22–25 °C\'de 10–12 saattir.',
-  fold:{k:2,gap:30,t:'sf',src:0,when:'Coccia 20 dakika yoğurduğu için katlama şart değil. İstersen 6 saatlik mayalanmanın başında 2 set yap.'},
-  src:[['Italian Style magazine','https://italianstyle.ristorazioneitalianamagazine.it/enzo-coccia-23']]},
- {id:'sorbillo',g:'d',n:'Gino Sorbillo',who:'Pizzeria Sorbillo, Napoli · ev tarifi',h:70,s:1.67,f:0.33,w:250,salt:'Tuz en sonda',
-  ing:['600 g 0 tipi un','420 g maden suyu (gazsız)','2 g yaş maya','10 g ince tuz'],
-  m:'Evde yapım için verdiği tarif: en iyi un, doğal su, doğru kadar maya, olabildiğince az tuz. Pizzeria hamurunda 1,5 kg una 1 l su, 45 g tuz ve 1 g maya kullanır.',
-  st:['{Ye} {yn} {Wa} oda sıcaklığındaki suda erit.','{Fl} unu azar azar, elle ekle. Hamur yapışkan olacak, bu normal.','Tuzu ({Sa}) en son, mayadan uzak ekle.',
-   'Katlama: kaba değen kenarı kaldırıp ortaya bastır, bunu bütün çevre boyunca yap; 15 dakika dinlendir. Toplam 3 tur tekrarla.',
-   'Mayalanma için iki yol: akşam yoğurup üstü kapalı olarak gece buzdolabında beklet ve sabah katlamalara devam et; ya da sabah yoğurup 8 saat ılık, cereyansız bir yerde (lambası açık, kapalı fırın) beklet.',
-   '{n} parçaya böl ({w} g); her birini düzleştir, kenarlarını ortaya katla, ters çevirip top yap.',
-   'Nemli bir bez altında, iki katına çıkana kadar yaklaşık 2 saat beklet.','İrmikli tezgâhta ortadan kenara doğru iterek kenarı oluştur, sonra iki elinle aç.'],
-  bake:'Şefin ev fırını yöntemi: 220 °C\'de soslu hamuru en alt rafta 12 dakika pişir, mozzarellayı ekleyip üst rafta 5 dakika daha. Taşla: fırını taşla birlikte en yüksek ısıda 1 saat ısıt; soslu 3 dakika, mozzarellayla 2 dakika, sonra 1 dakika ızgara altında.',
-  fold:{k:3,gap:15,t:'sf',src:1,when:'Şefin kendi yöntemi: tuzu ekledikten hemen sonra, 15 dakika arayla 3 tur.'},
-  src:[['Gustoblog (ev tarifi)','https://www.gustoblog.it/2025/04/04/pizza-sorbillo-la-ricetta-napoletana-a-casa-vostra'],['Panorama','https://www.panorama.it/panoramaditalia/napoli-la-doppia-pizza-di-gino-sorbillo']]},
- {id:'moccia',g:'d',n:'Paolo Moccia',who:'Tramonti kökenli, iki kez dünya şampiyonu · videoda kendisi anlatıyor',h:60,s:2.5,f:0.25,w:250,ex:{oil:6,oilN:'Ayçiçek yağı'},salt:'Tuz sonda, yağdan önce',
-  ing:['20 kg un: 17 kg 00 tipi + 3 kg çok tahıllı un','12 l su (%60)','50 g yaş maya (kg una 2,5 g)','500 g tuz (kg una 25 g)','1,2 kg ayçiçek yağı (%6)'],
-  m:'Her gün yaptığı ve iki dünya şampiyonluğu getiren klasik hamuru: Parma 2022 Pizza Classica ve Rimini Pizza Senza Frontiere. %60 su, %2,5 tuz, %0,25 yaş maya ve elektrikli fırın için %6 ayçiçek yağı; yağ suya sayılmaz, pizzaya renk ve çıtır kenar verir. "Gerçek pizza çiğnenen değil, ağızda eriyen pizzadır" diyor.',
-  st:['Unları karıştır: {Fl*.85} 00 tipi un + {Fl*.15} çok tahıllı ya da kavrulmuş tahıl unu. {Ye} {yn} ufalayıp una ekle ve 1 dakika karıştır.',
-   'Suyun büyük kısmını ({Wa*.83}) ekle, tamamını değil. Yavaş devirde 8 dakika karıştır; un suyu emip ağ oluşturur.',
-   'Kalan suyun çoğunu azar azar ekle; un yavaşça emsin. Hamur toparlanıp tek parça olunca ilk aşama biter.',
-   'Tuzu ({Sa}) ekle, çözünmesi için son bir yudum suyla birlikte yoğur.',
-   'Devri artır (ikinci hız) ve ayçiçek yağını ({oil}) 2–3 seferde, her seferinde öncekini emdikten sonra ekle. Toplam yoğurma 8–14 dakika.',
-   'Hamuru 10 dakika dinlendir. Üstüne biraz yağ sür ki kurumasın, kabuk bağlamasın.',
-   '{n} topa böl ({w} g; Moccia 240–260 g yapıyor) ve gergin topla.',
-   'Toplar 30 dakika oda sıcaklığında dinlensin, sonra 18 saat buzdolabına. Ertesi akşam kullan; 24–36 saatte en hafif ve sindirimi kolay hâlini alır.',
-   'Pişirmeden 2–3 saat önce buzdolabından çıkar, oda sıcaklığına gelince elle aç (önerimiz).'],
-  bake:'Elektrikli fırında pişiriyor; yağı bu yüzden %6\'ya çıkarmış (normalde en fazla %3): kızarma, çıtır kenar ve yumuşak iç için. Pişirme derecesi ve süresi videoda yok; ev fırını için aşağıdaki aşamaları kullan.',
-  fold:{k:2,gap:10,t:'sf',src:0,when:'Moccia katlama yapmıyor; makinede yoğurup 10 dakika dinlendiriyor. %60 suda katlama şart değil. Elle yoğuruyorsan dinlenme sırasında 1–2 set germe-katlama hamuru pürüzsüzleştirir.'},
-  src:[['YouTube – Paolo Moccia hamuru (Italian Food Craftsmen)','https://www.youtube.com/watch?v=0-dlkFnc2CU'],['Pizza e Pasta Italiana – röportaj','https://www.pizzaepastaitaliana.it/archivio/paolo-moccia-sul-gradino-piu-alto-del-podio-un-pizzaiolo-normale']]},
- {id:'pide1',g:'d',pd:1,n:'Ramazan pidesi · tekli',who:'Fırıncı usulü · pişmiş yaklaşık 250 g',h:75,s:1.8,yi:1,w:300,ex:{sug:1.2},tp:[['Yumurta sarısı',0.5,'adet'],['Yoğurt',1,'yemek kaşığı'],['Susam',1,'tatlı kaşığı'],['Çörek otu',0.5,'tatlı kaşığı']],salt:'Tuz en sonda',
-  m:'Tek kişilik ya da iki kişilik klasik boy. 300 g hamur, pişince yaklaşık 250 g pide olur. Sütsüz ve yağsız, %75 sulu yumuşak hamur.',
-  st:['{Ye} {yn} ve {sug} şekeri ılık suyun bir kısmında ({Wa*.2}) erit, 5 dakika beklet.',
-   '{Fl} unu geniş bir kaba al. Mayalı suyu ve kalan suyu ({Wa*.8}) azar azar vererek karıştır; hamur yumuşak ve ele yapışan kıvamda olur.',
-   'Yaklaşık 10 dakika yoğur: hamuru tezgâha vurup kendi üstüne katla. Un ekleme, elini ıslat.',
-   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve hamur pürüzsüz olana kadar 5–10 dakika daha yoğur.',
-   'Üstünü ört, 30 dakika dinlendir; aşağıdaki katlamaları bu sırada yap.',
-   '{n} parçaya böl ({w} g), gergin yuvarla ve üstü kapalı 1 saat 15 dakika mayalandır. Son 30 dakikada fırını ısıt.',
-   'Kepekli un ya da irmik serpilmiş yağlı kâğıda al; parmak uçlarınla yaklaşık 24–26 cm çapında, kenarı biraz kalın bir yuvarlak aç.',
-   'Yumurta sarısı ve yoğurdu çırpıp üstüne sür. Parmaklarını sosa batırıp önce kenarı çevreleyen bir çizgi, sonra içine baklava deseni bas; tabana kadar in ama delme.',
-   'Susam ve çörek otu serp, 15–20 dakika dinlendir. Desen kapandıysa fırına vermeden hemen önce yeniden bas.',
-   'Pideleri tek tek pişir: 230 °C\'de 5 dakika, sonra 200 °C\'de 8–10 dakika.',
-   'Çıkınca tel ızgaraya al, temiz bir beze sar ve 10–15 dakika beklet; kabuk yumuşar, içi nemli kalır.'],
-  bake:'Kaynaklar 230 °C\'de 5 dakika, sonra 200 °C\'de 15 dakika diyor; 300 g\'lık tekli pide daha küçük olduğu için ikinci süre 8–10 dakikaya indirildi (tahmin). Rengine bakarak çıkar.',note:'Kaynaktaki 1 kg un, 750 ml su, 10 g instant maya ölçüsü. Kaşık ölçüsü verilen tuz (18 g) ve şeker (12 g) grama çevrildi. Kaynakta maya en son giriyor; burada maya suyla başta, tuz en sonda. Şeker ve üst sos hamur ağırlığına dahil değil.',
-  fold:{k:2,gap:10,t:'coil',src:0,when:'Kaynakta katlama yok. %75 suda hamur yapışkan olduğundan, yoğurmadan sonraki 30 dakikalık dinlenmede 10 dakika arayla 2 set öneriyoruz.'},
-  src:[['Yemek.com – Fırıncı Ramazan pidesi (hamur)','https://yemek.com/tarif/firinci-ramazan-pidesi/'],['Yemek.com – Tam ölçülü pide (üst sos)','https://yemek.com/tarif/tam-olculu-ramazan-pidesi/'],['Yemek.com – pişirme dereceleri','https://yemek.com/ramazan-pidesi-kac-kalori/'],['Aydınlık – tekli ve çiftli gramajı','https://www.aydinlik.com.tr/haber/antalyada-uygun-fiyatli-ramazan-pidesi-satilacak-iste-pide-fiyatlari-511947']]},
- {id:'pide2',g:'d',pd:1,n:'Ramazan pidesi · çiftli',who:'Fırıncı usulü · pişmiş yaklaşık 400 g',h:75,s:1.8,yi:1,w:480,ex:{sug:1.2},tp:[['Yumurta sarısı',1,'adet'],['Yoğurt',1.5,'yemek kaşığı'],['Susam',1.5,'tatlı kaşığı'],['Çörek otu',1,'tatlı kaşığı']],salt:'Tuz en sonda',
-  m:'Aile boyu: tekliden büyük tek pide. 480 g hamur, pişerken yaklaşık altıda birini kaybedip 400 g pide olur. Hamur oranları tekliyle aynı, pişme süresi daha uzun.',
-  st:['{Ye} {yn} ve {sug} şekeri ılık suyun bir kısmında ({Wa*.2}) erit, 5 dakika beklet.',
-   '{Fl} unu geniş bir kaba al. Mayalı suyu ve kalan suyu ({Wa*.8}) azar azar vererek karıştır; hamur yumuşak ve ele yapışan kıvamda olur.',
-   'Yaklaşık 10 dakika yoğur: hamuru tezgâha vurup kendi üstüne katla. Un ekleme, elini ıslat.',
-   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve hamur pürüzsüz olana kadar 5–10 dakika daha yoğur.',
-   'Üstünü ört, 30 dakika dinlendir; aşağıdaki katlamaları bu sırada yap.',
-   '{n} parçaya böl ({w} g), gergin yuvarla ve üstü kapalı 1 saat 15 dakika mayalandır. Son 30 dakikada fırını ısıt.',
-   'Kepekli un ya da irmik serpilmiş yağlı kâğıda al; parmak uçlarınla yaklaşık 30–32 cm çapında, kenarı biraz kalın bir yuvarlak aç.',
-   'Yumurta sarısı ve yoğurdu çırpıp üstüne sür. Parmaklarını sosa batırıp önce kenarı çevreleyen bir çizgi, sonra içine baklava deseni bas; tabana kadar in ama delme.',
-   'Susam ve çörek otu serp, 15–20 dakika dinlendir. Desen kapandıysa fırına vermeden hemen önce yeniden bas.',
-   'Pideleri tek tek pişir: 230 °C\'de 5 dakika, sonra 200 °C\'de 12–14 dakika.',
-   'Çıkınca tel ızgaraya al, temiz bir beze sar ve 10–15 dakika beklet; kabuk yumuşar, içi nemli kalır.'],
-  bake:'Kaynaklar 230 °C\'de 5 dakika, sonra 200 °C\'de 15 dakika diyor; 480 g\'lık çiftli pidede ikinci süre 12–14 dakika (tahmin). Üstü erken kızarırsa folyoyla ört.',note:'Kaynaktaki 1 kg un, 750 ml su, 10 g instant maya ölçüsü. Kaşık ölçüsü verilen tuz (18 g) ve şeker (12 g) grama çevrildi. Kaynakta maya en son giriyor; burada maya suyla başta, tuz en sonda. Şeker ve üst sos hamur ağırlığına dahil değil. 30–32 cm pide tepsine sığmıyorsa oval aç.',
-  fold:{k:2,gap:10,t:'coil',src:0,when:'Kaynakta katlama yok. %75 suda hamur yapışkan olduğundan, yoğurmadan sonraki 30 dakikalık dinlenmede 10 dakika arayla 2 set öneriyoruz.'},
-  src:[['Yemek.com – Fırıncı Ramazan pidesi (hamur)','https://yemek.com/tarif/firinci-ramazan-pidesi/'],['Yemek.com – Tam ölçülü pide (üst sos)','https://yemek.com/tarif/tam-olculu-ramazan-pidesi/'],['Yemek.com – pişirme dereceleri','https://yemek.com/ramazan-pidesi-kac-kalori/'],['Aydınlık – tekli ve çiftli gramajı','https://www.aydinlik.com.tr/haber/antalyada-uygun-fiyatli-ramazan-pidesi-satilacak-iste-pide-fiyatlari-511947']]},
- {id:'klasik',g:'b',n:'Klasik biga',who:'Standart İtalyan biga oranları',h:62.5,s:2.8,p:null,bw:45,by:1,fy:0,h1:'1. Biga · bir gün önce',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
-  m:'Biga, unun bir kısmının az su ve mayayla karıştırılıp uzun süre bekletildiği kuru bir ön mayadır. Hamur daha hafif ve aromalı, kenarlar daha kabarık olur. Biga oranını ve bekletmeyi Hesapla sekmesinde seçersin.',
-  st:['Biga ununu ({Fb}) geniş bir kaba al. {Yb} {yn} biga suyunda ({Wb}) erit (instant maya ise doğrudan una karıştır).',
-   'Suyu una ekle ve yalnızca 2–3 dakika karıştır, yoğurma. Biga pürüzsüz bir hamur değil, iri ve kuru topaklar hâlinde kalmalı.',
-   'Kabın ağzını kapat ve seçtiğin sürede beklet. Hazır biga hacmi artmış, hafif ekşi ve alkol kokulu olur.',
-   'Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yaklaşık %80\'ini ({Wm*.8}) ekle ve bigayı elinle parçalayarak suda dağıt.',
-   'Ana hamurun ununu ({Fm}) azar azar ekleyerek yoğur; hamur toparlanınca kalan suyu ({Wm*.2}) yavaş yavaş ver.',
-   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve tuz tamamen dağılana kadar 5–8 dakika daha yoğur.',
-   'Üstü kapalı dinlendir ve katlama planını uygula, sonra {n} parçaya böl ({w} g) ve gergin toplar yap.',
-   'Toplar 22–24 °C\'de 3–4 saat, iki katına yakın kabarana kadar beklesin; sonra açıp pişir.'],
-  note:'Ana hamura ayrıca maya eklenmez; maya hamura bigayla girer. Biga oranları: biga ununa göre %45 su ve %1 yaş maya (ya da karşılığı kuru maya).',
-  fold:{k:3,gap:30,t:'sf',src:0,when:'Ana hamur yoğrulup tuz eklendikten sonra, toplara bölmeden önceki 1,5 saatte.'}},
- {id:'cont',g:'b',n:'%70 contemporanea',who:'Napoli usulü, çok kabarık kenar',h:70,s:2.8,p:50,bw:45,by:1,fy:0,h1:'1. Biga · bir gün önce',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
-  m:'Yüksek hidrasyonlu "contemporanea": havalı, çok kabarık kenar. Standart biga oranlarıyla hazırlanmış tarif; güçlü un ister.',
-  st:['{Yb} {yn} biga suyunda ({Wb}) erit, biga ununa ({Fb}) ekle ve 2–3 dakika karıştır; iri, kuru topaklar hâlinde kalsın. Ağzı kapalı kapta 18 °C\'de 16–18 saat beklet.',
-   'Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yarısını ({Wm*.5}) ekleyip bigayı parçalayarak dağıt.',
-   'Ana hamurun ununu ({Fm}) ekle ve hamur toparlanana kadar yoğur.',
-   'Kalan suyu ({Wm*.5}) birkaç seferde ekle; her seferinde önceki su tamamen emilince yenisini ver. Hamur her eklemede önce dağılır, sonra toparlanır.',
-   'En sonda tuzu ({Sa}) ekle ve hamur pürüzsüz, parlak ve kabın kenarından ayrılır hâle gelene kadar yoğur.',
-   'Hamuru kapalı kapta 1 saat dinlendir; bu sürede 20 dakika arayla 3 kez bobin katlama yap.',
-   '{n} parçaya böl ({w} g) ve gergin topla. Hamur yapışkandır; ellerini hafifçe ıslat.',
-   'Toplar üstü kapalı 20–22 °C\'de 5–6 saat, belirgin şekilde kabarana kadar beklesin.',
-   'Kenara dokunmadan, havayı ortadan kenarlara iterek aç ve pişir.'],
-  note:'%70 hidrasyon için proteini yüksek (en az %12,5–13) güçlü un kullan; zayıf un bu suyu tutamaz. Hamur çok yapışkan gelirse son suyun bir kısmını ekleme.',
-  fold:{k:3,gap:20,t:'coil',src:1,when:'Tarifin kendi adımı: ana hamur yoğrulduktan sonraki 1 saatlik dinlenmede.'}},
- {id:'soguk',g:'b',n:'48 saat · biga + buzdolabı',who:'Üç güne yayılan soğuk mayalanma',h:62.5,s:2.8,p:50,bw:45,by:1,fy:0,h1:'1. Gün · biga',h2:'2. Gün · ana hamur',salt:'Tuz en sonda',
-  m:'1. gün biga, 2. gün hamur ve buzdolabı, 3. gün pişirme. Soğuk mayalanma aromayı derinleştirir ve pişirme saatini esnek bırakır.',
-  st:['1. gün akşam: {Yb} {yn} biga suyunda ({Wb}) erit, biga ununa ({Fb}) ekle ve 2–3 dakika karıştır; topaklı ve kuru kalsın. Ağzı kapalı kapta 18 °C\'de 16–18 saat beklet.',
-   '2. gün öğlen: bigayı {Wm*.8} suda parçalayarak dağıt, kalan unu ({Fm}) ekleyip yoğur, kalan suyu ({Wm*.2}) yavaş yavaş ver.',
-   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve 5–8 dakika daha yoğur.','Hamuru oda sıcaklığında 1 saat dinlendir; bu sürede 30 dakika arayla 2 set katla.',
-   '{n} parçaya böl ({w} g), gergin topla ve hafif yağlanmış, kapaklı kaplara koy.','Topları hemen buzdolabına (4 °C) al ve 24 saat beklet.',
-   '3. gün: pişirmeden 3–4 saat önce topları buzdolabından çıkar; kapağı kapalı, oda sıcaklığına gelip yumuşayana kadar beklet.','Aç ve pişir.'],
-  note:'Toplar buzdolabında 36 saate kadar bekleyebilir. Buzdolabından çıkan toplar ısınmadan açmaya çalışma; hamur yırtılır.',
-  fold:{k:2,gap:30,t:'sf',src:1,when:'Tarifin kendi adımı: 2. gün, hamur yoğrulduktan sonraki 1 saatlik dinlenmede.'}},
- {id:'esp',g:'b',n:'Davide Esposito · 48 saat biga',who:'Pizzaiolo, "Pizza Napoletana DOC"',h:66,s:3.3,p:50,bw:34,by:1,fy:0.014,w:250,h1:'1. Biga · 48 saat',h2:'2. Ana hamur',salt:'Tuz en sonda',
-  m:'48 saatlik çok kuru biga (%34 su), %66 hidrasyon, %3,3 tuz; toplam yaklaşık 4 gün. Kaynak tuzun ne zaman ekleneceğini yazmıyor; burada tuz en sonda.',
-  st:['Biga ununu ({Fb}), {Wb} su (yaklaşık 20 °C) ve {Yb} {yn} 8 dakika karıştır. Çok kuru bir biga olur.',
-   'Bigayı 24 saat buzdolabında (5 °C), ardından 24 saat 18 °C\'de beklet.',
-   'Ana hamur: bigayı kalan unla ({Fm}), {Wm} soğuk suyla (14–15 °C) ve {Yf} mayayla 8 dakika yoğur; hedef hamur sıcaklığı 18 °C. Tuzu ({Sa}) yoğurmanın sonunda ekle.',
-   'Hamuru toplu hâlde 18 °C\'de 24 saat, ardından 3 saat buzdolabında beklet.','{n} parçaya böl ({w} g).','Toplar 18 °C\'de 24 saat mayalansın, sonra açıp pişir.'],
-  note:'Şef biga için güçlü bir un (W 410 civarı, yaklaşık %15 protein), ana hamur için W 360 civarı un öneriyor. Kaynakta pişirme sıcaklığı ve süresi yok. Orijinal ölçü 10 top × 250 g içindir.',
-  fold:{k:2,gap:30,t:'sf',src:0,when:'Kaynakta katlama yok. İstersen ana hamuru yoğurduktan sonra, 24 saatlik toplu mayalanmanın başında 2 set yap.'},
-  src:[['Pizza Napoletana DOC','https://www.pizzanapoletanadoc.it/ricetta-della-pizza-napoletana-doc-con-biga/']]},
- {id:'biga100',g:'b',ym0:1,n:'7thfloorpizza · %100 biga',who:'YouTube · 100% Biga Pizza Dough Recipe (Ooni elçisi)',h:70,s:2.5,p:100,bw:45,by:0.3,fy:0,w:280,h1:'1. Biga · 24 saat oda',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
-  ing:['1000 g "0" tipi un','700 g su (450 g biga + 250 g soğuk)','1 g instant kuru maya','25 g deniz tuzu'],
-  m:'Tüm unun (%100) bigaya girdiği, %70 hidrasyonlu, dışı çıtır içi yumuşacık ve kabarık kenarlı Napoliten hamuru. 24 saat oda sıcaklığında biga, ertesi gün yoğurma ve 2 saat beze mayalanması; buzdolabında 1–4 gün bekletilince daha da gelişir.',
-  st:['Geniş ve kapaklı bir kaba {Fb} "0" tipi un, {Wb} su (%45) ve {Yb} {yn} al.',
-   'Spatulayla karıştır ya da kabı kapatıp çalkala; yoğurma. Unun tamamı suyla temas edip dağınık, kuru topaklar hâline gelince tamamdır.',
-   'Kabın ağzını kapat ve oda sıcaklığında yaklaşık 24 saat fermente et.',
-   'Ertesi gün bigayı parçalara ayırıp miksere (ya da geniş bir kaba) al. Kalan soğuk suyun ({Wm}) büyük kısmını azar azar ekleyerek biganın suyu emmesini sağla.',
-   'Hamur toparlanmaya başlayınca tuzu ({Sa}) ve kalan suyu ekle; hamur pürüzsüz ve elastik olana kadar yoğur (hamur sıcaklığı 24 °C\'yi geçmesin).',
-   'Hamuru tek parça toparla, üstünü kapatıp 30 dakika dinlendir.',
-   '{n} parçaya böl ({w} g; orijinal tarifte 6 × 280 g) ve gergin toplar yap.',
-   'Topları kapalı kapta oda sıcaklığında 2 saat daha mayalandır (daha derin aroma için buzdolabında 24 saat – 4 gün soğuk fermantasyon yapıp pişirmeden 2–3 saat önce odaya alabilirsin).',
-   'Kenara dokunmadan havayı dışa iterek elle aç; Ooni Koda 2 Pro benzeri pizza fırınında 430 °C\'de yaklaşık 90 saniye pişir.'],
-  bake:'Videoda Ooni Koda 2 Pro fırında 430 °C\'de 90 saniye pişiriliyor. Ev fırınında taş ya da çeliği en yüksek derecede en az 45–60 dakika ısıtıp ızgara desteğiyle pişir.',
-  note:'Mikser olmadan elle yoğuracaksan bigayı %45 yerine %60 suyla kurup ertesi gün kalan suyu üzerine döküp 20 dakika bekletmek yoğurmayı çok kolaylaştırır. Orijinal ölçüde 1000 g una 1 g instant kuru maya (%0,1; yaş maya karşılığı 3 g) kullanılır.',
-  fold:{k:2,gap:15,t:'coil',src:0,when:'Videoda spiral mikserle yoğrulup 30 dakika dinlendiriliyor, katlama yok. Elle yoğuruyorsan 30 dakikalık dinlenmede 15 dakika arayla 2 set bobin katlama hamuru toparlar.'},
-  src:[['YouTube – 7thfloorpizza (%100 Biga)','https://www.youtube.com/watch?v=vp5cDH-9_W0']]},
- {id:'otronto_24',g:'d',n:'Otronto W400 · Direkt 24s (Poolish\'siz)',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Poolish\'siz pratik 24 saat',h:65,s:2.8,yi:0.15,w:280,salt:'Tuz en sonda',
+
+ {id:'otronto_24',g:'d',n:'Otronto W400 · Direkt 24s (Poolish\'siz)',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Poolish\'siz pratik 24 saat',h:65,s:2.8,yi:0.15,w:280,ddt:'23–25 °C',dur:'24 saat',salt:'Tuz en sonda',
   ing:['Otronto Tipo 00 un (W 400 · %100)','Soğuk su %65 (10–14 °C · %90 otoliz + %10 sonradan)','%2,8 ince deniz tuzu','%0,15 instant maya (1000 g una 1,5 g)'],
   m:'Poolish ya da ön maya hazırlamadan ertesi güne yetişen Otronto W 400 direkt Napoliten hamuru. 45 dakikalık otoliz + 16 saat soğuk fermantasyon + 5 saat oda dinlenmesi W 400’ün güçlü glütenini rahatça açılır kıvama getirir.',
-  st:['Otoliz (45 dk): {Fl} Otronto Tipo 00 un ile {Wa*.9} soğuk suyu (10–14 °C) kuru un kalmayana kadar kabaca karıştır, üstünü örtüp 45 dakika dinlendir; bu adım Poolish olmadan W 400 glütenini yumuşatır.',
-   'Kalan {Wa*.1} suyun yarısında {Ye} {yn} eritip hamura yedir; hamur toparlanınca tuzu ({Sa}) ve kalan suyu azar azar ekleyip pürüzsüz ve elastik olana dek yoğur (hedef çıkış ısısı 23–25 °C).',
-   'Tezgâhta üstünü kapatıp 20 dakika beklet; 20 dakika arayla 3 tur bobin katlama yap. Hafif yağlı kapalı kapta oda sıcaklığında toplam 1,5–2 saat dinlendir.',
-   'Hava almayan kapta buzdolabının +4 °C rafında 16–17 saat soğuk fermantasyona bırak.',
-   'Pişirmeden 4,5–5 saat önce dolaptan çıkar. {n} adet {w} g\'lık gergin, altı sıkıca kapalı bezeler yap; kapalı kutuda 20–22 °C\'de dinlendir (W 400 için bu oda dinlenmesi açmayı kolaylaştırır).',
-   'Sos & mozzarella: pizza başı 80 g bütün soyulmuş domatesi elle ez (%1 tuz ve fesleğenle tatlandır, pişirme). Pizza başı 85 g taze mozzarellayı en az 2–3 saat önceden ince doğrayıp dolapta süz.',
-   'Merdane kullanma; ince irmik (semola) üzerinde kenardan 2 cm bırakıp havayı kenarlara it, fazla unu silkele. Cozze 17\'de taş 400–430 °C iken (kapak çıkarılmış, döner taş açık) tam merkeze at, alevi anında orta-kısık yap ve 90–120 sn pişir.'],
+  st:['Otoliz (45 dk): {Fl} Otronto Tipo 00 un ile {Wa*.9} soğuk suyu (10–14 °C) kuru un kalmayana kadar kaşıkla veya elle kabaca karıştır (maya ve tuz henüz yok). Kabın kapağını kapatıp 45 dakika dinlendir.',
+   'Kalan {Wa*.1} suyun yarısında {Ye} {yn} eritip otoliz hamuruna yedir; 2–3 dakika yoğurup hamur toparlanınca tuzu ({Sa}) ve kalan suyu azar azar ekleyip pürüzsüz, elastik olana dek 8–10 dakika yoğur (hedef çıkış ısısı 23–25 °C).',
+   'Hamuru tezgâhta üzeri kapalı 20 dakika dinlendir; ardından 20 dakika arayla 3 tur bobin katlama yap. Hafif yağlanmış kapaklı kapta oda sıcaklığında toplam 1,5–2 saat ön mayalanmaya bırak.',
+   'Hava almayan kapta buzdolabının +4 °C rafına kaldır ve 16–17 saat soğuk fermantasyona bırak.',
+   'Pişirmeden 4,5–5 saat önce dolaptan çıkar. Tezgâha alıp {n} adet ~{w} g\'lık pürüzsüz, altı sıkıca kapalı bezeler yap; kapaklı mayalanma kutusunda 20–22 °C\'de dinlendir.',
+   'Sos & mozzarella hazırlığı: Pizza başı 80 g bütün soyulmuş domatesi elle ez (%1 tuz ve taze fesleğenle tatlandır, kesinlikle pişirme). Pizza başı 85 g taze mozzarellayı en az 2–3 saat önceden ince şeritler hâlinde kesip dolapta süzgece koy.',
+   'Merdane kullanma; ince irmik (semola) üzerinde kenardan 2 cm boşluk bırakıp parmak uçlarınla havayı kenarlara it, fazla unu silkele. Cozze 17\'de taş 400–430 °C iken (kapak çıkarılmış, döner taş açık) tam merkeze at, alevi anında orta-kısık yap ve 90–120 sn pişir.'],
+  sd:[['Otoliz (W 400 yumuşatma)','45 dk · 10–14 °C','Neden önemli? Poolish olmadan W 400 (GI 95–100) glütenini gevşetmenin en etkili yolu 45 dk otolizdir; yoğurma süresini de yarıya indirir.',45],
+   ['Maya, tuz ve ana yoğurma','10–12 dk · 23–25 °C','Kontrol: Hamur pürüzsüzleşip kabın çeperini temizlediğinde ve parmakla bastırınca yavaşça geri çıktığında tamamdır.',10],
+   ['Bobin katlama & oda dinlenmesi','1,5–2 saat (3×20 dk)','Her sette hamur belirgin biçimde gerginleşir ve eline yapışması azalır; son sette pencere zarı testi yap.',20],
+   ['Soğuk fermantasyon','16–17 saat · +4 °C','Buzdolabında maya yavaşlarken doğal enzimler nişastayı şekere çevirir; lezzet ve leopar benekleri burada oluşur.'],
+   ['Bezeleme ve oda dinlenmesi','4,5–5 saat · 20–22 °C','Kritik: W 400 soğukken lastik gibi direnir; 4,5 saatten kısa oda dinlenmesi yapma. Beze hafifçe yayılmış ve puf puf olmalı.'],
+   ['Sos & mozzarella süzme','2–3 saat önce','Süzülmemiş taze mozzarella fırında suyunu salıp pizzanın ortasını hamurlaştırır; sos miktarı pizza başı 80 g\'ı geçmesin.'],
+   ['Elle açma ve pişirme','90–120 sn · 400–430 °C','Kenar halkasına parmak basma; küreği atmadan hafifçe sallayıp hamurun kaydığından emin ol.']],
   bake:'Cozze 17" için optimize edildi: 20–25 dk ön ısıtma (kapak en geç 20. dk\'da çıkarılır), taş 400–430 °C, pizzayı atınca orta-kısık alevde 90–120 sn. Ev fırınında taş/çelikle en yüksek ısıda pişir.',
   note:'Otronto W 400 (Gluten Index 95–100) çok güçlü olduğundan 24 saatlik Poolish\'siz hamurda 45 dk otoliz ve pişirmeden önce en az 4,5–5 saat oda sıcaklığında beze dinlenmesi kritik önem taşır; daha derin aroma ve yumuşaklık için 48–72s direkt seçeneğini kullan.',
   fold:{k:3,gap:20,t:'coil',src:1,when:'Otronto W 400 Poolish\'siz 24s direkt yöntem: yoğurmadan sonraki 1,5–2 saatlik oda dinlenmesinde 20 dakika arayla 3 set bobin katlama.'},
   src:[['Sevinçli Doğa · Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili'],['Italian Guys Pizza · W 400 & Reoloji','https://italianguyspizza.com/flour.html']]},
- {id:'otronto_d',g:'d',n:'Otronto W400 · Direkt 48–72s (Poolish\'siz)',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Pizza Ustası (Poolish\'siz)',h:66,s:2.8,yi:0.07,w:280,salt:'Tuz en sonda',
+
+ {id:'otronto_d',g:'d',n:'Otronto W400 · Direkt 48–72s (Poolish\'siz)',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Pizza Ustası (Poolish\'siz)',h:66,s:2.8,yi:0.07,w:280,ddt:'23–25 °C',dur:'48–72 saat',salt:'Tuz en sonda',
   ing:['Otronto Tipo 00 un (W 400 · %100)','Soğuk su %66 (10–14 °C · %90 otoliz + %10 sonradan)','%2,8 ince deniz tuzu','%0,07 instant maya (48s) · 72s için %0,05'],
   m:'Otronto Tipo 00 (W 400, Gluten Index 95–100) için optimize edilmiş, Poolish gerektirmeyen 48–72 saat soğuk fermantasyonlu direkt Napoliten hamuru. Tek yoğurma ile zahmetsiz, ipeksi ve dengeli kenarlar verir.',
   st:['Otoliz (30–45 dk): {Fl} Otronto Tipo 00 un ile {Wa*.9} soğuk suyu (10–14 °C) kuru un kalmayana kadar kabaca karıştır, üstünü örtüp 30–45 dakika dinlendir.',
-   'Kalan {Wa*.1} suyun yarısında {Ye} {yn} eritip hamura ekle; karışınca tuzu ({Sa}) ve kalan suyu azar azar ekleyip pürüzsüz olana dek yoğur (hedef çıkış ısısı 23–25 °C).',
-   'Tezgâhta üstünü kapatıp 20 dakika beklet; 20 dakika arayla 2–3 tur bobin katlama yap. Hafif yağlı kapalı kapta oda sıcaklığında toplam 2 saat dinlendir.',
+   'Kalan {Wa*.1} suyun yarısında {Ye} {yn} eritip hamura yedir; karışınca tuzu ({Sa}) ve kalan suyu azar azar ekleyip pürüzsüz olana dek 8–10 dakika yoğur (hedef çıkış ısısı 23–25 °C).',
+   'Tezgâhta üstünü kapatıp 20 dakika beklet; 20 dakika arayla 3 tur bobin katlama yap. Hafif yağlı kapalı kapta oda sıcaklığında toplam 2 saat dinlendir.',
    'Hava almayan kapta buzdolabının +4 °C rafında 40 saat (48s toplam) ya da 64 saat (72s toplam) olgunlaştır; bu süreç W 400\'ün sert glütenini ipeksi hâle getirir.',
-   'Pişirmeden 5–6 saat önce dolaptan çıkar. {n} adet {w} g\'lık pürüzsüz, altı sıkıca kapalı bezeler yap; kapalı kutuda 20–22 °C\'de dinlendir.',
+   'Pişirmeden 5–6 saat önce dolaptan çıkar. {n} adet ~{w} g\'lık pürüzsüz, altı sıkıca kapalı bezeler yap; kapalı kutuda 20–22 °C\'de dinlendir.',
    'Sos & mozzarella: pizza başı 80 g bütün soyulmuş domatesi elle ez (%1 tuz ve fesleğenle tatlandır, pişirme). Pizza başı 85 g taze mozzarellayı en az 2–3 saat önceden ince doğrayıp dolapta süz.',
    'Merdane kullanma; ince irmik (semola) üzerinde kenardan 2 cm bırakıp havayı kenarlara it, fazla unu silkele. Cozze 17\'de taş 400–430 °C iken (kapak çıkarılmış, döner taş açık) tam merkeze at, alevi anında orta-kısık yap ve 90–120 sn pişir.'],
+  sd:[['Otoliz','30–45 dk · 10–14 °C','Un tamamen suya doyar; yoğururken daha az emekle çok daha esnek ve yırtılmayan bir gluten ağı kurulur.',35],
+   ['Yoğurma ve tuz','8–10 dk · 23–25 °C','Tuzun dağılması için kalan %10 suyu azar azar kullan; hamur pürüzsüz ve ipeksi olunca yoğurmayı kes.',10],
+   ['Katlama & ön mayalanma','2 saat (3×20 dk)','Oda sıcaklığında 2 saat bekletmek soğuk dolaba girmeden mayayı uyandırır; hamur hafif kabarmaya başlar.',20],
+   ['Uzun soğuk olgunlaşma','40–64 saat · +4 °C','W 400\'ün en parladığı aşama: 48–72 saatte hamur hiç çökmeden maksimum sindirilebilirlik ve aroma kazanır.'],
+   ['Bezeleme ve oda dinlenmesi','5–6 saat · 20–22 °C','Bezeleri dolaptan soğukken şekillendirip kutuya al; oda ısısına ulaşınca kolayca 31–33 cm açılır.'],
+   ['Sos & mozzarella','2–3 saat önce','Domatesi blenderdan geçirme (çekirdekler acılaşır ve sos sulanır); elle ezmek en temiz dokuyu verir.'],
+   ['Açma & pişirme','90–120 sn · 400–430 °C','Taş 415 °C civarındayken merkeze bırak, alevi kıs ve 75. saniyede tabanı kontrol et.']],
   bake:'Cozze 17" için optimize edildi: 20–25 dk ön ısıtma (kapak en geç 20. dk\'da çıkarılır), taş 400–430 °C, pizzayı atınca orta-kısık alevde 90–120 sn. Ev fırınında taş/çelikle en yüksek ısıda pişir.',
   note:'72 saat soğuk fermantasyon için instant maya oranını %0,07 yerine %0,05 yapabilirsin. Cozze 17 taşında (Ø42,5 cm) 280 g beze ~31 cm, 340 g ~35 cm, 420 g ~39 cm pizza verir.',
   fold:{k:3,gap:20,t:'coil',src:1,when:'Otronto W 400 Poolish\'siz direkt yöntem: yoğurmadan sonraki 2 saatlik oda dinlenmesinde 20 dakika arayla 3 set bobin katlama.'},
   src:[['Sevinçli Doğa · Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili']]},
- {id:'otronto_b',g:'b',preN:'Biga',ym0:1,n:'Otronto W400 · Biga %50 (Poolish\'siz)',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Poolish\'siz çıtır canotto (48s)',h:70,s:2.8,p:50,bw:45,by:1,fy:0,w:280,h1:'1. Biga (%50 un) · 16–18 saat',h2:'2. Ana hamur · 24s dolap + 5s oda',salt:'Tuz en sonda',
+
+ {id:'klasik',g:'b',n:'Klasik biga',who:'Standart İtalyan biga oranları (%30–100 seçilebilir)',h:62.5,s:2.8,p:null,bw:45,by:1,fy:0,ddt:'22–24 °C',dur:'24 saat',h1:'1. Biga · bir gün önce',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
+  m:'Biga, unun bir kısmının az su ve mayayla karıştırılıp uzun süre bekletildiği kuru bir ön mayadır. Hamur daha hafif ve aromalı, kenarlar daha kabarık olur. Biga oranını ve bekletmeyi Hesapla sekmesinde seçersin.',
+  st:['Biga ununu ({Fb}) geniş bir kaba al. {Yb} {yn} biga suyunda ({Wb}) erit (instant maya kullanıyorsan doğrudan una karıştırabilirsin).',
+   'Suyu una dök ve yalnızca 2–3 dakika hafifçe karıştır — kesinlikle yoğurma! Biga pürüzsüz tek parça değil, iri ve kuru topaklar hâlinde kalmalı.',
+   'Kabın ağzını kapat ve seçtiğin sürede (18 °C\'de 16–18 saat veya dolapta 24 saat) beklet. Hazır biga hacmi artmış, hafif ekşi-meyvemsi kokulu ve kuru süngerimsi olur.',
+   'Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yaklaşık %80\'ini ({Wm*.8}) ekleyip bigayı elinle parçalayarak suda dağıt.',
+   'Ana hamurun ununu ({Fm}) azar azar ekleyerek yoğur; hamur toparlanıp suyu emdikçe kalan {Wm*.2} suyu yavaş yavaş ver.',
+   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve tuz tamamen dağılıp hamur pürüzsüzleşene kadar 5–8 dakika daha yoğur.',
+   'Üstü kapalı 1,5 saat dinlendir ve bu sürede 30 dakika arayla 3 set germe-katlama uygula; sonra {n} parçaya böl (~{w} g) ve gergin toplar yap.',
+   'Toplar kapalı kutuda 22–24 °C\'de 3–4 saat, iki katına yakın kabarana kadar beklesin; sonra merdane kullanmadan elle açıp pişir.'],
+  sd:[['Biga karışımı','2 dk · ~18 °C','Bigaya asla tuz konmaz; tuz fermantasyonu yavaşlatır ve biga yapısını bozar.'],
+   ['Kuru topak dokusu','2–3 dk','Yoğurmamak çok önemli: topaklı kuru yapı biganın içine oksijen hapseder ve laktik aroma geliştirir.'],
+   ['Biga fermantasyonu','16–18 saat · 18 °C','Ortam 22 °C üstündeyse biga erken ekşir; sıcak havada 2 saat oda + 16 saat buzdolabı alt rafı kullan.'],
+   ['Bigayı suda çözme','3 dk · soğuk su','Biga parçalarını suda iyice ufalayarak dağıtmak ana hamurda topak kalmasını engeller.'],
+   ['Ana hamur yoğurma','6–8 dk','Suyun son %20\'sini gluten ağı kurulduktan sonra eklemek hamuru pürüzsüzleştirir.'],
+   ['Tuz ekleme & bitiş','5–8 dk · 22–24 °C','Hazır işareti: Hamur pürüzsüz, mat değil hafif ipeksi parlaklıkta olur.',6],
+   ['Katlama & bezeleme','1,5 saat (3×30 dk)','Her katlama setinde hamur daha diri hâle gelir; bezelerin altını sıkıca kapat.',30],
+   ['Son mayalanma & açma','3–4 saat · 22–24 °C','Bigalı hamur fırında hızla kabarır; açarken kenardaki havayı kesinlikle ezme.']],
+  note:'Ana hamura ayrıca maya eklenmez; maya hamura bigayla girer. Biga oranları: biga ununa göre %45 su ve %1 yaş maya (ya da karşılığı kuru maya).',
+  fold:{k:3,gap:30,t:'sf',src:0,when:'Ana hamur yoğrulup tuz eklendikten sonra, toplara bölmeden önceki 1,5 saatte.'}},
+
+ {id:'cont',g:'b',n:'%70 contemporanea',who:'Napoli modern tarzı · çok kabarık canotto kenar',h:70,s:2.8,p:50,bw:45,by:1,fy:0,ddt:'22–24 °C',dur:'24 saat',h1:'1. Biga · bir gün önce',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
+  m:'Yüksek hidrasyonlu "contemporanea": havalı, çok kabarık kenar. Standart %50 biga oranlarıyla hazırlanmış tarif; güçlü (W 300+) un ister.',
+  st:['{Yb} {yn} biga suyunda ({Wb}) erit, biga ununa ({Fb}) ekle ve yalnızca 2–3 dakika karıştır; iri, kuru topaklar hâlinde kalsın. Ağzı kapalı kapta 18 °C\'de 16–18 saat beklet.',
+   'Ertesi gün bigayı büyük bir kaba al, ana hamur suyunun yarısını ({Wm*.5}) ekleyip bigayı elinle parçalayarak suda dağıt.',
+   'Ana hamurun ununu ({Fm}) ekle ve hamur tek parça hâlinde toparlanana kadar yoğur.',
+   'Kalan soğuk suyu ({Wm*.5}) 3–4 seferde azar azar ekle (bassinage); her seferinde önceki su tamamen emilince yenisini ver. Hamur her eklemede önce dağılır, sonra tekrar toparlanır.',
+   'En sonda tuzu ({Sa}) ekle ve hamur pürüzsüz, parlak ve kabın kenarından ayrılır hâle gelene kadar 5–6 dakika yoğur.',
+   'Hamuru kapalı kapta 1 saat dinlendir; bu sürede 20 dakika arayla 3 kez bobin katlama yap.',
+   '{n} eşit parçaya böl (~{w} g) ve gergin topla. %70 su nedeniyle hamur yapışkandır; un eklemek yerine ellerini hafifçe ıslat.',
+   'Toplar üstü kapalı 20–22 °C\'de 5–6 saat, belirgin şekilde puf puf kabarana kadar beklesin.',
+   'Kenara hiç dokunmadan, parmak uçlarınla havayı ortadan kenarlara iterek aç ve pişir.'],
+  sd:[['Kuru Biga (%50 un)','16–18 saat · 18 °C','Yoğurma yapma; kuru ve dağınık topaklar biganın 18 saatte dengeli olgunlaşmasını sağlar.'],
+   ['Bigayı parçalama','2–3 dk · soğuk su','Soğuk su (8–12 °C) kullanmak yoğurma sırasında hamurun aşırı ısınmasını engeller.'],
+   ['Ana unu ekleme','4–5 dk','Hamur önce sıkı ve pürüzsüz bir çekirdek oluşturmalı ki sonraki yüksek suyu taşıyabilsin.'],
+   ['Kademeli su (bassinage)','6–8 dk','Sabırlı ol: önceki su emilmeden yeni su eklersen hamur parçalanır.'],
+   ['Tuz ve son yoğurma','5–6 dk · 22–24 °C','Hazır işareti: Kabın kenarları temizlenir, hamur parlak ve esnek bir top olur.',6],
+   ['Bobin katlama','1 saat (3×20 dk)','Islak ellerle ortadan kaldırıp bırak; %70 suda gluten ağını güçlendiren ana adım budur.',20],
+   ['Bezeleme','10 dk','Tezgâha değil eline çok az su veya semola sür; bezelerin altını sıkıca kapat.'],
+   ['Son mayalanma','5–6 saat · 20–22 °C','Bezeler neredeyse 2 katına ulaşmalı ve sallayınca jöle gibi hafif titremeli.'],
+   ['Canotto açma','2 dk','Kenarda 2–2,5 cm kalın hava halkası bırak; Cozze\'de düşük alevde 2–2,5 dk pişir.']],
+  note:'%70 hidrasyon için proteini yüksek (en az %12,5–13) güçlü un kullan; zayıf un bu suyu tutamaz. Hamur çok yapışkan gelirse son suyun bir kısmını ekleme.',
+  fold:{k:3,gap:20,t:'coil',src:1,when:'Tarifin kendi adımı: ana hamur yoğrulduktan sonraki 1 saatlik dinlenmede.'}},
+
+ {id:'soguk',g:'b',n:'48 saat · biga + buzdolabı',who:'Üç güne yayılan soğuk fermantasyonlu biga',h:62.5,s:2.8,p:50,bw:45,by:1,fy:0,ddt:'22–24 °C',dur:'48 saat',h1:'1. Gün · biga',h2:'2. Gün · ana hamur',salt:'Tuz en sonda',
+  m:'1. gün biga, 2. gün hamur ve buzdolabı, 3. gün pişirme. Soğuk mayalanma aromayı derinleştirir ve pişirme saatini esnek bırakır.',
+  st:['1. gün akşam: {Yb} {yn} biga suyunda ({Wb}) erit, biga ununa ({Fb}) ekle ve 2–3 dakika karıştır; topaklı ve kuru kalsın. Ağzı kapalı kapta 18 °C\'de 16–18 saat beklet.',
+   '2. gün öğlen: bigayı {Wm*.8} soğuk suda parçalayarak dağıt, kalan unu ({Fm}) ekleyip yoğur; hamur toparlanınca kalan suyu ({Wm*.2}) yavaş yavaş ver.',
+   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve hamur pürüzsüz olana kadar 5–8 dakika daha yoğur.',
+   'Hamuru oda sıcaklığında 1 saat dinlendir; bu sürede 30 dakika arayla 2 set germe-katlama yap.',
+   '{n} eşit parçaya böl (~{w} g), gergin topla ve hafif yağlanmış, kapaklı kaplara yerleştir.',
+   'Topları hemen buzdolabına (+4 °C) al ve 24 saat soğuk olgunlaşmaya bırak.',
+   '3. gün: pişirmeden 3–4 saat önce topları buzdolabından çıkar; kapağı kapalı olarak oda sıcaklığına gelip yumuşayana kadar beklet.',
+   'Semola üstünde merdane kullanmadan elle aç ve pişir.'],
+  sd:[['1. Gün · Biga','16–18 saat · 18 °C','Yoğurma yapmadan topaklı bırak; 18 saat sonunda hafif alkol-yoğurt arası hoş bir koku oluşur.'],
+   ['2. Gün · Ana hamur','6–8 dk · soğuk su','%62,5 hidrasyon elle yoğurmak için çok rahattır; pürüzsüz, yapışmayan bir hamur verir.'],
+   ['Tuz ekleme','5–8 dk · 22–24 °C','Tuz hamuru hızla toparlar; pencere zarı testiyle glüteni kontrol et.',6],
+   ['Oda dinlenmesi & katlama','1 saat (2×30 dk)','Kısa oda dinlenmesi bezelerin dolaba girmeden dengeli maya aktivitesi kazanmasını sağlar.',30],
+   ['Bezeleme','10 dk','Hafif zeytinyağlı kutu bezelerin 24 saatte kaba yapışmasını önler.'],
+   ['Soğuk fermantasyon','24 saat · +4 °C','Bezeler dolapta 36 saate kadar bekleyebilir; pişirme saatini esnek tutar.'],
+   ['Odaya alma','3–4 saat · 20–22 °C','Soğuk beze açarken yırtılır; mutlaka oda sıcaklığına gelip gevşemesini bekle.'],
+   ['Açma ve pişirme','2 dk','Uzun soğuk fermantasyonlu hamur çabuk kızarır; son 30 saniye gözünü ayırma.']],
+  note:'Toplar buzdolabında 36 saate kadar bekleyebilir. Buzdolabından çıkan toplar ısınmadan açmaya çalışma; hamur yırtılır.',
+  fold:{k:2,gap:30,t:'sf',src:1,when:'Tarifin kendi adımı: 2. gün, hamur yoğrulduktan sonraki 1 saatlik dinlenmede.'}},
+
+ {id:'esp',g:'b',n:'Davide Esposito · 48 saat biga',who:'Pizzaiolo, "Pizza Napoletana DOC" · 4 günlük ustalık tarifi',h:66,s:3.3,p:50,bw:34,by:1,fy:0.014,w:250,ddt:'18 °C',dur:'96 saat (~4 gün)',h1:'1. Biga · 48 saat',h2:'2. Ana hamur',salt:'Tuz en sonda',
+  m:'48 saatlik çok kuru biga (%34 su), %66 hidrasyon, %3,3 tuz; toplam yaklaşık 4 gün. Çok güçlü unlarla (W 360–410) olağanüstü aroma ve hafiflik verir.',
+  st:['Biga ununu ({Fb}), {Wb} suyu (yaklaşık 20 °C) ve {Yb} {yn} 8 dakika karıştır. %34 su oranı nedeniyle çok kuru, ufalanan bir biga elde edersin.',
+   'Bigayı ağzı kapalı kapta önce 24 saat buzdolabında (+5 °C), ardından 24 saat serin ortamda (18 °C) beklet (toplam 48 saat).',
+   'Ana hamur: olgunlaşan bigayı kalan unla ({Fm}), {Wm} soğuk suyla (14–15 °C) ve çok az {Yf} mayayla 8 dakika yoğur; hedef hamur sıcaklığı 18 °C. Tuzu ({Sa}) yoğurmanın sonunda ekle ve pürüzsüzleşene dek yoğur.',
+   'Hamuru toplu hâlde kapalı kapta 18 °C\'de 24 saat, ardından 3 saat buzdolabında (+4 °C) dinlendir.',
+   'Hamuru tezgâha alıp {n} eşit parçaya böl (~{w} g) ve gergin bezeler yap.',
+   'Toplar kapalı kutuda 18 °C\'de 24 saat mayalansın; ardından merdanesiz elle açıp pişir.'],
+  sd:[['Çok kuru Biga (%34 su)','8 dk · 20 °C','Mikser veya elinle ufalanan kırıntı kıvamı normaldir; su ekleme, 48 saatlik dayanıklılığı bu kuruluk sağlar.',8],
+   ['48 saat kademeli Biga','24s (+5 °C) + 24s (18 °C)','Önce soğukta enzimler çalışır, sonra 18 °C\'de maya yavaşça aromayı zirveye taşır.'],
+   ['Ana hamur ve tuz','8–10 dk · hedef 18 °C','Çok soğuk su (14–15 °C) şarttır; hamur 20 °C üstüne çıkarsa sonraki 24 saatlik beklemeyi taşıyamaz.',8],
+   ['Toplu olgunlaşma','24s (18 °C) + 3s (+4 °C)','Sıcaklık kontrolü için serin bir kiler ya da şarap dolabı (18 °C) idealdir; sıcak mutfakta süreyi kısalt.'],
+   ['Bezeleme','10 dk','Soğuktan çıkan hamur kolay şekil alır; 250 g bezeleri sıkıca yuvarla.'],
+   ['Son 24 saat & pişirme','24 saat · 18 °C','Uzun olgunlaşma sayesinde hamur hızla leopar beneği alır; pişirirken yakından izle.']],
+  note:'Şef biga için güçlü bir un (W 410 civarı, yaklaşık %15 protein), ana hamur için W 360 civarı un öneriyor. Kaynakta pişirme sıcaklığı ve süresi yok. Orijinal ölçü 10 top × 250 g içindir.',
+  fold:{k:2,gap:30,t:'sf',src:0,when:'Kaynakta katlama yok. İstersen ana hamuru yoğurduktan sonra, 24 saatlik toplu mayalanmanın başında 2 set yap.'},
+  src:[['Pizza Napoletana DOC','https://www.pizzanapoletanadoc.it/ricetta-della-pizza-napoletana-doc-con-biga/']]},
+
+ {id:'biga100',g:'b',ym0:1,n:'7thfloorpizza · %100 biga',who:'YouTube · 100% Biga Pizza Dough Recipe (Ooni elçisi)',h:70,s:2.5,p:100,bw:45,by:0.3,fy:0,w:280,ddt:'22–24 °C',dur:'27 saat (+isteğe bağlı 1–4 gün dolap)',h1:'1. Biga · 24 saat oda',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
+  ing:['1000 g "0" tipi un','700 g su (450 g biga + 250 g soğuk)','1 g instant kuru maya','25 g deniz tuzu'],
+  m:'Tüm unun (%100) bigaya girdiği, %70 hidrasyonlu, dışı çıtır içi yumuşacık ve kabarık kenarlı Napoliten hamuru. 24 saat oda sıcaklığında biga, ertesi gün yoğurma ve 2 saat beze mayalanması; buzdolabında 1–4 gün bekletilince daha da gelişir.',
+  st:['Geniş ve kapaklı bir kaba {Fb} "0" tipi (veya güçlü Tipo 00) un, {Wb} su (%45) ve {Yb} {yn} al (tuz yok).',
+   'Spatulayla karıştır ya da kabın kapağını kapatıp güçlüce çalkala — yoğurma! Unun tamamı suyla temas edip dağınık, kuru topaklar hâline gelince tamamdır.',
+   'Kabın ağzını sıkıca kapat ve oda sıcaklığında (18–21 °C) yaklaşık 24 saat fermente et.',
+   'Ertesi gün olgunlaşan bigayı parçalara ayırıp miksere (ya da geniş bir kaba) al. Kalan soğuk suyun ({Wm}) büyük kısmını azar azar ekleyerek biganın suyu tamamen emmesini sağla.',
+   'Hamur pürüzsüzleşip toparlanmaya başlayınca tuzu ({Sa}) ve kalan son yudum suyu ekle; hamur parlak ve elastik olana kadar yoğur (hamur sıcaklığı 24 °C\'yi geçmesin).',
+   'Hamuru tek parça gergin bir top hâline getir, üzerini kapatıp 30 dakika dinlendir (elle yoğurduysan bu sürede 15 dk arayla 2 set bobin katlama yap).',
+   '{n} eşit parçaya böl (~{w} g; orijinal tarifte 6 × 280 g) ve altı sıkıca kapalı gergin toplar yap.',
+   'Topları kapalı kapta oda sıcaklığında 2 saat daha mayalandır (daha derin aroma ve çıtırlık için buzdolabında 24 saat – 4 gün soğuk fermantasyon yapıp pişirmeden 2–3 saat önce odaya alabilirsin).',
+   'Kenara dokunmadan havayı dışa iterek elle aç; pizza fırınında 400–430 °C\'de yaklaşık 90 saniye pişir.'],
+  sd:[['%100 Biga kurulumu','2 dk','Unun tamamı bigaya girdiği için ana hamurda ekstra un yok; yalnızca %0,1 instant maya (1 kg una 1 g) yeterlidir.'],
+   ['Çalkala / karıştır','2–3 dk','Kuru topaklar ne kadar havalı olursa 24 saatlik fermantasyon o kadar temiz ilerler.'],
+   ['24 saat oda fermantasyonu','24 saat · 18–21 °C','Ortam 24 °C üstündeyse bigayı 16–18 saatte sonlandır ya da son saatlerde buzdolabına al.'],
+   ['Bigayı soğuk suyla açma','6–8 dk · 8–12 °C','Suyu yavaş yavaş dök; elle yoğuracaksan suyu döküp 20 dk bekletmek bigayı yumuşatır.'],
+   ['Tuz ve son yoğurma','4–6 dk · maks. 24 °C','Kontrol: Hamur tezgâha yapışmayı bırakıp parlak, pürüzsüz bir yüzeye kavuşmalı.',6],
+   ['Kısa dinlenme','30 dk','Dinlenme sonrası gluten rahatlar ve bezeler pürüzsüz yuvarlanır.',30],
+   ['Bezeleme','10 dk','280 g bezeler 31–32 cm kabarık kenarlı Napoliten için ideal ölçüdür.'],
+   ['Son mayalanma','2 saat oda (veya 1–4 gün +4 °C)','Zamanın varsa 24 saat buzdolabı eklemek aromayı ve leopar beneklerini belirgin şekilde artırır.'],
+   ['Açma ve pişirme','90 sn – 2 dk','%100 biga kenarları hızla kabarıp aleve yaklaşır; fırına atar atmaz alevi kıs.']],
+  bake:'Videoda Ooni Koda 2 Pro fırında 430 °C\'de 90 saniye pişiriliyor. Ev fırınında taş ya da çeliği en yüksek derecede en az 45–60 dakika ısıtıp ızgara desteğiyle pişir.',
+  note:'Mikser olmadan elle yoğuracaksan bigayı %45 yerine %60 suyla kurup ertesi gün kalan suyu üzerine döküp 20 dakika bekletmek yoğurmayı çok kolaylaştırır. Orijinal ölçüde 1000 g una 1 g instant kuru maya (%0,1; yaş maya karşılığı 3 g) kullanılır.',
+  fold:{k:2,gap:15,t:'coil',src:0,when:'Videoda spiral mikserle yoğrulup 30 dakika dinlendiriliyor, katlama yok. Elle yoğuruyorsan 30 dakikalık dinlenmede 15 dakika arayla 2 set bobin katlama hamuru toparlar.'},
+  src:[['YouTube – 7thfloorpizza (%100 Biga)','https://www.youtube.com/watch?v=vp5cDH-9_W0']]},
+
+ {id:'otronto_b',g:'b',preN:'Biga',ym0:1,n:'Otronto W400 · Biga %50 (Poolish\'siz)',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Poolish\'siz çıtır canotto (48s)',h:70,s:2.8,p:50,bw:45,by:1,fy:0,w:280,ddt:'22–24 °C',dur:'48 saat',h1:'1. Biga (%50 un) · 16–18 saat',h2:'2. Ana hamur · 24s dolap + 5s oda',salt:'Tuz en sonda',
   ing:['Otronto Tipo 00 un (%50 Biga + %50 ana hamur)','Su %70 (biga %45 kuru + kalan soğuk bassinage)','%2,8 ince deniz tuzu','%0,33 instant / %1 yaş maya (biga ununa göre)'],
   m:'Poolish kullanmadan W 400\'ün tüm gücünü açığa çıkaran %50 kuru Biga tarifi. 18 saatlik kuru Biga + 24 saat soğuk fermantasyon ile %70 hidrasyonu rahatça tutar; dışı çıtır, içi petek gibi kabarık canotto kenarlar ve derin fındıksı aroma verir.',
   st:['Biga (%50 un · Poolish\'siz): {Fb} Otronto Tipo 00 un, {Wb} soğuk su (%45 · ~18 °C) ve {Yb} {yn} kaba al (tuz yok). Yoğurmadan yalnızca 2–3 dakika karıştır; un tamamen nemlenip iri, kuru topaklar hâline gelince tamamdır.',
@@ -616,31 +722,119 @@ const R=[
    'Kalan {Wm*.4} soğuk suyu 3–4 seferde azar azar yedir; her seferinde önceki su tamamen emilmeden yenisini dökme (W 400 bu %70 suyu rahatça taşır).',
    'Hamur pürüzsüzleşip kabın kenarından ayrılmaya başlayınca tuzu ({Sa}) ekle ve tamamen dağılana kadar 5–6 dakika daha yoğur (hedef hamur ısısı 22–24 °C).',
    'Kapalı kapta oda sıcaklığında 1 saat dinlendir; bu sürede 20 dakika arayla 3 tur bobin katlama yap. Ardından hava almayan kapta +4 °C buzdolabında 24 saat soğuk olgunlaştır.',
-   'Pişirmeden 4,5–5 saat önce dolaptan çıkar. {n} adet {w} g\'lık gergin bezeler yap; kapalı kutuda 20–22 °C\'de puf puf olana dek dinlendir. Sos için pizza başı 80 g domatesi elle ez (%1 tuzla tatlandır, pişirme); 85 g taze mozzarellayı 2–3 saat önceden süz.',
+   'Pişirmeden 4,5–5 saat önce dolaptan çıkar. {n} adet ~{w} g\'lık gergin bezeler yap; kapalı kutuda 20–22 °C\'de puf puf olana dek dinlendir. Sos için pizza başı 80 g domatesi elle ez (%1 tuzla tatlandır, pişirme); 85 g taze mozzarellayı 2–3 saat önceden süz.',
    'Semola üzerinde merdane kullanmadan havayı ortadan kenarlara it, kenarda 2 cm hava halkası bırak ve fazla unu silkele; Cozze 17\'de taş 400–430 °C iken orta-kısık alevde 90–120 sn pişir.'],
+  sd:[['Kuru Biga (%50 un)','3 dk · ~18 °C','Poolish gibi sıvı değil, kuru topaklı olmalı; W 400\'ün yüksek glüteni bu ön mayada mükemmel aromaya dönüşür.'],
+   ['Biga olgunlaştırma','16–18 saat · 16–18 °C','Hazır işareti: Topaklar birleşip hacimlenir, kesince içi petekli görünür ve hoş fermente koku gelir.'],
+   ['Bigayı suda çözme & ana un','5 dk · 8–12 °C','Soğuk su kullanmak şart; elle yoğurmada %50 Biga, %100 Bigaya göre çok daha pürüzsüz açılır.'],
+   ['Kademeli soğuk su (bassinage)','6–8 dk','Her yudum su tamamen emilince diğerini ekle; hamur ipeksi ve yapışmayan bir ağ kurar.'],
+   ['Tuz ve son yoğurma','5–6 dk · 22–24 °C','Kontrol: Pencere zarı testi yap; hamur yırtılmadan ışığı geçiriyorsa yoğurma bitmiştir.',6],
+   ['Bobin katlama & 24s dolap','1s (3×20 dk) + 24s (+4 °C)','Katlamalar hamuru yükseltir; 24 saat soğuk olgunlaşma W 400 glütenini ipeksi ve kolay açılır yapar.',20],
+   ['Bezeleme, sos & mozzarella','4,5–5 saat · 20–22 °C','Bezeler dolaptan çıktıktan sonra en az 4,5 saat oda ısısında gevşemeli; mozzarella mutlaka süzülmeli.'],
+   ['Canotto açma & pişirme','90–120 sn · 400–430 °C','Kenarlar fırında hızla dev gibi kabarır; atar atmaz alevi orta-kısık yap ve 75. sn\'de tabanı kontrol et.']],
   bake:'Cozze 17" için optimize edildi: taş 400–430 °C, döner taş açık, kapak çıkarılmış; yüksek canotto kenarlar hızla kabardığı için pizzayı atar atmaz alevi orta-kısık yapıp 90–120 sn pişir.',
   note:'W 400 / Gluten Index 95–100 unlar kuru Biga (%45 su) için idealdir; %50 Biga oranı miksersiz elle yoğurmada bile %100 Bigadan çok daha kolay açılır. Ana hamura ayrıca maya eklenmez.',
   fold:{k:3,gap:20,t:'coil',src:1,when:'Otronto W 400 Biga %50 yöntem: ana hamur yoğrulduktan sonraki 1 saatlik oda dinlenmesinde 20 dakika arayla 3 set bobin katlama.'},
   src:[['Sevinçli Doğa · Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili'],['Italian Guys Pizza · W 400 & Biga','https://italianguyspizza.com/flour.html']]},
- {id:'otronto_p',g:'b',preN:'Poolish',ym0:1,n:'Otronto W400 · Poolish %30',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Pizza Ustası (24–48s)',h:68,s:2.8,p:30,bw:100,by:1.5,fy:0,w:280,h1:'1. Poolish · 16–20 saat',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
+
+ {id:'otronto_p',g:'b',preN:'Poolish',ym0:1,n:'Otronto W400 · Poolish %30',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Pizza Ustası (24–48s)',h:68,s:2.8,p:30,bw:100,by:1.5,fy:0,w:280,ddt:'23–25 °C',dur:'24–48 saat',h1:'1. Poolish · 16–20 saat',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
   ing:['Otronto Tipo 00 un (%30 Poolish + %70 ana hamur)','Su %68 (%30 Poolish oda ısısı + %38 soğuk)','%2,8 ince deniz tuzu','%0,15 instant maya (24s) · 48s için %0,10'],
   m:'W 400 unun güçlü gluten ağını %30 sıvı Poolish ön mayayla yumuşatır. 24 saatte bile kolay açılan, gevrek ve devasa kabaran canotto kenarlar verir; 48 saatte aroma zirveye çıkar.',
-  st:['Poolish hazırlığı: {Fb} Otronto Tipo 00 un, {Wb} oda sıcaklığı su (~20 °C) ve {Yb} {yn} iyice çırp (tuz yok). Kapağını kapatıp 1 saat oda sıcaklığında beklet.',
-   'Poolish kabını buzdolabına (+4 °C) kaldır ve 16–20 saat olgunlaştır; ertesi gün üzeri bol baloncuklu, bombeli ve fermente kokulu olmalı.',
-   'Dolaptan çıkan soğuk Poolish\'in tamamını geniş kaba al, {Wm} soğuk suyu (8–12 °C) ekleyip çöz. Ardından {Fm} unu ekleyip karıştır.',
-   'Hamur toparlanmaya başlayınca tuzu ({Sa}) ekle ve pürüzsüz olana kadar yoğur (hedef çıkış ısısı 23–25 °C).',
+  st:['Poolish hazırlığı: {Fb} Otronto Tipo 00 un, {Wb} oda sıcaklığı su (~20 °C) ve {Yb} {yn} topak kalmayacak şekilde iyice çırp (tuz yok). Kapağını kapatıp 1 saat oda sıcaklığında beklet.',
+   'Poolish kabını buzdolabına (+4 °C) kaldır ve 16–20 saat olgunlaştır; ertesi gün üzeri bol baloncuklu, bombeli ve tatlımsı-fermente kokulu olmalı.',
+   'Dolaptan çıkan soğuk Poolish\'in tamamını geniş kaba al, {Wm} soğuk suyu (8–12 °C) ekleyip çırparak çöz. Ardından {Fm} unu ekleyip karıştır.',
+   'Hamur toparlanmaya başlayınca tuzu ({Sa}) ekle ve pürüzsüz, elastik olana kadar 8–10 dakika yoğur (hedef çıkış ısısı 23–25 °C).',
    'Hamuru 20 dakika dinlendirip 20 dakika arayla 2 tur bobin katlama yap; üstünü kapatıp toplam 1 saat oda sıcaklığında dinlendir (48 saatlik ekstra aroma için bu aşamada +4 °C\'de 22 saat daha bekletebilirsin).',
-   '{n} adet {w} g\'lık pürüzsüz bezeler yap; kapalı kutuda 20–22 °C\'de 4–5 saat puf puf olana dek dinlendir.',
+   '{n} adet ~{w} g\'lık pürüzsüz, altı sıkıca kapalı bezeler yap; kapalı kutuda 20–22 °C\'de 4–5 saat puf puf olana dek dinlendir.',
    'Sos & mozzarella: pizza başı 80 g soyulmuş domatesi elle ez (%1 tuz, pişirilmez); 85 g taze mozzarellayı en az 2–3 saat önceden dolapta süz.',
    'Semola üzerinde parmak uçlarıyla sadece ortadan bastırıp kenarda 2 cm hava halkasını koru; Cozze 17\'de taş 400–430 °C iken orta-kısık alevde 90–120 sn pişir.'],
+  sd:[['Sıvı Poolish (%100 su)','3 dk + 1 saat oda','Krep hamuru kıvamında pürüzsüz olmalı; 1 saat oda bekletmesi dolaba girmeden mayayı uyandırır.',60],
+   ['Soğuk Poolish olgunlaştırma','16–20 saat · +4 °C','Hazır işareti: Yüzey köpüklü ve hafif bombeli; ortası çökmüşse fazla beklemiştir ama yine kullanılabilir.'],
+   ['Poolish + soğuk su & un','4 dk · 8–12 °C','Soğuk Poolish ve soğuk su birlikte hamur sıcaklığını ideal 23–25 °C aralığında tutar.'],
+   ['Tuz ve yoğurma','8–10 dk · 23–25 °C','Tuz hamura direnç kazandırır; pürüzsüz ve hafif parlak olunca yoğurmayı bırak.',10],
+   ['Bobin katlama','1 saat (2×20 dk)','48 saatlik yöntem için bu 1 saatin sonunda hamuru kütlesel olarak 22 saat +4 °C dolaba kaldırabilirsin.',20],
+   ['Bezeleme ve son kabarma','4–5 saat · 20–22 °C','Poolish sayesinde W 400 bezeler 4 saatte bile tereyağı gibi kolayca açılır.'],
+   ['Sos & mozzarella','2–3 saat önce','İnce tabaka sos ve iyi süzülmüş mozzarella çıtır tabanın garantisidir.'],
+   ['Açma ve pişirme','90–120 sn · 400–430 °C','Canotto kenarlar çok hızlı şişer; atar atmaz alevi kıs ve 75. sn\'de taban beneklerini kontrol et.']],
   bake:'Cozze 17" için optimize edildi: taş 400–430 °C, döner taş açık, kapak çıkarılmış; pizzayı atınca alevi orta-kısık yapıp 90–120 sn pişir. Pizzalar arasında 3–5 dk HIGH güçte taşı toparla.',
   note:'24 saatlik hızlı Poolish için toplam una %0,15 instant maya (1000 g una 1,5 g) hesaplanır; 48 saat soğuk olgunlaşma yapacaksan mayayı üçte bir azalt (%0,10).',
   fold:{k:2,gap:20,t:'coil',src:1,when:'Otronto W 400 Poolish yöntem: ana hamur yoğrulduktan sonraki 1 saatlik dinlenmede 20 dakika arayla 2 set bobin katlama.'},
-  src:[['Sevinçli Doğa · Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili']]}
+  src:[['Sevinçli Doğa · Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili']]},
+
+ {id:'pide1',g:'d',pd:1,n:'Ramazan pidesi · tekli',who:'Fırıncı usulü · pişmiş yaklaşık 250 g',h:75,s:1.8,yi:1,w:300,ddt:'25–27 °C',dur:'3 saat',ex:{sug:1.2},tp:[['Yumurta sarısı',0.5,'adet'],['Yoğurt',1,'yemek kaşığı'],['Susam',1,'tatlı kaşığı'],['Çörek otu',0.5,'tatlı kaşığı']],salt:'Tuz en sonda',
+  m:'Tek kişilik ya da iki kişilik klasik boy. 300 g hamur, pişince yaklaşık 250 g pide olur. Sütsüz ve yağsız, %75 sulu yumuşak hamur.',
+  st:['{Ye} {yn} ve {sug} şekeri ılık suyun bir kısmında ({Wa*.2}) erit, 5 dakika köpürmesini bekle.',
+   '{Fl} unu geniş bir kaba al. Mayalı suyu ve kalan ılık suyu ({Wa*.8}) azar azar vererek karıştır; hamur yumuşak ve ele yapışan kıvamda olacak.',
+   'Yaklaşık 10 dakika yoğur: hamuru tezgâha vurup kendi üstüne katla. Sertleşmemesi için ekstra un ekleme, elini ıslat.',
+   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve hamur pürüzsüz, elastik olana kadar 5–8 dakika daha yoğur.',
+   'Üstünü ört, 30 dakika dinlendir; bu sürede 10 dakika arayla 2 set bobin katlama yap.',
+   '{n} eşit parçaya böl (~{w} g), gergin yuvarla ve üstü kapalı 1 saat 15 dakika mayalandır. Son 30 dakikada fırını 230 °C ısıt.',
+   'Kepekli un ya da irmik serpilmiş yağlı kâğıda al; parmak uçlarınla yaklaşık 24–26 cm çapında, kenarı biraz kalın bir yuvarlak aç.',
+   'Yumurta sarısı ve yoğurdu çırpıp üstüne sür. Parmaklarını sosa batırıp önce kenarı çevreleyen bir çizgi, sonra içine baklava deseni bas; tabana kadar in ama delme.',
+   'Susam ve çörek otu serp, 15–20 dakika tepsi mayası için dinlendir. Desen kapandıysa fırına vermeden hemen önce bir kez daha belirginleştir.',
+   'Pideleri tek tek pişir: 230 °C\'de 5 dakika (kabarma), sonra 200 °C\'de 8–10 dakika (kızarma).',
+   'Çıkınca tel ızgaraya al, temiz bir beze sar ve 10–15 dakika beklet; kabuk yumuşar, içi pamuk gibi nemli kalır.'],
+  sd:[['Maya ön aktivasyonu','5 dk · ılık su','Su el yakmayacak sıcaklıkta (~30 °C) olmalı; çok sıcak su mayayı öldürür.',5],
+   ['Yumuşak hamur karıştırma','4 dk','%75 su pidenin pamuk gibi olmasının sırrıdır; cıvık görünmesi tamamen normaldir.'],
+   ['Vur-katla yoğurma','10 dk','Tezgâha un dökme; elini suyla ıslatıp hamuru katladıkça yapışkanlık kendiliğinden azalır.',10],
+   ['Tuz ve pürüzsüzleştirme','5–8 dk','Tuz hamura güç verir; hamur toparlanıp elastik bir top hâline gelir.',6],
+   ['Dinlendirme & bobin katlama','30 dk (2×10 dk)','Yüksek sulu hamuru toparlayıp kabarma yüksekliğini artırır.',10],
+   ['Bezeleme ve ana mayalanma','1 saat 15 dk','Beze hacmi en az 2 katına çıkmalı; son 30 dk\'da fırını mutlaka önceden ısıt.'],
+   ['Yuvarlak açma','3 dk','Tabana kepek/irmik serpmek fırıncı kokusu ve çıtır taban verir; kenarı 2 parmak kalın bırak.'],
+   ['Sos ve baklava deseni','3 dk','Sığ basılan desen fırında kaybolur; parmak uçlarını tabana kadar bastır ama hamuru yırtma.'],
+   ['Tepsi mayası','15–20 dk','Fırına girmeden hemen önce deseni tazelemek fırın çıkışında net şekil sağlar.',15],
+   ['Pişirme','13–15 dk · 230→200 °C','Fırın tabanına küçük bir kap sıcak su koymak kabarmayı ve kabuk parlaklığını artırır.',14],
+   ['Bezde dinlendirme','10–15 dk','Sıcak pideyi temiz pamuklu beze sarmak kabuğu kırılgan değil yumuşak ve lezzetli yapar.',12]],
+  bake:'Kaynaklar 230 °C\'de 5 dakika, sonra 200 °C\'de 15 dakika diyor; 300 g\'lık tekli pide daha küçük olduğu için ikinci süre 8–10 dakikaya indirildi (tahmin). Rengine bakarak çıkar.',
+  note:'Kaynaktaki 1 kg un, 750 ml su, 10 g instant maya ölçüsü. Kaşık ölçüsü verilen tuz (18 g) ve şeker (12 g) grama çevrildi. Şeker ve üst sos hamur ağırlığına dahil değil.',
+  fold:{k:2,gap:10,t:'coil',src:0,when:'Kaynakta katlama yok. %75 suda hamur yapışkan olduğundan, yoğurmadan sonraki 30 dakikalık dinlenmede 10 dakika arayla 2 set öneriyoruz.'},
+  src:[['Yemek.com – Fırıncı Ramazan pidesi (hamur)','https://yemek.com/tarif/firinci-ramazan-pidesi/'],['Yemek.com – Tam ölçülü pide (üst sos)','https://yemek.com/tarif/tam-olculu-pide-tarifi/'],['Aydınlık – tekli ve çiftli gramajı','https://www.aydinlik.com.tr/haber/antalyada-uygun-fiyatli-ramazan-pidesi-satilacak-iste-pide-fiyatlari-511947']]},
+
+ {id:'pide2',g:'d',pd:1,n:'Ramazan pidesi · çiftli',who:'Fırıncı usulü · pişmiş yaklaşık 400 g',h:75,s:1.8,yi:1,w:480,ddt:'25–27 °C',dur:'3 saat',ex:{sug:1.2},tp:[['Yumurta sarısı',1,'adet'],['Yoğurt',1.5,'yemek kaşığı'],['Susam',1.5,'tatlı kaşığı'],['Çörek otu',1,'tatlı kaşığı']],salt:'Tuz en sonda',
+  m:'Aile boyu: tekliden büyük tek pide. 480 g hamur, pişerken yaklaşık altıda birini kaybedip 400 g pide olur. Hamur oranları tekliyle aynı, pişme süresi daha uzun.',
+  st:['{Ye} {yn} ve {sug} şekeri ılık suyun bir kısmında ({Wa*.2}) erit, 5 dakika köpürmesini bekle.',
+   '{Fl} unu geniş bir kaba al. Mayalı suyu ve kalan ılık suyu ({Wa*.8}) azar azar vererek karıştır; hamur yumuşak ve ele yapışan kıvamda olacak.',
+   'Yaklaşık 10 dakika yoğur: hamuru tezgâha vurup kendi üstüne katla. Un ekleme, elini ıslat.',
+   'Yoğurmanın sonunda tuzu ({Sa}) ekle ve hamur pürüzsüz, elastik olana kadar 5–8 dakika daha yoğur.',
+   'Üstünü ört, 30 dakika dinlendir; bu sürede 10 dakika arayla 2 set bobin katlama yap.',
+   '{n} eşit parçaya böl (~{w} g), gergin yuvarla ve üstü kapalı 1 saat 15 dakika mayalandır. Son 30 dakikada fırını 230 °C ısıt.',
+   'Kepekli un ya da irmik serpilmiş yağlı kâğıda al; parmak uçlarınla yaklaşık 30–32 cm çapında (tepsiye sığmıyorsa oval), kenarı biraz kalın aç.',
+   'Yumurta sarısı ve yoğurdu çırpıp üstüne sür. Parmaklarını sosa batırıp önce kenarı çevreleyen bir çizgi, sonra içine baklava deseni bas; tabana kadar in ama delme.',
+   'Susam ve çörek otu serp, 15–20 dakika dinlendir. Desen kapandıysa fırına vermeden hemen önce yeniden bas.',
+   'Pideleri tek tek pişir: 230 °C\'de 5 dakika, sonra 200 °C\'de 12–14 dakika.',
+   'Çıkınca tel ızgaraya al, temiz bir beze sar ve 10–15 dakika beklet; kabuk yumuşar, içi nemli kalır.'],
+  sd:[['Maya ön aktivasyonu','5 dk · ılık su','Ilık (~30 °C) su kullan; 5 dk içinde yüzeyde hafif köpük oluşmalı.',5],
+   ['Yumuşak hamur karıştırma','4 dk','%75 su yüksek görünse de ekstra un ekleme; pide yumuşaklığını sudan alır.'],
+   ['Vur-katla yoğurma','10 dk','Islak elle katla-vur tekniği hamuru kısa sürede pürüzsüzleştirir.',10],
+   ['Tuz ve pürüzsüzleştirme','5–8 dk','Tuz dağılınca hamur belirgin şekilde toparlanır.',6],
+   ['Dinlendirme & bobin katlama','30 dk (2×10 dk)','İki nazik bobin katlama büyük çiftli pidenin fırında dik kabarmasını sağlar.',10],
+   ['Bezeleme ve ana mayalanma','1 saat 15 dk','480 g büyük bezeler iyice kabarana dek sıcak cereyansız ortamda beklet.'],
+   ['Büyük yuvarlak / oval açma','3 dk','30–32 cm çap tepsiye sığmıyorsa oval aç; kenarlarda 2 parmak kalınlık bırak.'],
+   ['Sos ve baklava deseni','3 dk','Parmak uçlarını sosa batırıp derin ama delmeden desen ver.'],
+   ['Tepsi mayası','15–20 dk','Fırına girmeden önce deseni tazelemek net kabartma verir.',15],
+   ['Pişirme','17–19 dk · 230→200 °C','Yarısında tepsiyi 180° çevir; üstü erken kızarırsa folyoyla gevşekçe ört.',18],
+   ['Bezde dinlendirme','10–15 dk','Tel ızgarada temiz beze sarmak nemi içeride hapseder.',12]],
+  bake:'Kaynaklar 230 °C\'de 5 dakika, sonra 200 °C\'de 15 dakika diyor; 480 g\'lık çiftli pidede ikinci süre 12–14 dakika (tahmin). Üstü erken kızarırsa folyoyla ört.',
+  note:'Kaynaktaki 1 kg un, 750 ml su, 10 g instant maya ölçüsü. Kaşık ölçüsü verilen tuz (18 g) ve şeker (12 g) grama çevrildi. 30–32 cm pide tepsine sığmıyorsa oval aç.',
+  fold:{k:2,gap:10,t:'coil',src:0,when:'Kaynakta katlama yok. %75 suda hamur yapışkan olduğundan, yoğurmadan sonraki 30 dakikalık dinlenmede 10 dakika arayla 2 set öneriyoruz.'},
+  src:[['Yemek.com – Fırıncı Ramazan pidesi (hamur)','https://yemek.com/tarif/firinci-ramazan-pidesi/'],['Yemek.com – Tam ölçülü pide (üst sos)','https://yemek.com/tarif/tam-olculu-pide-tarifi/'],['Aydınlık – tekli ve çiftli gramajı','https://www.aydinlik.com.tr/haber/antalyada-uygun-fiyatli-ramazan-pidesi-satilacak-iste-pide-fiyatlari-511947']]}
 ];
+
+const GUIDE_PIZZA=[
+ ['1. Su ve hamur sıcaklığı (23–25 °C)','Yoğurma bittiğinde hamur 25 °C üstüne çıkarsa maya kontrolsüz hızlanır ve gluten zayıflar. Yazın buzdolabından soğuk su (8–12 °C), kışın ılık su (20–24 °C) kullan.'],
+ ['2. Pencere zarı testi (gluten hazır mı?)','Islak parmaklarla ceviz büyüklüğünde hamuru dört yönden nazikçe ger. Yırtılmadan ışığı geçiren ince bir zar oluşuyorsa yoğurma ve katlama başarılıdır.'],
+ ['3. Parmak izi testi (beze hazır mı?)','Bezenin kenarına hafifçe bastır: iz anında kayboluyorsa henüz erken, yavaşça yarıya kadar doluyorsa pişirmeye hazır, hiç dönmüyorsa fazla mayalanmıştır.'],
+ ['4. Merdanesiz elle açma (3 adım)','(1) Bol semola üstüne bezeyi al, (2) Kenardan 2 cm bırakıp parmak uçlarınla ortadan dışa bastırarak havayı kenara it, (3) İki elin sırtıyla çevirip fazla unu silkele.']];
+const GUIDE_PIDE=[
+ ['1. Hamur kıvamı (%75 su)','Fırıncı pidesi ele yapışan yumuşak bir hamurdur. Yoğururken kesinlikle ekstra un ekleme; elini suya batırıp çalış.'],
+ ['2. Fırın buharı','Fırının tabanına ısıya dayanıklı küçük bir kapla sıcak su koymak ilk 5 dakikada pidenin daha yüksek kabarmasını ve kabuğun ince olmasını sağlar.'],
+ ['3. Derin baklava deseni','Sığ basılan desen fırında kabarırken tamamen kaybolur. Parmaklarını sosa batırıp tabana kadar bastır ama hamuru delme; fırından hemen önce tazele.'],
+ ['4. Çıkınca bezde dinlendirme','Pide fırından çıktığında kabuk serttir; tel ızgarada temiz pamuklu beze sarıp 10–15 dk bekletince kabuk yumuşar, içi pamuk gibi kalır.']];
+
 const HOW={
  sf:['Germe ve katlama','Elini ıslat. Hamurun bir kenarını alttan tut, kopmadan yukarı doğru ger ve hamurun üstüne, ortaya katla. Kabı çeyrek tur çevir ve tekrarla. 4 katlama = 1 set. Sonunda hamuru ters çevirip düzgün tarafı üste getir.'],
  coil:['Bobin (coil) katlama','Yüksek sulu hamurda daha nazik yöntem. İki elini ıslat, hamuru ortasından kaldır; uçlar sarkıp kendi altına kıvrılsın. Kabı çeyrek tur çevir ve tekrarla. 4 kaldırma = 1 set. Hamuru yırtma, sadece kaldır ve bırak.']};
+
 const OV={
  stone:[
   {t:'Ön ısıtma',c:'En yüksek derece · 250–275 °C',m:'Alt-üst ısıtma, fan kapalı · 45–60 dk',r:1,min:50,grill:0,d:'Taşı ya da çeliği üstten 2. rafa koy (üst rezistansa yaklaşık 15–18 cm) ve fırınla birlikte en az 45–60 dakika ısıt. Taş, fırın göstergesi ısındı dese de daha geç ısınır.'},
@@ -662,6 +856,7 @@ OV.pide2=[
   {t:'1. aşama: kabarma',c:'230 °C · orta-alt raf',m:'5 dakika',r:2,min:5,grill:0,pz:1,d:'Pideyi yağlı kâğıdıyla sıcak tepsiye kaydır. İlk 5 dakikada kapağı açma; pide bu sırada kabarır.'},
   {t:'2. aşama: pişirme',c:'200 °C · orta-alt raf',m:'12–14 dakika',r:2,min:13,grill:0,pz:1,d:'Dereceyi 200 °C\'ye düşür, üstü nar gibi kızarana kadar pişir. Yarısında tepsiyi çevir; üstü erken kızarırsa folyoyla ört.'},
   {t:'Dinlendirme',c:'Fırın dışında',m:'Beze sarılı · 10–15 dk',r:2,min:10,grill:0,d:'Tel ızgaraya al ve temiz bir beze sar. Kabuk yumuşar, içi nemli kalır.'}];
+
 // Cozze 17" Premium Rotate: taş sıcaklığı ve süre hamura göre
 const cz=(T,flame,time,min,d3,d4,pre)=>[
  {t:'Ön ısıtma',c:`Taş ${T} °C`,m:`${pre||'Alev en yüksek · 20–25 dk'}`,min:20,fl:3,d:'Fırını yak, alevi en yükseğe al ve döner taşı çalıştır ki taş her yerinden eşit ısınsın. Havayı değil taşın ortasını ölç; kızılötesi termometre en doğrusunu gösterir.'},
@@ -671,42 +866,36 @@ const cz=(T,flame,time,min,d3,d4,pre)=>[
 const CZ={
  std:cz('370–400',1,'100 saniye – 2 dakika',2,'%68 sulu hamur yumuşaktır; tabanın tutması için ilk 30 saniye dokunma. Kenar benekli, altı kahverengi noktalı olunca çıkar.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 370 °C üstüne çıkınca sonrakini at.'),
  danilo:cz('290–320',1,'3–4 dakika',3.5,'Bu hamurda çok yağ ve şeker var; yüksek ısıda dışı yanar, içi çiğ kalır. En düşük alevde, altını sık kontrol ederek pişir.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 290 °C üstüne çıkınca sonrakini at.'),
- pepe:cz('380–410',1,'90 saniye – 2 dakika',2,'Yağsız, klasik Napoli hamuru yüksek ısıyı sever. Kenar kabarıp benek benek kızarınca çıkar.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 380 °C üstüne çıkınca sonrakini at.'),
- coccia:cz('380–410',1,'90 saniye – 2 dakika',2,'Yağsız, az sulu klasik Napoli hamuru; en hızlı pişen tariflerden. Kenar benek benek kızarınca hemen çıkar.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 380 °C üstüne çıkınca sonrakini at.'),
- sorbillo:cz('350–380',1,'2–2,5 dakika',2.5,'%70 sulu ve ince açılan hamur: taş biraz daha serin, süre biraz daha uzun. Ev fırınındaki iki aşamaya gerek yok; sosu ve suyu süzülmüş mozzarellayı baştan koy.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 350 °C üstüne çıkınca sonrakini at.'),
- moccia:cz('310–340',1,'2,5–3,5 dakika',3,'%6 yağlı hamur çabuk renk alır; bu yüzden taş daha serin, süre daha uzun. Kenar altın rengi ve çıtır, içi yumuşak olunca çıkar.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 310 °C üstüne çıkınca sonrakini at.'),
+ otronto_24:cz('400–430',1,'90–120 saniye',1.75,'24 saatlik Poolish\'siz Otronto hamurunu taş 400–430 °C ve kapak çıkarılmışken merkeze at, 8 kW alevi anında orta-kısığa indir; 75. sn\'de tabanı kontrol edip 90–120 sn\'de çıkar.','Pizzayı tel ızgaraya al. 1 cm kordiyerit taş her pizzada 60–80 °C kaybeder; gazı HIGH yap ve sonraki pizzadan önce 3–5 dk toparlanmasını bekle.'),
+ otronto_d:cz('400–430',1,'90–120 saniye',1.75,'Taş 400–430 °C ve kapak çıkarılmış olmalı. Pizzayı tam merkeze atar atmaz 8 kW alevi orta-kısığa indir; 75. sn\'de tabanı kontrol et, 90–120 sn\'de tel ızgaraya al.','Pizzayı tel ızgaraya al. 1 cm kordiyerit taş her pizzada 60–80 °C kaybeder; gazı HIGH yap ve sonraki pizzadan önce 3–5 dk toparlanmasını bekle.'),
  klasik:cz('380–410',1,'90 saniye – 2 dakika',2,'Bigalı kenar hızlı ve yüksek kabarır, aleve yaklaşır; üstü erken kızarırsa alevi en düşüğe al.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 380 °C üstüne çıkınca sonrakini at.'),
  cont:cz('350–380',1,'2–2,5 dakika',2.5,'Kenar çok yüksek kabarır ve aleve yaklaşır. Alevi en düşükte tut; içinin pişmesi için süre biraz daha uzun.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 350 °C üstüne çıkınca sonrakini at.'),
  soguk:cz('370–400',1,'100 saniye – 2 dakika',2,'Uzun soğuk mayalanan hamur daha çabuk kızarır; son 30 saniye gözünü ayırma.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 370 °C üstüne çıkınca sonrakini at.'),
  esp:cz('370–400',1,'100 saniye – 2 dakika',2,'Uzun mayalanan, %66 sulu hamur çabuk renk alır; kenarı ve altını birlikte kontrol et.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 370 °C üstüne çıkınca sonrakini at.'),
  biga100:cz('360–390',1,'90 saniye – 2 dakika',2,'%100 biga ve %70 sulu hamurun kenarları çok hızlı kabarır, üst aleve yaklaşır. Düşük alevde, taş dönerken 90 sn – 2 dk pişir; dışı çıtır, içi yumuşacık olur.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 360 °C üstüne çıkınca sonrakini at.'),
- otronto_24:cz('400–430',1,'90–120 saniye',1.75,'24 saatlik Poolish\'siz Otronto hamurunu taş 400–430 °C ve kapak çıkarılmışken merkeze at, 8 kW alevi anında orta-kısığa indir; 75. sn\'de tabanı kontrol edip 90–120 sn\'de çıkar.','Pizzayı tel ızgaraya al. 1 cm kordiyerit taş her pizzada 60–80 °C kaybeder; gazı HIGH yap ve sonraki pizzadan önce 3–5 dk toparlanmasını bekle.'),
- otronto_d:cz('400–430',1,'90–120 saniye',1.75,'Taş 400–430 °C ve kapak çıkarılmış olmalı. Pizzayı tam merkeze atar atmaz 8 kW alevi orta-kısığa indir; 75. sn\'de tabanı kontrol et, 90–120 sn\'de tel ızgaraya al.','Pizzayı tel ızgaraya al. 1 cm kordiyerit taş her pizzada 60–80 °C kaybeder; gazı HIGH yap ve sonraki pizzadan önce 3–5 dk toparlanmasını bekle.'),
  otronto_b:cz('400–430',1,'90–120 saniye',1.75,'%50 Biga ve %70 sulu Otronto hamurunun canotto kenarları hızla yükselir, aleve yaklaşır. Pizzayı merkeze atar atmaz alevi orta-kısığa indir; 75. sn\'de tabanı kontrol edip 90–120 sn\'de çıkar.','Pizzayı tel ızgaraya al. Gazı HIGH yap (gerekirse kapağı 2–3 dk takıp çıkar) ve taşın 410–430 °C\'ye toparlanması için 3–5 dk bekle.'),
  otronto_p:cz('400–430',1,'90–120 saniye',1.75,'Poolish hamurun canotto kenarları hızla dev gibi kabarır. Pizzayı merkeze atar atmaz alevi orta-kısığa indir; 75. sn\'de taban leopar beneklerini kontrol edip 90–120 sn\'de çıkar.','Pizzayı tel ızgaraya al. Gazı HIGH yap (gerekirse kapağı 2–3 dk takıp çıkar) ve taşın 410–430 °C\'ye toparlanması için 3–5 dk bekle.'),
  pide1:cz('230–250',1,'6–8 dakika',7,'En düşük alevde, taş dönerken pişir. İlk 2 dakikadan sonra sık bak: üst alev yakın olduğundan susam çabuk yanar. Üstü kızardı ama altı hazır değilse alevi kapat, kalan ısıyla 1–2 dakika daha tut.','Pideyi tel ızgaraya al, beze sar ve 10–15 dakika beklet. Taş 250 °C üstüne çıktıysa sonraki pideden önce soğumasını bekle.','Alev düşük-orta · yaklaşık 10–15 dk'),
  pide2:cz('225–245',1,'8–10 dakika',9,'En düşük alevde, taş dönerken pişir. 480 g hamur tekliden kalın; taş bu yüzden biraz serin, süre biraz uzun. Üstü erken kızarırsa alevi 1–2 dakika kapatıp kalan ısıyla pişir, sonra yeniden en düşükte yak.','Pideyi tel ızgaraya al, beze sar ve 10–15 dakika beklet. Taş 245 °C üstüne çıktıysa sonraki pideden önce soğumasını bekle.','Alev düşük-orta · yaklaşık 10–15 dk')};
 for(const k of['pide1','pide2']){CZ[k][0].fl=2;CZ[k][0].min=12;Object.assign(CZ[k][3],{fl:0,t:'Dinlendirme',c:'Fırın dışında',m:'Beze sarılı · 10–15 dk',min:10})}
-// fırın içi (hava) aralığı ve hedef taş sıcaklığı
-const CZT={std:['420–450',385],danilo:['330–360',305],pepe:['430–470',395],coccia:['430–470',395],sorbillo:['400–430',365],moccia:['350–380',325],klasik:['430–470',395],cont:['400–430',365],soguk:['420–450',385],esp:['420–450',385],biga100:['410–440',375],otronto_24:['450–490',415],otronto_d:['450–490',415],otronto_b:['450–490',415],otronto_p:['450–490',415],pide1:['260–290',240],pide2:['250–280',235]};
+const CZT={std:['420–450',385],danilo:['330–360',305],otronto_24:['450–490',415],otronto_d:['450–490',415],klasik:['430–470',395],cont:['400–430',365],soguk:['420–450',385],esp:['420–450',385],biga100:['410–440',375],otronto_b:['450–490',415],otronto_p:['450–490',415],pide1:['260–290',240],pide2:['250–280',235]};
 const rng=id=>CZ[id][0].c.replace('Taş ','').replace(' °C','');
 for(const id in CZ){const[a,t]=CZT[id],hi=rng(id).split('–')[1],pd=id.startsWith('pide');
  CZ[id][0].d=(pd?'Alevi en yükseğe alma; döner taşı çalıştır ve düşük-orta alevde ısıt. ':'Alevi en yükseğe al, döner taşı çalıştır. ')+`Fırın içi ${a} °C'ye taştan önce gelir; ona güvenip atma. Taşın ortası ${t} °C olana kadar bekle, sonra 3–5 dakika daha ısıt ki ısı taşın içine işlesin.`;
  CZ[id][1].d=`Taşın ortasını son kez ölç: hedef ${t} °C. ${hi} °C'nin üstündeyse alevi kısıp soğumasını bekle, yoksa taban yanar. Alevi kıs, küreğe ince irmik ya da un serp ve hamuru dönen taşın ortasına bırak. Yağlı kâğıt kullanma: açık alevde tutuşur.`}
-for(const k of['danilo','moccia'])Object.assign(CZ[k][0],{m:'Alev yüksek · yaklaşık 15–20 dk',min:15});
+Object.assign(CZ.danilo[0],{m:'Alev yüksek · yaklaşık 15–20 dk',min:15});
 const czOf=r=>CZ[r.id];
 const CZSTEP={
  5:'{n} parçaya böl ({w} g), gergin yuvarla ve üstü kapalı 1 saat 15 dakika mayalandır. Cozze\'yi hemen yakma; pideyi atmadan 10–15 dakika önce ısıtmaya başla.',
  6:'Kepekli un ya da irmik serpilmiş küreğe al (yağlı kâğıt kullanma, alevde tutuşur); parmak uçlarınla {cm} cm çapında, kenarı biraz kalın bir yuvarlak aç.',
  9:'Pideleri tek tek pişir: taş {tt} °C, fırın içi {ta} °C, en düşük alev, {tm}. Ayrıntı aşağıdaki fırın aşamalarında.'};
 const CZR={
- danilo:{6:'{n} parçaya böl ({w} g), unlu ve üstü kapalı bir yüzeyde 30 dakika daha dinlendir (tepsi gerekmez).',7:'Tezgâhı ve hamuru hafifçe unla, elle aç; irmik serpilmiş küreğe al. Tepsiyle Cozze\'ye koyma.'},
- sorbillo:{7:'İrmikli tezgâhta ortadan kenara doğru iterek kenarı oluştur, iki elinle aç ve irmikli küreğe al.'},
- klasik:{7:'Toplar 22–24 °C\'de 3–4 saat, iki katına yakın kabarana kadar beklesin; sonra elle aç.'},
- cont:{8:'Kenara dokunmadan, havayı ortadan kenarlara iterek aç.'},
- soguk:{7:'Havayı ortadan kenarlara iterek elle aç.'},
+ danilo:{6:'{n} parçaya böl (~{w} g), unlu ve üstü kapalı bir yüzeyde 30 dakika daha dinlendir (tepsi gerekmez).',7:'Tezgâhı ve hamuru hafifçe unla, elle aç; irmik serpilmiş küreğe al. Tepsiyle Cozze\'ye koyma.'},
+ klasik:{7:'Toplar 22–24 °C\'de 3–4 saat, iki katına yakın kabarana kadar beklesin; sonra merdane kullanmadan elle aç.'},
+ cont:{8:'Kenara dokunmadan, havayı ortadan kenarlara iterek aç ve semolalı küreğe al.'},
+ soguk:{7:'Havayı ortadan kenarlara iterek elle aç ve semolalı küreğe al.'},
  esp:{5:'Toplar 18 °C\'de 24 saat mayalansın, sonra elle aç.'},
- biga100:{8:'Kenara dokunmadan, havayı ortadan kenarlara iterek elle aç.'},
+ biga100:{8:'Kenara dokunmadan, havayı ortadan kenarlara iterek elle aç ve semolalı küreğe al.'},
  otronto_24:{6:'Merdane kullanma; ince irmik (semola) üzerinde kenardan 2 cm bırakıp havayı kenarlara it, fazla unu silkele.'},
  otronto_d:{6:'Merdane kullanma; ince irmik (semola) üzerinde kenardan 2 cm bırakıp havayı kenarlara it, fazla unu silkele.'},
  otronto_b:{7:'Semola üzerinde merdane kullanmadan havayı ortadan kenarlara it, kenarda 2 cm hava halkası bırak ve fazla unu silkele.'},
@@ -717,6 +906,7 @@ const stepsOf=r=>{
  const l=r.st.map((x,i)=>o[i]?o[i].replace('{cm}',r.id==='pide1'?'24–26':'30–32').replace('{tt}',T.replace(' °C','')).replace('{ta}',CZT[r.id][0]).replace('{tm}',c[2].m):x);
  if(!r.pd)l.push(`Cozze\'de pişir: fırın içi ${CZT[r.id][0]} °C, taşın ortası ${CZT[r.id][1]} °C olunca (uygun aralık ${T}) alevi düşüğe al, malzemeyi az koy ve pizzayı at. Taş dönerken ${c[2].m} pişir.`);
  return l};
+
 const GAZ=[
  ['29 mbar uygun','Cozze 30 mbar için tasarlanmış. 29 mbar ile güç yaklaşık 7,9 kW olur (etikette 8 kW); fark %2 kadardır. Hedef sıcaklıklar değişmez, ısınma en fazla bir iki dakika uzar.'],
  ['Etiketi kontrol et','Fırının altındaki ya da arkasındaki etikette 28–30 mbar yazmalı. 50 mbar yazıyorsa (Almanya ve Avusturya modeli) 29 mbar ile güç 6 kW civarına düşer. Dedantörü kendin büyütme, yetkili servise danış.'],
@@ -758,12 +948,12 @@ const CRISP=[
  ['Tabana irmik','Küreğe ve tabana un yerine irmik serp: hem kaydırması kolaylaşır hem taban çıtır olur.'],
  ['Sos ince ve koyu','Domates sosunu ince sür; sulu sosu süzgeçte birkaç dakika beklet. Fazla sos tabanı ıslatır.'],
  ['Mozzarellayı kurut','Az nemli (pizza) mozzarella kullan. Taze mozzarellayı dilimle, kâğıt havluya ya da süzgece alıp 30 dakika suyunu çektir.'],
- ['Önce taban, sonra peynir','Tepside pişiriyorsan önce sadece sosla alt rafta, peyniri sonra ekle. Sorbillo da evde böyle pişiriyor.'],
+ ['Önce taban, sonra peynir','Tepside pişiriyorsan önce sadece sosla alt rafta, peyniri sonra ekle; ev fırınında taban böyle çıtırlaşır.'],
  ['Az malzeme','Malzeme arttıkça buhar artar. Mantar, biber gibi sulu sebzeleri önceden kısa sotele.'],
  ['Elle aç, oklava yok','Hamuru ortadan kenara parmaklarınla it; oklava havayı kaçırır, kenar kabarmaz. Direnç gösterirse 5 dakika dinlendir.'],
  ['Hidrasyonu seç','Daha çıtır ve ince taban için %60–63 su; %68 ve üstü daha yumuşak, havalı ve kabarık kenar verir.'],
  ['Tel ızgarada dinlendir','Pişen pizzayı tahtaya değil tel ızgaraya al; altta biriken buhar tabanı yumuşatır.']];
-const REFS=[['Sevinçli Doğa: Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili'],['Cozze 17" Premium Rotate','https://www.cozzebbq.com/products-pizza-oven/premium-rotate-17'],['Cozze Avustralya: ön ısıtma süresi','https://cozze.com.au/product/premium-rotate-17/'],['Alfa Forni: taş ve fırın sıcaklığı','https://help.alfaforni.com/en/the-ideal-temperature-for-baking-neapolitan-pizza'],['ThermoWorks: taş fırın sıcaklıkları','https://blog.thermoworks.com/stone-fired-pizza-temps/'],['Homes & Gardens: pizza fırını sıcaklıkları','https://homesandgardens.com/gardens/how-to-use-a-pizza-oven'],['Baking Steel: ev fırınında sıcaklık','https://bakingsteel.com/blogs/recipes/what-temperature-to-bake-pizza'],['King Arthur: ev fırını pizza fırınına','https://www.kingarthurbaking.com/blog/2021/10/04/how-to-turn-any-home-oven-into-a-pizza-oven'],['Breville: çıtır pizza tabanı','https://www.breville.com/us/en/blog/cooking/how-to-make-crispy-pizza-crust.html'],['Yemek.com: pizza kaç derecede pişer','https://yemek.com/pizza-kac-derecede-piser/'],['The Daily Meal: irmik','https://www.thedailymeal.com/1385845/easy-crispy-pizza-crust-semolina-flour-tip'],['King Arthur: bobin katlama','https://www.kingarthurbaking.com/bread-book/coil-fold'],['Germe-katlama ve bobin katlama','https://doughformula.pages.dev/techniques/stretch-folds-vs-coil-folds/'],['America\'s Test Kitchen: hamur açma','https://www.americastestkitchen.com/articles/6171-6-tips-for-stretching-pizza-dough']];
+const REFS=[['Sevinçli Doğa: Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili'],['Cozze 17" Premium Rotate','https://www.cozzebbq.com/products-pizza-oven/premium-rotate-17'],['Cozze Avustralya: ön ısıtma süresi','https://cozze.com.au/product/premium-rotate-17/'],['Alfa Forni: taş ve fırın sıcaklığı','https://help.alfaforni.com/en/the-ideal-temperature-for-baking-neapolitan-pizza'],['ThermoWorks: taş fırın sıcaklıkları','https://blog.thermoworks.com/stone-fired-pizza-temps/'],['Baking Steel: ev fırınında sıcaklık','https://bakingsteel.com/blogs/recipes/what-temperature-to-bake-pizza'],['King Arthur: bobin katlama','https://www.kingarthurbaking.com/bread-book/coil-fold'],['America\'s Test Kitchen: hamur açma','https://www.americastestkitchen.com/articles/6171-6-tips-for-stretching-pizza-dough']];
 
 const byId=id=>R.find(r=>r.id===id)||R[0];
 const radio=n=>document.querySelector(`input[name="${n}"]:checked`)?.value;
@@ -773,16 +963,33 @@ const num=(id,d)=>{const v=parseFloat(String($(id).value).replace(',','.'));retu
 const chip=r=>`<label class="chip"><input type="radio" name="r" id="r-${r.id}" value="${r.id}"${r.id==='std'?' checked':''}><span>${esc(r.n)}</span></label>`;
 const DG=[['Pizza · doğrudan hamur',r=>r.g==='d'&&!r.pd],['Pizza · ön mayalı (biga & poolish)',r=>r.g==='b'],['Ramazan pidesi',r=>r.pd]];
 $('pick').innerHTML=DG.map(([t,f])=>`<div class="grp">${t}</div><div class="chips">${R.filter(f).map(chip).join('')}</div>`).join('');
+
 const FLP=[[250,'250 g'],[500,'500 g'],[750,'750 g'],[1000,'1 kg'],[1500,'1,5 kg'],[2000,'2 kg']];
 const flBtns=FLP.map(([v,t])=>`<button type="button" data-fl="${v}">${t}</button>`).join('');
 $('flp').innerHTML=flBtns;
-let tflOpen=false;
-$('tflp').innerHTML='<span style="font-size:13px;font-weight:700;color:var(--mut);align-self:center;margin-right:4px">Un miktarı:</span>'+flBtns+'<button type="button" id="tflOther">Diğer</button><span id="tflW" class="tfl-in" hidden><input id="tfl" type="number" inputmode="numeric" min="100" max="20000" step="any" placeholder="gram" aria-label="Diğer un miktarı (gram)"><u>g</u></span>';
+let tflOpen=false,tFlt='all';
+$('tflp').innerHTML=flBtns+'<button type="button" id="tflOther">Diğer</button><span id="tflW" class="tfl-in" hidden><input id="tfl" type="number" inputmode="numeric" min="100" max="20000" step="any" placeholder="gram" aria-label="Diğer un miktarı (gram)"><u>g</u></span>';
+
+const HP=[[60,'%60 Çıtır'],[65,'%65 Klasik'],[68,'%68 Yumuşak'],[70,'%70 Canotto'],[75,'%75 Pide']];
+$('hp').innerHTML=HP.map(([v,t])=>`<button type="button" data-hp="${v}">${t}</button>`).join('');
+
+const BKP=[[0,20,0,'Bu akşam 20:00'],[1,19,30,'Yarın 19:30'],[2,19,30,'2 gün sonra'],[3,19,30,'3 gün sonra']];
+$('bkp').innerHTML=BKP.map(([d,hr,mn,t],i)=>`<button type="button" data-bkp="${i}">${t}</button>`).join('');
+
+const TFLTS=[
+ ['all','Tümü',()=>true],
+ ['otr','Otronto W400',r=>r.id.startsWith('otronto_')],
+ ['nopool','Poolish\'siz',r=>r.preN!=='Poolish'&&!r.pd],
+ ['pre','Ön mayalı',r=>r.g==='b'],
+ ['pd','Pide',r=>!!r.pd]];
+$('tflt').innerHTML=TFLTS.map(([k,t,f])=>`<button type="button" data-flt="${k}" class="${k==='all'?'on':''}">${esc(t)} (${R.filter(f).length})</button>`).join('');
 
 const KEY='pizza-hamuru-v2';let S={done:{},view:'tar',stage:0,snd:1};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-if(S.v){for(const k of['fl','n','h','s','y','bp','bf'])if(S.v[k]!=null)$(k).value=S.v[k];
+if(S.v){
+ if(S.v.r&&!R.some(x=>x.id===S.v.r))delete S.v.r;
+ for(const k of['fl','n','h','s','y','bp','bf'])if(S.v[k]!=null)$(k).value=S.v[k];
  for(const k of['r','yt','fm','ov'])if(S.v[k])setRadio(k,S.v[k]);
  if(!S.cz)setRadio('ov','cz');
  if(S.v.r==='std'&&+S.v.h===62.5)$('h').value=68;
@@ -802,9 +1009,6 @@ const planHrs=(r,fm,yi)=>{
  if(r.id==='esp')return 96;
  if(r.g==='b')return 24;
  if(r.id==='danilo')return 3;
- if(r.id==='pepe')return 7;
- if(r.id==='coccia')return 12;
- if(r.id==='moccia')return 24;
  return fm==='0.4'?8:fm==='0.1'?48:24;
 };
 const setDefBake=(r,force)=>{
@@ -851,7 +1055,6 @@ function model(){
  }
  return m;
 }
-// adımlardaki {Fl}, {Wa*.9} gibi yerleri gramajla doldurur
 const tpl=(t,m,html)=>t.replace(/\{(\w+)(?:\*([\d.]+))?\}/g,(_,k,x)=>{
  let v;if(k==='yn')v=m.yn.toLocaleLowerCase('tr');else if(k==='n'||k==='w')v=String(Math.round(m[k]));
  else if(k==='oil')v=Math.round(m.oil||0)+' ml';else v=g((m[k]||0)*(x?+x:1));
@@ -963,6 +1166,34 @@ function oven(){
  $('sd').innerHTML=`<div class="kv">${esc(st.t)} <span>${esc(st.m)}</span></div><div>${esc(st.d)}</div><div class="big"><button type="button" class="btn" data-tm="${st.min}" data-tl="${esc(st.t)}">${pct(st.min)} dk zamanlayıcı başlat</button></div>`;
 }
 
+const card=r=>{
+ const badges=[];
+ if(r.id.startsWith('otronto_'))badges.push(['Otronto W400','hi']);
+ if(r.preN!=='Poolish'&&!r.pd)badges.push(['Poolish\'siz','ok']);
+ if(r.g==='b')badges.push([r.p?`${r.preN||'Biga'} %${r.p}`:'Biga %30–100','']);
+ else if(r.pd)badges.push(['Ramazan pidesi','']);
+ else badges.push(['Doğrudan hamur','']);
+ badges.push([r.dur||'24 saat','']);
+ const hasDet=(r.ing&&r.ing.length)||(r.src&&r.src.length);
+ return `<article class="card rcard" data-id="${r.id}">
+<div class="rc-top"><h3>${esc(r.n)}</h3><span class="rc-sel" hidden>Seçili</span></div>
+<div class="who">${esc(r.who)}</div>
+<div class="pills">${badges.map(([t,c])=>`<span${c?` class="${c}"`:''}>${esc(t)}</span>`).join('')}</div>
+<p>${esc(r.m)}</p>
+<div class="mgrid"></div>
+<div class="coz"><span><b>Cozze 17"</b> · taş ${CZT[r.id][1]} °C</span><span>${esc(CZ[r.id][2].m)}</span></div>
+${hasDet?`<details class="rc-det"><summary>Orijinal ölçüler &amp; kaynak</summary>${r.ing?`<ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}${r.src?`<div>Kaynak: ${r.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div>`:''}</details>`:''}
+<button type="button" class="usebtn" data-use="${r.id}">Bu tarifle hesapla →</button></article>`;
+};
+function renderCards(){
+ const fn=TFLTS.find(([k])=>k===tFlt)?.[2]||(()=>true);
+ $('rcs').innerHTML=DG.map(([t,f])=>{
+  const list=R.filter(r=>f(r)&&fn(r));
+  return list.length?`<div class="sect">${t} (${list.length})</div><div class="rc">${list.map(card).join('')}</div>`:'';
+ }).join('');
+}
+renderCards();
+
 let txt='';
 function render(){
  const m=model(),r=m.r,bigA=r.g==='b',fm=m.fm;
@@ -976,6 +1207,8 @@ function render(){
  $('osub').textContent=C?`Bu fırın çok daha sıcak ve hızlı: önce taş ısınır, sonra alev kısılıp ${U==='pide'?'pide':'pizza'} atılır. Aşamaya dokun, taş sıcaklığını ve alevi gör; süreyi zamanlayıcıyla başlat. Tarife göre sıcaklık değişir.`:r.pd?'Pide önce yüksek ısıda kabarır, sonra düşük ısıda kızarır. Aşamaya dokun, raf ve dereceyi gör; süreyi zamanlayıcıyla başlat.':'Ev fırını pizzacı fırınından çok daha serin çalışır; sırrı uzun ön ısıtma ve doğru raf. Aşamaya dokun, fırındaki yerini ve derecesini gör; süreyi zamanlayıcıyla başlat.';
  $('crisp').innerHTML=(C?[...CZTIPS,...(r.pd?PTIPS:[])]:r.pd?PTIPS:CRISP).map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
  $('hh').textContent=bigA&&m.h*100<m.p*r.bw?`${g(m.Fl)} una ${g(m.Wa)} su · uyarı: bu ${r.preN||'biga'} için en az %${pct(m.p*r.bw)} hidrasyon gerekir`:`${g(m.Fl)} una ${g(m.Wa)} su (her 100 g una ${pct(m.h*100)} g)`;
+ $('hr').value=Math.min(85,Math.max(50,m.h*100));
+ document.querySelectorAll('[data-hp]').forEach(b=>b.classList.toggle('on',Math.abs(+b.dataset.hp-m.h*100)<.05));
  const isPre=FLP.some(([v])=>v===m.Fl);
  document.querySelectorAll('[data-fl]').forEach(b=>b.classList.toggle('on',+b.dataset.fl===m.Fl));
  const showO=tflOpen||!isPre;
@@ -996,21 +1229,42 @@ function render(){
  $('ex').textContent=m.ex.length?'Ayrıca: '+m.ex.map(([k,v])=>k+' '+v).join(', '):'';
  $('per').textContent=`Bir ${U}${r.pd?'de':'ta'} (~${Math.round(m.w)} g): ${g(m.Fl/m.n)} un · ${g(m.Wa/m.n)} su · ${g(m.Sa/m.n)} tuz · ${g(m.Ye/m.n)} maya`;
  $('mbar').innerHTML=it.map(([k,v])=>`<div>${esc(k.split(' ')[0])}<b>${g(v)}</b></div>`).join('');
+
  // sos, peynir & semola + zaman planlayıcı
  $('sosCard').hidden=!!r.pd;
+ const dom=m.n*80,stz=Math.round(dom*0.01*10)/10,moz=m.n*85,sem=m.n*20;
  if(!r.pd){
-  const dom=m.n*80,stz=Math.round(dom*0.01*10)/10,moz=m.n*85,sem=m.n*20;
   $('sosLbl').textContent=`${m.n} pizza için`;
   $('sgrid').innerHTML=[['Soyulmuş domates',dom+' g'],['Sos tuzu (%1)',pct(stz)+' g'],['Süzülmüş mozzarella',moz+' g'],['Semola (açma)','~'+sem+' g']].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
  }
  renderPlan(m);
- // yapılış
+
+ // yapılış — detaylı özet, sol liste ve zenginleştirilmiş adımlar
  $('yn').textContent=r.n;$('ysalt').textContent=r.salt;$('ym').textContent=r.m;
- $('yl').innerHTML=`<h3>${g(m.Fl)} un · %${pct(m.h*100)} su → ${m.n} ${U} × ~${Math.round(m.w)} g</h3>`+m.list.map(([t,rows])=>(t?`<h3>${esc(t)}</h3>`:'')+lst(rows)).join('')+(m.ex.length?`<ul>${m.ex.map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('')}</ul>`:'');
+ const ovTgt=C?`Taş ${CZT[r.id][1]} °C · ${CZ[r.id][2].m}`:(r.pd?'230 → 200 °C':'250–275 °C · 5–7 dk');
+ $('ymeta').innerHTML=[
+  ['Toplam süre',r.dur||`${planHrs(r,m.fm,m.yi)} saat`],
+  ['Hedef hamur ısısı',r.ddt||'23–25 °C'],
+  ['Çıkan hamur',`${g(m.T)} (${m.n} × ~${Math.round(m.w)} g)`],
+  [C?'Cozze 17" hedefi':'Ev fırını hedefi',ovTgt]
+ ].map(([k,v])=>`<div><span>${esc(k)}</span><b>${esc(v)}</b></div>`).join('');
+
+ const sosSide=r.pd?'':`<h3>Sos &amp; peynir (${m.n} pizza)</h3><ul><li><span>Soyulmuş domates</span><b>${dom} g</b></li><li><span>Sos tuzu (%1)</span><b>${pct(stz)} g</b></li><li><span>Süzülmüş mozzarella</span><b>${moz} g</b></li><li><span>Semola (açma)</span><b>~${sem} g</b></li></ul>`;
+ const prepSide=`<h3>Hazırlık kontrolü</h3><div class="ychk">• 0,1 g hassas dijital terazi<br>• Hava almayan kapaklı mayalanma kabı<br>• ${r.pd?'Yağlı kâğıt, fırça ve temiz pamuklu bez':'İnce irmik (semola) ve pizza küreği'}<br>• ${C?'Kızılötesi termometre (taş ölçümü)':'Fırın taşı / çeliği veya ters kalın tepsi'}</div>`;
+ $('yl').innerHTML=`<h3>${g(m.Fl)} un · %${pct(m.h*100)} su → ${m.n} ${U} × ~${Math.round(m.w)} g</h3>`+m.list.map(([t,rows])=>(t?`<h3>${esc(t)}</h3>`:'')+lst(rows)).join('')+(m.ex.length?`<ul>${m.ex.map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('')}</ul>`:'')+sosSide+prepSide;
+
  const d=S.done[r.id]||[];
- $('st').innerHTML=stepsOf(r).map((x,i)=>{const plain=tpl(x,m);return `<li class="${/tuz\S*\s[^.]*\bekle/i.test(plain)?'salt':''}"><label><input type="checkbox" data-i="${i}"${d.includes(i)?' checked':''}><span>${tpl(esc(x),m,1)}</span></label></li>`}).join('');
+ const steps=stepsOf(r);
+ $('st').innerHTML=steps.map((x,i)=>{
+  const plain=tpl(x,m),isSalt=/tuz\S*\s[^.]*\bekle/i.test(plain);
+  const meta=r.sd&&r.sd[i]?r.sd[i]:(i===steps.length-1&&C&&!r.pd?['Cozze 17" pişirme',`Taş ${CZT[r.id][1]} °C · ${CZ[r.id][2].m}`,'Pizzayı dönen taşın tam ortasına bırakır bırakmaz alevi orta-kısığa indir; 75. saniyede tabanı kontrol et ve çıkınca tel ızgaraya al.',CZ[r.id][2].min]:[`${i+1}. Adım`,'',null]);
+  const [ttl,tm,tip,tMin]=meta;
+  return `<li class="${isSalt?'salt':''}"><label><input type="checkbox" data-i="${i}"${d.includes(i)?' checked':''}><div><div class="st-top"><span class="st-ttl">${esc(ttl)}</span>${tm?`<span class="st-meta">${esc(tm)}</span>`:''}</div><span class="st-body">${tpl(esc(x),m,1)}</span>${tip?`<div class="stip"><b>Usta notu:</b> ${esc(tip)}</div>`:''}</div></label>${tMin?`<div class="st-act"><button type="button" class="st-tm" data-stm="${tMin}" data-stl="${esc(ttl)}">⏱ ${pct(tMin)} dk zamanlayıcı</button></div>`:''}</li>`;
+ }).join('');
  $('yno').innerHTML=(r.note?esc(r.note)+' ':'')+(r.src?'Kaynak: '+r.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · '):'');
+ $('guide').innerHTML=(r.pd?GUIDE_PIDE:GUIDE_PIZZA).map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
  prog();
+
  // katlama
  const F=r.fold,hw=HOW[F.t];
  $('fsub').textContent=F.when;
@@ -1028,32 +1282,32 @@ function render(){
  $('gaz').innerHTML=C?`<h2>Tüp ve alev: 29 mbar dedantör</h2><div class="tips">${GAZ.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div>`:'';
  $('cbake').innerHTML=C?'Değerler, Napoliten pizza için yayımlanan taş (343–450 °C) ve fırın içi (430–500 °C) sıcaklıkları ile hamurun suyu, yağı ve şekerine göre belirlendi. Yağlı hamur ve pide değerleri tahmindir; ilk denemede gözünle ayarla.':r.bake?`<b>${esc(r.n)} için kaynağın notu:</b> ${esc(r.bake)}`:'Fanlı fırında dereceyi 10–20 °C düşür. Fırın göstergesi gerçek ısıyı yansıtmayabilir; fırın termometresi işini kolaylaştırır.';
  oven();
- // tarif kartları (un miktarı + tarifin hidrasyon oranına göre)
- document.querySelectorAll('.rcard').forEach(c=>{c.classList.toggle('on',c.dataset.id===r.id);
+
+ // tarif kartları canlı 4'lü gramaj tablosu
+ document.querySelectorAll('.rcard').forEach(c=>{
+  const isOn=c.dataset.id===r.id;
+  c.classList.toggle('on',isOn);
+  c.querySelector('.rc-sel').hidden=!isOn;
+  c.querySelector('.usebtn').textContent=isOn?'Seçili · Hesapla →':'Bu tarifle hesapla →';
   const x=byId(c.dataset.id),q=x.g==='d'?calcR(x,m.Fl,x.h/100,x.s/100,x.f?3:1,x.f?x.f/300:+(x.yi||x.fm||'0.2')/100,0):calcR(x,m.Fl,x.h/100,x.s/100,x.ym0||3,0,(x.p??50)/100);
   const cn=Math.max(1,Math.round(q.T/(x.w||250))),cw=Math.round(q.T/cn);
-  c.querySelector('.mine').innerHTML=`${g(m.Fl)} un (%${pct(x.h)} su) için: <em>${g(q.Wa)}</em> su · <em>${g(q.Sa)}</em> tuz · <em>${g(q.Ye)}</em> ${x.f||(x.g==='b'&&!x.ym0)?'yaş':'instant'} maya → <em>${g(q.T)}</em> (${cn} ${x.pd?'pide':'top'} × ~${cw} g)`});
+  const ytLbl=x.f||(x.g==='b'&&!x.ym0)?'yaş':'instant';
+  c.querySelector('.mgrid').innerHTML=`<div><span>Su</span><b>${g(q.Wa)}</b><small>%${pct(x.h)}</small></div><div><span>Tuz</span><b>${g(q.Sa)}</b><small>%${pct(x.s)}</small></div><div><span>Maya</span><b>${g(q.Ye)}</b><small>${ytLbl}</small></div><div><span>Çıkan</span><b>${g(q.T)}</b><small>${cn}×~${cw}g</small></div>`;
+ });
+
  // kopya metni
  txt=`${r.pd?'':'Pizza hamuru — '}${r.n}\n${g(m.Fl)} un, %${pct(m.h*100)} hidrasyon (${g(m.Wa)} su), %${pct(m.s*100)} tuz → toplam ${g(m.T)} (${m.n} ${U} × ~${Math.round(m.w)} g)\n`+
   m.list.map(([t,rows])=>(t?`\n${t}:\n`:'\n')+rows.map(([k,v])=>`${k}: ${g(v)}`).join('\n')).join('\n')+
   (m.ex.length?'\n'+m.ex.map(([k,v])=>`${k}: ${v}`).join('\n'):'')+(bigA?'':`\nFermantasyon: ${fm==='c'?'kendi oranım':document.querySelector('input[name="fm"]:checked+span').innerText.replace('\n',' ')}`)+
-  `\n${r.salt}.\n\nYapılış:\n`+stepsOf(r).map((x,i)=>`${i+1}. ${tpl(x,m)}`).join('\n')+
+  `\n${r.salt}.\n\nYapılış:\n`+steps.map((x,i)=>`${i+1}. ${tpl(x,m)}`).join('\n')+
   `\n\nKatlama: ${F.k} set, ${F.gap} dakika arayla (${hw[0].toLowerCase()}).`;
  S.v={fl:$('fl').value,n:$('n').value,h:$('h').value,s:$('s').value,y:$('y').value,bp:$('bp').value,bf:$('bf').value,r:r.id,yt:radio('yt'),fm,ov:radio('ov')};S.nc=nCustom?1:0;save();
 }
 const prog=()=>{const b=[...$('st').querySelectorAll('input')],c=b.filter(x=>x.checked).length;
  $('pg').style.width=(b.length?c/b.length*100:0)+'%';$('pgt').textContent=`${c}/${b.length} adım`};
 
-const card=r=>{const pills=[`Su %${pct(r.h)}`,`Tuz %${pct(r.s)}`];
- if(r.yi)pills.push(`İnstant maya %${pct(r.yi)}`);if(r.f)pills.push(`Yaş maya %${pct(r.f)}`);if(r.g==='b')pills.push(r.p?`${r.preN||'Biga'} %${r.p}`:'Biga %30–100');
- return `<article class="card rcard" data-id="${r.id}"><h3>${esc(r.n)}</h3><div class="who">${esc(r.who)}</div>
-<div class="pills">${pills.map(p=>`<span>${esc(p)}</span>`).join('')}<span>${esc(r.salt)}</span></div>
-${r.ing?`<ul>${r.ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul>`:''}<p>${esc(r.m)}</p><div class="coz"><b>Cozze 17"</b> · taş <b>${CZT[r.id][1]} °C</b> (${rng(r.id)}) · fırın içi ${CZT[r.id][0]} °C · düşük alev · ${esc(CZ[r.id][2].m)}</div><div class="mine"></div>
-${r.src?`<div class="src" style="margin:0">${r.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ')}</div>`:''}
-<button type="button" data-use="${r.id}">Bununla hesapla</button></article>`};
-$('rcs').innerHTML=DG.map(([t,f])=>`<div class="sect">${t}</div><div class="rc">${R.filter(f).map(card).join('')}</div>`).join('');
 $('faq').innerHTML=FAQS.map(([q,a],i)=>`<details${i===0?' open':''}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
-$('refs').innerHTML='Fırın, katlama ve çıtırlık bilgilerinin kaynakları: '+REFS.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ');
+$('refs').innerHTML='Kaynaklar ve teknik referanslar: '+REFS.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · ');
 
 // zamanlayıcı
 let T=null,iv=null;
@@ -1069,6 +1323,7 @@ $('fgo').addEventListener('click',()=>fold(1));
 $('tba').addEventListener('click',()=>{if(T?.rung&&T.next){T.next()}else stopT()});
 $('tbx').addEventListener('click',stopT);
 $('sd').addEventListener('click',e=>{const b=e.target.closest('[data-tm]');if(b)startT(b.dataset.tl+' · kalan',+b.dataset.tm,b.dataset.tl+' bitti',null)});
+$('st').addEventListener('click',e=>{const b=e.target.closest('[data-stm]');if(b){e.preventDefault();startT(b.dataset.stl+' · kalan',+b.dataset.stm,b.dataset.stl+' tamamlandı',null)}});
 $('stg').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){S.stage=+b.dataset.st;save();oven()}});
 document.querySelectorAll('input[name="ov"]').forEach(x=>x.addEventListener('change',()=>{S.stage=0;render()}));
 
@@ -1122,12 +1377,25 @@ $('czrst').addEventListener('click',()=>{clearInterval(czL.iv);czL.iv=null;czL.r
 $('czsnd').addEventListener('click',()=>{S.snd=S.snd?0:1;save();renderCzL()});
 renderCzL();
 
-// görünümler
+// görünümler ve etkileşimler
 const show=v=>{S.view=v;save();document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));
  for(const x of['tar','calc','yap'])$('v-'+x).hidden=x!==v;scrollTo(0,0);bar()};
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(b)show(b.dataset.v)});
 $('go').addEventListener('click',()=>show('yap'));
 
+$('tflt').addEventListener('click',e=>{
+ const b=e.target.closest('[data-flt]');if(!b)return;
+ tFlt=b.dataset.flt;
+ document.querySelectorAll('[data-flt]').forEach(x=>x.classList.toggle('on',x===b));
+ renderCards();render();
+});
+$('bkp').addEventListener('click',e=>{
+ const b=e.target.closest('[data-bkp]');if(!b)return;
+ const [days,hr,mn]=BKP[+b.dataset.bkp],d=new Date(),p=x=>String(x).padStart(2,'0');
+ d.setDate(d.getDate()+days);d.setHours(hr,mn,0,0);
+ $('bkt').value=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
+ bktCustom=true;renderPlan(model());
+});
 $('bkt').addEventListener('change',()=>{bktCustom=true;renderPlan(model())});
 $('tflp').addEventListener('click',e=>{
  if(e.target.closest('#tflOther')){tflOpen=true;$('tflW').hidden=false;$('tflOther').classList.add('on');$('tfl').value=$('fl').value;$('tfl').focus();$('tfl').select();return}
@@ -1135,13 +1403,15 @@ $('tflp').addEventListener('click',e=>{
 });
 $('tfl').addEventListener('input',()=>{const v=num('tfl',NaN);if(isFinite(v)&&v>=100){$('fl').value=Math.min(20000,v);nCustom=false;render()}});
 $('tfl').addEventListener('change',()=>{const v=num('tfl',NaN),c=isFinite(v)?+Math.min(20000,Math.max(100,v)).toFixed(3):num('fl',1000);$('tfl').value=c;$('fl').value=c;nCustom=false;render()});
+$('hr').addEventListener('input',()=>{$('h').value=$('hr').value;render()});
 $('pick').addEventListener('change',e=>{if(e.target.name==='r'){applyR(cur());render()}});
-$('f').addEventListener('input',e=>{if(e.target.id==='n')nCustom=true;if(e.target.id==='fl'){nCustom=false;tflOpen=false}render()});
+$('f').addEventListener('input',e=>{if(e.target.id==='n')nCustom=true;if(e.target.id==='fl'){nCustom=false;tflOpen=false}if(e.target.id==='hr')return;render()});
 $('f').addEventListener('change',e=>{const i=e.target;if(i.type==='number'){const v=num(i.id,NaN);if(!isFinite(v))i.value=i.defaultValue;else i.value=+Math.min(+i.max,Math.max(+i.min,v)).toFixed(3)}if(i.id==='n')nCustom=true;if(i.id==='fl'){nCustom=false;tflOpen=false}render()});
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.s){const i=$(b.dataset.s),d=+b.dataset.d;i.value=+Math.min(+i.max,Math.max(+i.min,num(b.dataset.s,0)+d)).toFixed(3);if(b.dataset.s==='n')nCustom=true;if(b.dataset.s==='fl'){nCustom=false;tflOpen=false}}
  if(b.dataset.fl){$('fl').value=b.dataset.fl;nCustom=false;tflOpen=false}
+ if(b.dataset.hp){$('h').value=b.dataset.hp}
  if(b.id==='rst')applyR(cur());
  render()});
 $('rcs').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;setRadio('r',b.dataset.use);applyR(cur());render();show('calc')});
@@ -1161,7 +1431,6 @@ render();
 show(['tar','calc','yap'].includes(S.view)?S.view:'tar');
 }
 </script>
-
 
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
 </body>
