@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pizza Hamuru">
 
-<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, internetsiz çalışan interaktif uygulama. Doğrudan hamurlar (kendi %68 tarifim, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo, Paolo Moccia, Otronto W400 Direkt), ön mayalı biga ve Poolish tarifleri (7thfloorpizza %100 Biga ve Otronto W400 Poolish %30 dahil) ve Ramazan pidesi. Sos/peynir/semola ölçüsü, geriye dönük zaman planlayıcı, katlama zamanlayıcısı, Cozze 17 canlı fazlı pişirme sayacı, Otronto W400 teknik kimlik ve hızlı sorun giderme içerir.">
+<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, internetsiz çalışan interaktif uygulama. Doğrudan hamurlar (kendi %68 tarifim, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo, Paolo Moccia, Otronto W400 Direkt 24s Poolish'siz, Otronto W400 Direkt 48–72s Poolish'siz), ön mayalı biga ve Poolish tarifleri (7thfloorpizza %100 Biga, Otronto W400 Biga %50 Poolish'siz ve Otronto W400 Poolish %30 dahil) ve Ramazan pidesi. Sos/peynir/semola ölçüsü, geriye dönük zaman planlayıcı, katlama zamanlayıcısı, Cozze 17 canlı fazlı pişirme sayacı, Otronto W400 teknik kimlik ve hızlı sorun giderme içerir.">
 <style>
 :root{color-scheme:light dark;--f:-apple-system,system-ui,sans-serif;
 --bg:light-dark(#faf9f5,#1f1e1d);--card:light-dark(#fff,#2a2927);--sand:light-dark(#f0eee6,#30302e);
@@ -400,7 +400,7 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 <div>Yaş gluten<b>%35 – %39</b></div>
 <div>Gluten Index / Protein<b>95–100 · %12,5–13,5</b></div>
 </div>
-<p class="note"><b>Direkt vs Poolish farkı:</b> Direkt yöntem (48–72 saat) tek yoğurma ile klasik Napoliten denge verir. <b>Poolish (%30)</b> ise W 400’ün güçlü gluten ağını ön mayalamada yumuşatarak 24 saatte bile kolay açılan, gevrek ve devasa kabaran <i>canotto</i> kenarlar çıkarır.</p>
+<p class="note"><b>Otronto W 400 yöntem farkları:</b> <b>Direkt 24s (Poolish’siz)</b> 45 dk otoliz + 16 saat soğuk olgunlaşma ile ertesi güne yetişen pratik Napoliten hamurudur. <b>Direkt 48–72s (Poolish’siz)</b> tek yoğurma ile W 400’ün sert glütenini ipeksi hâle getirir ve en derin aromayı verir. <b>Biga %50 (Poolish’siz)</b> %45 sulu kuru ön mayayla %70 hidrasyonu rahatça taşır; çıtır kabuk ve iri <i>canotto</i> kenar çıkarır. <b>Poolish %30</b> ise sıvı ön mayayla glüteni en hızlı yumuşatan seçenektir.</p>
 </div>
 <div class="faq" id="faq"></div>
 
@@ -579,20 +579,49 @@ const R=[
   note:'Mikser olmadan elle yoğuracaksan bigayı %45 yerine %60 suyla kurup ertesi gün kalan suyu üzerine döküp 20 dakika bekletmek yoğurmayı çok kolaylaştırır. Orijinal ölçüde 1000 g una 1 g instant kuru maya (%0,1; yaş maya karşılığı 3 g) kullanılır.',
   fold:{k:2,gap:15,t:'coil',src:0,when:'Videoda spiral mikserle yoğrulup 30 dakika dinlendiriliyor, katlama yok. Elle yoğuruyorsan 30 dakikalık dinlenmede 15 dakika arayla 2 set bobin katlama hamuru toparlar.'},
   src:[['YouTube – 7thfloorpizza (%100 Biga)','https://www.youtube.com/watch?v=vp5cDH-9_W0']]},
- {id:'otronto_d',g:'d',n:'Otronto W400 · Direkt (48–72s)',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Pizza Ustası',h:66,s:2.8,yi:0.07,w:280,salt:'Tuz en sonda',
+ {id:'otronto_24',g:'d',n:'Otronto W400 · Direkt 24s (Poolish\'siz)',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Poolish\'siz pratik 24 saat',h:65,s:2.8,yi:0.15,w:280,salt:'Tuz en sonda',
+  ing:['Otronto Tipo 00 un (W 400 · %100)','Soğuk su %65 (10–14 °C · %90 otoliz + %10 sonradan)','%2,8 ince deniz tuzu','%0,15 instant maya (1000 g una 1,5 g)'],
+  m:'Poolish ya da ön maya hazırlamadan ertesi güne yetişen Otronto W 400 direkt Napoliten hamuru. 45 dakikalık otoliz + 16 saat soğuk fermantasyon + 5 saat oda dinlenmesi W 400’ün güçlü glütenini rahatça açılır kıvama getirir.',
+  st:['Otoliz (45 dk): {Fl} Otronto Tipo 00 un ile {Wa*.9} soğuk suyu (10–14 °C) kuru un kalmayana kadar kabaca karıştır, üstünü örtüp 45 dakika dinlendir; bu adım Poolish olmadan W 400 glütenini yumuşatır.',
+   'Kalan {Wa*.1} suyun yarısında {Ye} {yn} eritip hamura yedir; hamur toparlanınca tuzu ({Sa}) ve kalan suyu azar azar ekleyip pürüzsüz ve elastik olana dek yoğur (hedef çıkış ısısı 23–25 °C).',
+   'Tezgâhta üstünü kapatıp 20 dakika beklet; 20 dakika arayla 3 tur bobin katlama yap. Hafif yağlı kapalı kapta oda sıcaklığında toplam 1,5–2 saat dinlendir.',
+   'Hava almayan kapta buzdolabının +4 °C rafında 16–17 saat soğuk fermantasyona bırak.',
+   'Pişirmeden 4,5–5 saat önce dolaptan çıkar. {n} adet {w} g\'lık gergin, altı sıkıca kapalı bezeler yap; kapalı kutuda 20–22 °C\'de dinlendir (W 400 için bu oda dinlenmesi açmayı kolaylaştırır).',
+   'Sos & mozzarella: pizza başı 80 g bütün soyulmuş domatesi elle ez (%1 tuz ve fesleğenle tatlandır, pişirme). Pizza başı 85 g taze mozzarellayı en az 2–3 saat önceden ince doğrayıp dolapta süz.',
+   'Merdane kullanma; ince irmik (semola) üzerinde kenardan 2 cm bırakıp havayı kenarlara it, fazla unu silkele. Cozze 17\'de taş 400–430 °C iken (kapak çıkarılmış, döner taş açık) tam merkeze at, alevi anında orta-kısık yap ve 90–120 sn pişir.'],
+  bake:'Cozze 17" için optimize edildi: 20–25 dk ön ısıtma (kapak en geç 20. dk\'da çıkarılır), taş 400–430 °C, pizzayı atınca orta-kısık alevde 90–120 sn. Ev fırınında taş/çelikle en yüksek ısıda pişir.',
+  note:'Otronto W 400 (Gluten Index 95–100) çok güçlü olduğundan 24 saatlik Poolish\'siz hamurda 45 dk otoliz ve pişirmeden önce en az 4,5–5 saat oda sıcaklığında beze dinlenmesi kritik önem taşır; daha derin aroma ve yumuşaklık için 48–72s direkt seçeneğini kullan.',
+  fold:{k:3,gap:20,t:'coil',src:1,when:'Otronto W 400 Poolish\'siz 24s direkt yöntem: yoğurmadan sonraki 1,5–2 saatlik oda dinlenmesinde 20 dakika arayla 3 set bobin katlama.'},
+  src:[['Sevinçli Doğa · Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili'],['Italian Guys Pizza · W 400 & Reoloji','https://italianguyspizza.com/flour.html']]},
+ {id:'otronto_d',g:'d',n:'Otronto W400 · Direkt 48–72s (Poolish\'siz)',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Pizza Ustası (Poolish\'siz)',h:66,s:2.8,yi:0.07,w:280,salt:'Tuz en sonda',
   ing:['Otronto Tipo 00 un (W 400 · %100)','Soğuk su %66 (10–14 °C · %90 otoliz + %10 sonradan)','%2,8 ince deniz tuzu','%0,07 instant maya (48s) · 72s için %0,05'],
-  m:'Otronto Tipo 00 (W 400, Gluten Index 95–100) için optimize edilmiş 48–72 saat soğuk fermantasyonlu direkt Napoliten hamuru. Tek yoğurma ile zahmetsiz, ipeksi ve dengeli kenarlar verir.',
-  st:['Otoliz (30 dk): {Fl} Otronto Tipo 00 un ile {Wa*.9} soğuk suyu (10–14 °C) kuru un kalmayana kadar kabaca karıştır, üstünü örtüp 30 dakika dinlendir.',
+  m:'Otronto Tipo 00 (W 400, Gluten Index 95–100) için optimize edilmiş, Poolish gerektirmeyen 48–72 saat soğuk fermantasyonlu direkt Napoliten hamuru. Tek yoğurma ile zahmetsiz, ipeksi ve dengeli kenarlar verir.',
+  st:['Otoliz (30–45 dk): {Fl} Otronto Tipo 00 un ile {Wa*.9} soğuk suyu (10–14 °C) kuru un kalmayana kadar kabaca karıştır, üstünü örtüp 30–45 dakika dinlendir.',
    'Kalan {Wa*.1} suyun yarısında {Ye} {yn} eritip hamura ekle; karışınca tuzu ({Sa}) ve kalan suyu azar azar ekleyip pürüzsüz olana dek yoğur (hedef çıkış ısısı 23–25 °C).',
    'Tezgâhta üstünü kapatıp 20 dakika beklet; 20 dakika arayla 2–3 tur bobin katlama yap. Hafif yağlı kapalı kapta oda sıcaklığında toplam 2 saat dinlendir.',
    'Hava almayan kapta buzdolabının +4 °C rafında 40 saat (48s toplam) ya da 64 saat (72s toplam) olgunlaştır; bu süreç W 400\'ün sert glütenini ipeksi hâle getirir.',
    'Pişirmeden 5–6 saat önce dolaptan çıkar. {n} adet {w} g\'lık pürüzsüz, altı sıkıca kapalı bezeler yap; kapalı kutuda 20–22 °C\'de dinlendir.',
    'Sos & mozzarella: pizza başı 80 g bütün soyulmuş domatesi elle ez (%1 tuz ve fesleğenle tatlandır, pişirme). Pizza başı 85 g taze mozzarellayı en az 2–3 saat önceden ince doğrayıp dolapta süz.',
-   'Merdane kullanma; ince irmik (semola) üzerinde kenardan 2 cm bırakıp havayı kenarlara it, fazla unu silkele.',
-   'Cozze 17\'de taş 400–430 °C iken (kapak çıkarılmış, döner taş açık) tam merkeze at, alevi anında orta-kısık yap ve 90–120 sn pişir.'],
+   'Merdane kullanma; ince irmik (semola) üzerinde kenardan 2 cm bırakıp havayı kenarlara it, fazla unu silkele. Cozze 17\'de taş 400–430 °C iken (kapak çıkarılmış, döner taş açık) tam merkeze at, alevi anında orta-kısık yap ve 90–120 sn pişir.'],
   bake:'Cozze 17" için optimize edildi: 20–25 dk ön ısıtma (kapak en geç 20. dk\'da çıkarılır), taş 400–430 °C, pizzayı atınca orta-kısık alevde 90–120 sn. Ev fırınında taş/çelikle en yüksek ısıda pişir.',
   note:'72 saat soğuk fermantasyon için instant maya oranını %0,07 yerine %0,05 yapabilirsin. Cozze 17 taşında (Ø42,5 cm) 280 g beze ~31 cm, 340 g ~35 cm, 420 g ~39 cm pizza verir.',
-  fold:{k:3,gap:20,t:'coil',src:1,when:'Otronto W 400 direkt yöntem: yoğurmadan sonraki 2 saatlik oda dinlenmesinde 20 dakika arayla 3 set bobin katlama.'}},
+  fold:{k:3,gap:20,t:'coil',src:1,when:'Otronto W 400 Poolish\'siz direkt yöntem: yoğurmadan sonraki 2 saatlik oda dinlenmesinde 20 dakika arayla 3 set bobin katlama.'},
+  src:[['Sevinçli Doğa · Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili']]},
+ {id:'otronto_b',g:'b',preN:'Biga',ym0:1,n:'Otronto W400 · Biga %50 (Poolish\'siz)',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Poolish\'siz çıtır canotto (48s)',h:70,s:2.8,p:50,bw:45,by:1,fy:0,w:280,h1:'1. Biga (%50 un) · 16–18 saat',h2:'2. Ana hamur · 24s dolap + 5s oda',salt:'Tuz en sonda',
+  ing:['Otronto Tipo 00 un (%50 Biga + %50 ana hamur)','Su %70 (biga %45 kuru + kalan soğuk bassinage)','%2,8 ince deniz tuzu','%0,33 instant / %1 yaş maya (biga ununa göre)'],
+  m:'Poolish kullanmadan W 400\'ün tüm gücünü açığa çıkaran %50 kuru Biga tarifi. 18 saatlik kuru Biga + 24 saat soğuk fermantasyon ile %70 hidrasyonu rahatça tutar; dışı çıtır, içi petek gibi kabarık canotto kenarlar ve derin fındıksı aroma verir.',
+  st:['Biga (%50 un · Poolish\'siz): {Fb} Otronto Tipo 00 un, {Wb} soğuk su (%45 · ~18 °C) ve {Yb} {yn} kaba al (tuz yok). Yoğurmadan yalnızca 2–3 dakika karıştır; un tamamen nemlenip iri, kuru topaklar hâline gelince tamamdır.',
+   'Kabın kapağını kapatıp 16–18 °C serin ortamda 16–18 saat fermente et (sıcak mutfakta 2 saat oda + 16 saat buzdolabı alt rafı). Hazır biga hacimli ve hafif fermente kokulu olmalı.',
+   'Ana hamur (bassinage): bigayı parçalayıp geniş kaba al, {Wm*.6} soğuk suyu (8–12 °C) ekleyip bigayı 1–2 dakika suda dağıt. Ardından {Fm} Otronto unu ekleyip hamur toparlanana kadar yoğur.',
+   'Kalan {Wm*.4} soğuk suyu 3–4 seferde azar azar yedir; her seferinde önceki su tamamen emilmeden yenisini dökme (W 400 bu %70 suyu rahatça taşır).',
+   'Hamur pürüzsüzleşip kabın kenarından ayrılmaya başlayınca tuzu ({Sa}) ekle ve tamamen dağılana kadar 5–6 dakika daha yoğur (hedef hamur ısısı 22–24 °C).',
+   'Kapalı kapta oda sıcaklığında 1 saat dinlendir; bu sürede 20 dakika arayla 3 tur bobin katlama yap. Ardından hava almayan kapta +4 °C buzdolabında 24 saat soğuk olgunlaştır.',
+   'Pişirmeden 4,5–5 saat önce dolaptan çıkar. {n} adet {w} g\'lık gergin bezeler yap; kapalı kutuda 20–22 °C\'de puf puf olana dek dinlendir. Sos için pizza başı 80 g domatesi elle ez (%1 tuzla tatlandır, pişirme); 85 g taze mozzarellayı 2–3 saat önceden süz.',
+   'Semola üzerinde merdane kullanmadan havayı ortadan kenarlara it, kenarda 2 cm hava halkası bırak ve fazla unu silkele; Cozze 17\'de taş 400–430 °C iken orta-kısık alevde 90–120 sn pişir.'],
+  bake:'Cozze 17" için optimize edildi: taş 400–430 °C, döner taş açık, kapak çıkarılmış; yüksek canotto kenarlar hızla kabardığı için pizzayı atar atmaz alevi orta-kısık yapıp 90–120 sn pişir.',
+  note:'W 400 / Gluten Index 95–100 unlar kuru Biga (%45 su) için idealdir; %50 Biga oranı miksersiz elle yoğurmada bile %100 Bigadan çok daha kolay açılır. Ana hamura ayrıca maya eklenmez.',
+  fold:{k:3,gap:20,t:'coil',src:1,when:'Otronto W 400 Biga %50 yöntem: ana hamur yoğrulduktan sonraki 1 saatlik oda dinlenmesinde 20 dakika arayla 3 set bobin katlama.'},
+  src:[['Sevinçli Doğa · Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili'],['Italian Guys Pizza · W 400 & Biga','https://italianguyspizza.com/flour.html']]},
  {id:'otronto_p',g:'b',preN:'Poolish',ym0:1,n:'Otronto W400 · Poolish %30',who:'Otronto Tipo 00 (W 400) × Cozze 17" · Pizza Ustası (24–48s)',h:68,s:2.8,p:30,bw:100,by:1.5,fy:0,w:280,h1:'1. Poolish · 16–20 saat',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
   ing:['Otronto Tipo 00 un (%30 Poolish + %70 ana hamur)','Su %68 (%30 Poolish oda ısısı + %38 soğuk)','%2,8 ince deniz tuzu','%0,15 instant maya (24s) · 48s için %0,10'],
   m:'W 400 unun güçlü gluten ağını %30 sıvı Poolish ön mayayla yumuşatır. 24 saatte bile kolay açılan, gevrek ve devasa kabaran canotto kenarlar verir; 48 saatte aroma zirveye çıkar.',
@@ -606,7 +635,8 @@ const R=[
    'Semola üzerinde parmak uçlarıyla sadece ortadan bastırıp kenarda 2 cm hava halkasını koru; Cozze 17\'de taş 400–430 °C iken orta-kısık alevde 90–120 sn pişir.'],
   bake:'Cozze 17" için optimize edildi: taş 400–430 °C, döner taş açık, kapak çıkarılmış; pizzayı atınca alevi orta-kısık yapıp 90–120 sn pişir. Pizzalar arasında 3–5 dk HIGH güçte taşı toparla.',
   note:'24 saatlik hızlı Poolish için toplam una %0,15 instant maya (1000 g una 1,5 g) hesaplanır; 48 saat soğuk olgunlaşma yapacaksan mayayı üçte bir azalt (%0,10).',
-  fold:{k:2,gap:20,t:'coil',src:1,when:'Otronto W 400 Poolish yöntem: ana hamur yoğrulduktan sonraki 1 saatlik dinlenmede 20 dakika arayla 2 set bobin katlama.'}}
+  fold:{k:2,gap:20,t:'coil',src:1,when:'Otronto W 400 Poolish yöntem: ana hamur yoğrulduktan sonraki 1 saatlik dinlenmede 20 dakika arayla 2 set bobin katlama.'},
+  src:[['Sevinçli Doğa · Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili']]}
 ];
 const HOW={
  sf:['Germe ve katlama','Elini ıslat. Hamurun bir kenarını alttan tut, kopmadan yukarı doğru ger ve hamurun üstüne, ortaya katla. Kabı çeyrek tur çevir ve tekrarla. 4 katlama = 1 set. Sonunda hamuru ters çevirip düzgün tarafı üste getir.'],
@@ -650,13 +680,15 @@ const CZ={
  soguk:cz('370–400',1,'100 saniye – 2 dakika',2,'Uzun soğuk mayalanan hamur daha çabuk kızarır; son 30 saniye gözünü ayırma.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 370 °C üstüne çıkınca sonrakini at.'),
  esp:cz('370–400',1,'100 saniye – 2 dakika',2,'Uzun mayalanan, %66 sulu hamur çabuk renk alır; kenarı ve altını birlikte kontrol et.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 370 °C üstüne çıkınca sonrakini at.'),
  biga100:cz('360–390',1,'90 saniye – 2 dakika',2,'%100 biga ve %70 sulu hamurun kenarları çok hızlı kabarır, üst aleve yaklaşır. Düşük alevde, taş dönerken 90 sn – 2 dk pişir; dışı çıtır, içi yumuşacık olur.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 360 °C üstüne çıkınca sonrakini at.'),
+ otronto_24:cz('400–430',1,'90–120 saniye',1.75,'24 saatlik Poolish\'siz Otronto hamurunu taş 400–430 °C ve kapak çıkarılmışken merkeze at, 8 kW alevi anında orta-kısığa indir; 75. sn\'de tabanı kontrol edip 90–120 sn\'de çıkar.','Pizzayı tel ızgaraya al. 1 cm kordiyerit taş her pizzada 60–80 °C kaybeder; gazı HIGH yap ve sonraki pizzadan önce 3–5 dk toparlanmasını bekle.'),
  otronto_d:cz('400–430',1,'90–120 saniye',1.75,'Taş 400–430 °C ve kapak çıkarılmış olmalı. Pizzayı tam merkeze atar atmaz 8 kW alevi orta-kısığa indir; 75. sn\'de tabanı kontrol et, 90–120 sn\'de tel ızgaraya al.','Pizzayı tel ızgaraya al. 1 cm kordiyerit taş her pizzada 60–80 °C kaybeder; gazı HIGH yap ve sonraki pizzadan önce 3–5 dk toparlanmasını bekle.'),
+ otronto_b:cz('400–430',1,'90–120 saniye',1.75,'%50 Biga ve %70 sulu Otronto hamurunun canotto kenarları hızla yükselir, aleve yaklaşır. Pizzayı merkeze atar atmaz alevi orta-kısığa indir; 75. sn\'de tabanı kontrol edip 90–120 sn\'de çıkar.','Pizzayı tel ızgaraya al. Gazı HIGH yap (gerekirse kapağı 2–3 dk takıp çıkar) ve taşın 410–430 °C\'ye toparlanması için 3–5 dk bekle.'),
  otronto_p:cz('400–430',1,'90–120 saniye',1.75,'Poolish hamurun canotto kenarları hızla dev gibi kabarır. Pizzayı merkeze atar atmaz alevi orta-kısığa indir; 75. sn\'de taban leopar beneklerini kontrol edip 90–120 sn\'de çıkar.','Pizzayı tel ızgaraya al. Gazı HIGH yap (gerekirse kapağı 2–3 dk takıp çıkar) ve taşın 410–430 °C\'ye toparlanması için 3–5 dk bekle.'),
  pide1:cz('230–250',1,'6–8 dakika',7,'En düşük alevde, taş dönerken pişir. İlk 2 dakikadan sonra sık bak: üst alev yakın olduğundan susam çabuk yanar. Üstü kızardı ama altı hazır değilse alevi kapat, kalan ısıyla 1–2 dakika daha tut.','Pideyi tel ızgaraya al, beze sar ve 10–15 dakika beklet. Taş 250 °C üstüne çıktıysa sonraki pideden önce soğumasını bekle.','Alev düşük-orta · yaklaşık 10–15 dk'),
  pide2:cz('225–245',1,'8–10 dakika',9,'En düşük alevde, taş dönerken pişir. 480 g hamur tekliden kalın; taş bu yüzden biraz serin, süre biraz uzun. Üstü erken kızarırsa alevi 1–2 dakika kapatıp kalan ısıyla pişir, sonra yeniden en düşükte yak.','Pideyi tel ızgaraya al, beze sar ve 10–15 dakika beklet. Taş 245 °C üstüne çıktıysa sonraki pideden önce soğumasını bekle.','Alev düşük-orta · yaklaşık 10–15 dk')};
 for(const k of['pide1','pide2']){CZ[k][0].fl=2;CZ[k][0].min=12;Object.assign(CZ[k][3],{fl:0,t:'Dinlendirme',c:'Fırın dışında',m:'Beze sarılı · 10–15 dk',min:10})}
 // fırın içi (hava) aralığı ve hedef taş sıcaklığı
-const CZT={std:['420–450',385],danilo:['330–360',305],pepe:['430–470',395],coccia:['430–470',395],sorbillo:['400–430',365],moccia:['350–380',325],klasik:['430–470',395],cont:['400–430',365],soguk:['420–450',385],esp:['420–450',385],biga100:['410–440',375],otronto_d:['450–490',415],otronto_p:['450–490',415],pide1:['260–290',240],pide2:['250–280',235]};
+const CZT={std:['420–450',385],danilo:['330–360',305],pepe:['430–470',395],coccia:['430–470',395],sorbillo:['400–430',365],moccia:['350–380',325],klasik:['430–470',395],cont:['400–430',365],soguk:['420–450',385],esp:['420–450',385],biga100:['410–440',375],otronto_24:['450–490',415],otronto_d:['450–490',415],otronto_b:['450–490',415],otronto_p:['450–490',415],pide1:['260–290',240],pide2:['250–280',235]};
 const rng=id=>CZ[id][0].c.replace('Taş ','').replace(' °C','');
 for(const id in CZ){const[a,t]=CZT[id],hi=rng(id).split('–')[1],pd=id.startsWith('pide');
  CZ[id][0].d=(pd?'Alevi en yükseğe alma; döner taşı çalıştır ve düşük-orta alevde ısıt. ':'Alevi en yükseğe al, döner taşı çalıştır. ')+`Fırın içi ${a} °C'ye taştan önce gelir; ona güvenip atma. Taşın ortası ${t} °C olana kadar bekle, sonra 3–5 dakika daha ısıt ki ısı taşın içine işlesin.`;
@@ -675,7 +707,9 @@ const CZR={
  soguk:{7:'Havayı ortadan kenarlara iterek elle aç.'},
  esp:{5:'Toplar 18 °C\'de 24 saat mayalansın, sonra elle aç.'},
  biga100:{8:'Kenara dokunmadan, havayı ortadan kenarlara iterek elle aç.'},
- otronto_d:{7:'Merdane kullanma; semola üzerinde kenardan 2 cm bırakıp havayı kenarlara it, fazla unu silkele.'},
+ otronto_24:{6:'Merdane kullanma; ince irmik (semola) üzerinde kenardan 2 cm bırakıp havayı kenarlara it, fazla unu silkele.'},
+ otronto_d:{6:'Merdane kullanma; ince irmik (semola) üzerinde kenardan 2 cm bırakıp havayı kenarlara it, fazla unu silkele.'},
+ otronto_b:{7:'Semola üzerinde merdane kullanmadan havayı ortadan kenarlara it, kenarda 2 cm hava halkası bırak ve fazla unu silkele.'},
  otronto_p:{7:'Semola üzerinde parmak uçlarıyla sadece ortadan bastırıp kenarda 2 cm hava halkasını koru; fazla unu silkele.'}};
 const stepsOf=r=>{
  if(radio('ov')!=='cz')return r.st;
@@ -705,7 +739,7 @@ const CZTIPS=[
  ['Güvenlik','Gazlı fırını yalnız açık havada kullan, yanarken başından ayrılma, hortum bağlantısını köpükle kontrol et. Yakma ve kapatma için kılavuzuna uy.']];
 const FAQS=[
  ['Üstü yanıyor ama tabanı beyaz/yumuşak kalıyor','Cozze 17\'de en sık iki hata vardır: (1) Ön ısıtmayı 15 dk\'da bitirmek — kubbe ısınır ama 1 cm kordiyerit taş henüz 340 °C\'dedir, mutlaka 20–25 dk ısıtın. (2) Pizzayı atınca 8 kW U-brülörü kısmamak — pizzayı atar atmaz alevi orta-kısık yapın.'],
- ['Hamur açarken sürekli lastik gibi geri topluyor','Otronto W 400 (Gluten Index 95–100) çok güçlüdür. Bezeleme sonrası oda sıcaklığında (20–22 °C) en az 4,5–5,5 saat dinlenmeden ya da soğukken açmaya çalışırsanız direnir. Poolish yöntemi glüteni çok daha yumuşak açılır hâle getirir.'],
+ ['Hamur açarken sürekli lastik gibi geri topluyor','Otronto W 400 (Gluten Index 95–100) çok güçlüdür. Poolish\'siz direkt veya Biga hamurlarda 30–45 dk otoliz yapmak ve bezeleme sonrası oda sıcaklığında (20–22 °C) en az 4,5–5,5 saat dinlendirmek şarttır; soğukken açmaya çalışırsanız direnir.'],
  ['2. ve 3. pizzanın tabanı ilk pizza kadar çıtır olmuyor','1 cm kalınlığındaki kordiyerit taş her pizzada 60–80 °C ısı kaybeder. Pizza çıkar çıkmaz gazı HIGH yapıp (gerekirse kapağı 2–3 dk takıp çıkararak) 3–5 dk taşın toparlanmasını bekleyin.'],
  ['Pizza küreğe yapışıyor ve fırına kaymıyor','Hamuru tezgâhta bol ince irmik unu (semola) ile açın, sos ve malzemeyi koyduktan sonra bekletmeden hemen küreğe alın. Fırına gitmeden küreği hafif sallayın; yapışan kenarı kaldırıp altına az semola üfleyin.'],
  ['Pizzanın ortası sulanıyor / hamur gibi kalıyor','Sos 80 g\'ı geçmemeli (ince tabaka) ve taze mozzarella mutlaka en az 2–3 saat önceden ince şerit kesilip dolapta süzgeçte bekletilmelidir.']];
@@ -729,7 +763,7 @@ const CRISP=[
  ['Elle aç, oklava yok','Hamuru ortadan kenara parmaklarınla it; oklava havayı kaçırır, kenar kabarmaz. Direnç gösterirse 5 dakika dinlendir.'],
  ['Hidrasyonu seç','Daha çıtır ve ince taban için %60–63 su; %68 ve üstü daha yumuşak, havalı ve kabarık kenar verir.'],
  ['Tel ızgarada dinlendir','Pişen pizzayı tahtaya değil tel ızgaraya al; altta biriken buhar tabanı yumuşatır.']];
-const REFS=[['Cozze 17" Premium Rotate','https://www.cozzebbq.com/products-pizza-oven/premium-rotate-17'],['Cozze Avustralya: ön ısıtma süresi','https://cozze.com.au/product/premium-rotate-17/'],['Alfa Forni: taş ve fırın sıcaklığı','https://help.alfaforni.com/en/the-ideal-temperature-for-baking-neapolitan-pizza'],['ThermoWorks: taş fırın sıcaklıkları','https://blog.thermoworks.com/stone-fired-pizza-temps/'],['Homes & Gardens: pizza fırını sıcaklıkları','https://homesandgardens.com/gardens/how-to-use-a-pizza-oven'],['Baking Steel: ev fırınında sıcaklık','https://bakingsteel.com/blogs/recipes/what-temperature-to-bake-pizza'],['King Arthur: ev fırını pizza fırınına','https://www.kingarthurbaking.com/blog/2021/10/04/how-to-turn-any-home-oven-into-a-pizza-oven'],['Breville: çıtır pizza tabanı','https://www.breville.com/us/en/blog/cooking/how-to-make-crispy-pizza-crust.html'],['Yemek.com: pizza kaç derecede pişer','https://yemek.com/pizza-kac-derecede-piser/'],['The Daily Meal: irmik','https://www.thedailymeal.com/1385845/easy-crispy-pizza-crust-semolina-flour-tip'],['King Arthur: bobin katlama','https://www.kingarthurbaking.com/bread-book/coil-fold'],['Germe-katlama ve bobin katlama','https://doughformula.pages.dev/techniques/stretch-folds-vs-coil-folds/'],['America\'s Test Kitchen: hamur açma','https://www.americastestkitchen.com/articles/6171-6-tips-for-stretching-pizza-dough']];
+const REFS=[['Sevinçli Doğa: Otranto Tipo 00 (W 400)','https://sevinclidoga.com/otranto-orijinal-tipo-00-italyan-avpn-standartlarina-uygun-pizzalik-beyaz-un-caputo-pizzeria-muadili'],['Cozze 17" Premium Rotate','https://www.cozzebbq.com/products-pizza-oven/premium-rotate-17'],['Cozze Avustralya: ön ısıtma süresi','https://cozze.com.au/product/premium-rotate-17/'],['Alfa Forni: taş ve fırın sıcaklığı','https://help.alfaforni.com/en/the-ideal-temperature-for-baking-neapolitan-pizza'],['ThermoWorks: taş fırın sıcaklıkları','https://blog.thermoworks.com/stone-fired-pizza-temps/'],['Homes & Gardens: pizza fırını sıcaklıkları','https://homesandgardens.com/gardens/how-to-use-a-pizza-oven'],['Baking Steel: ev fırınında sıcaklık','https://bakingsteel.com/blogs/recipes/what-temperature-to-bake-pizza'],['King Arthur: ev fırını pizza fırınına','https://www.kingarthurbaking.com/blog/2021/10/04/how-to-turn-any-home-oven-into-a-pizza-oven'],['Breville: çıtır pizza tabanı','https://www.breville.com/us/en/blog/cooking/how-to-make-crispy-pizza-crust.html'],['Yemek.com: pizza kaç derecede pişer','https://yemek.com/pizza-kac-derecede-piser/'],['The Daily Meal: irmik','https://www.thedailymeal.com/1385845/easy-crispy-pizza-crust-semolina-flour-tip'],['King Arthur: bobin katlama','https://www.kingarthurbaking.com/bread-book/coil-fold'],['Germe-katlama ve bobin katlama','https://doughformula.pages.dev/techniques/stretch-folds-vs-coil-folds/'],['America\'s Test Kitchen: hamur açma','https://www.americastestkitchen.com/articles/6171-6-tips-for-stretching-pizza-dough']];
 
 const byId=id=>R.find(r=>r.id===id)||R[0];
 const radio=n=>document.querySelector(`input[name="${n}"]:checked`)?.value;
@@ -759,7 +793,9 @@ const cur=()=>byId(radio('r'));
 let bktCustom=false;
 const planHrs=(r,fm,yi)=>{
  if(r.pd)return 3;
+ if(r.id==='otronto_24')return 24;
  if(r.id==='otronto_d')return yi<=0.00055?72:48;
+ if(r.id==='otronto_b')return 48;
  if(r.id==='otronto_p')return 24;
  if(r.id==='biga100')return 27;
  if(r.id==='soguk')return 48;
@@ -835,14 +871,29 @@ function renderPlan(m){
    [2,'Pidelere böl ve mayalandır',`${m.n} × ~${Math.round(m.w)} g gergin yuvarla, 1 saat 15 dk`],
    [0.5,'Şekil, sos ve fırın ısıtma',`Baklava deseni, susam/çörek otu + ${preM}`],
    [0,'Pişirme zamanı','230 °C → 200 °C, çıkınca beze sar']];
+ }else if(r.id==='otronto_24'){
+  it=[[24,'Otoliz (45 dk) + Yoğurma',`${g(m.Fl)} un + ${g(m.Wa*.9)} soğuk su (45 dk otoliz), ardından maya/tuzla yoğur ve 1,5 saat katla`],
+   [21.5,'Soğuk fermantasyon (+4 °C)','Kapalı kapta buzdolabında 16–16,5 saat olgunlaştır'],
+   [5,`Bezeleme (${m.n} × ~${Math.round(m.w)} g)`,'Dolaptan çıkar, bezeleri yap, 4,5–5 saat oda sıcaklığında (20–22 °C) dinlendir'],
+   [2.5,'Mozzarella süz & sos hazırla',`${m.n*85} g mozzarellayı ince doğrayıp süzgece koy, ${m.n*80} g domatesi elle ez`],
+   [preT,'Fırını ısıt',preM],
+   [0,'Pişirme zamanı!','Alevi orta-kısık yap, 90–120 sn’de pişir']];
  }else if(r.id==='otronto_d'){
   const H=planHrs(r,m.fm,m.yi);
-  it=[[H,'Otoliz + Yoğurma',`${g(m.Fl)} un + ${g(m.Wa*.9)} su (30 dk otoliz), ardından yoğurma ve 2 saat katlama`],
+  it=[[H,'Otoliz + Yoğurma',`${g(m.Fl)} un + ${g(m.Wa*.9)} su (30–45 dk otoliz), ardından yoğurma ve 2 saat katlama`],
    [H-2.5,'Soğuk fermantasyon (+4 °C)',`Kapalı kapta buzdolabına kaldır (${H-8} saat)`],
    [5.5,`Bezeleme (${m.n} × ~${Math.round(m.w)} g)`,'Dolaptan çıkar, bezeleri yap, 5–5,5 saat oda sıcaklığında (20–22 °C) dinlendir'],
    [3,'Mozzarella süz & sos hazırla',`${m.n*85} g mozzarellayı ince doğrayıp süzgece koy, ${m.n*80} g domatesi elle ez`],
    [preT,'Fırını ısıt',preM],
    [0,'Pişirme zamanı!','Alevi orta-kısık yap, 90–120 sn’de pişir']];
+ }else if(r.id==='otronto_b'){
+  it=[[48,'Biga (%50 un · Poolish’siz) hazırla',`${g(m.Fb)} un + ${g(m.Wb)} su (%45) + ${g(m.Yb)} maya → yoğurma, topaklı bırak, 18 saat 16–18 °C`],
+   [30,'Ana hamuru yoğur & katla',`Bigayı parçala + ${g(m.Fm)} un + ${g(m.Wm)} soğuk su (bassinage) + ${g(m.Sa)} tuz, 1 saatte 3 bobin katlama`],
+   [29,'Soğuk fermantasyon (+4 °C)','Kapalı kapta buzdolabında 24 saat olgunlaştır'],
+   [5,`Bezeleme (${m.n} × ~${Math.round(m.w)} g)`,'Dolaptan çıkar, bezeleri yap, 4,5–5 saat oda sıcaklığında (20–22 °C) dinlendir'],
+   [2.5,'Mozzarella süz & sos hazırla',`${m.n*85} g mozzarellayı ince doğrayıp süzgece koy, ${m.n*80} g domatesi elle ez`],
+   [preT,'Fırını ısıt',preM],
+   [0,'Pişirme zamanı!','Yüksek canotto kenarlı, çıtır Biga pizzaları 90–120 sn’de pişir']];
  }else if(r.id==='otronto_p'){
   it=[[24,'Poolish hazırla',`${g(m.Fb)} un + ${g(m.Wb)} su (~20 °C) + ${g(m.Yb)} maya → 1 saat oda`],
    [23,'Poolish dolaba (+4 °C)','16–17 saat soğuk olgunlaşma (baloncuklanıp kabarsın)'],
