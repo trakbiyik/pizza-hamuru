@@ -229,30 +229,32 @@ ol.steps b{font-variant-numeric:tabular-nums;color:var(--accd)}
 
 <section id="v-tar" role="tabpanel">
 <h1>Tarifini seç</h1>
-<p class="sub">Her kartta orijinal ölçüler ve senin top sayın ile ağırlığına göre çıkan gramajlar var. "Bununla hesapla" dersen hesaplayıcı ve yapılış adımları o tarife geçer. Şef tarifleri basında ve tarif sitelerinde yayımlanan aktarımlardır.</p>
+<p class="sub">Her kartta orijinal ölçüler ile seçtiğin un miktarı ve tarifin hidrasyon oranına göre çıkan gramajlar var. "Bununla hesapla" dersen hesaplayıcı ve yapılış adımları o tarife geçer.</p>
+<div class="pre" id="tflp" style="margin:0 0 10px"></div>
 <div id="rcs"></div>
 </section>
 
 <section id="v-calc" role="tabpanel" hidden>
-<h1>Ne kadar hamur?</h1>
-<p class="sub">Değerleri kutulara yaz ya da − / + ile ayarla; un, su, tuz ve maya anında hesaplanır. Tüm oranlar una göre (fırıncı yüzdesi).</p>
+<h1>Ne kadar un?</h1>
+<p class="sub">Un miktarını ve hidrasyon oranını belirle; su, tuz, maya, toplam hamur ve beze ağırlıkları fırıncı yüzdesiyle anında hesaplansın.</p>
 <div id="pick"></div>
 
 <div class="calc">
 <form class="card ctl" id="f" autocomplete="off">
 <div>
-<div class="lab"><label for="n" id="nl">Top sayısı</label></div>
-<div class="num"><button type="button" data-s="n" data-d="-1" aria-label="Bir top azalt">−</button><div><input id="n" type="number" inputmode="numeric" min="1" max="60" step="1" value="4"><u id="nu">top</u></div><button type="button" data-s="n" data-d="1" aria-label="Bir top arttır">+</button></div>
-</div>
-<div>
-<div class="lab"><label for="w" id="wl">Top ağırlığı</label></div>
-<div class="num"><button type="button" data-s="w" data-d="-10" aria-label="10 gram azalt">−</button><div><input id="w" type="number" inputmode="numeric" min="50" max="2000" step="any" value="250"><u>g</u></div><button type="button" data-s="w" data-d="10" aria-label="10 gram arttır">+</button></div>
-<div class="pre" id="wp"></div>
+<div class="lab"><label for="fl">Un miktarı</label></div>
+<div class="num"><button type="button" data-s="fl" data-d="-50" aria-label="50 gram azalt">−</button><div><input id="fl" type="number" inputmode="numeric" min="100" max="20000" step="any" value="1000"><u>g</u></div><button type="button" data-s="fl" data-d="50" aria-label="50 gram arttır">+</button></div>
+<div class="pre" id="flp"></div>
 </div>
 <div>
 <div class="lab"><label for="h">Hidrasyon (su)</label></div>
 <div class="num"><button type="button" data-s="h" data-d="-0.5" aria-label="Yarım puan azalt">−</button><div><u class="l">%</u><input id="h" type="number" inputmode="decimal" min="40" max="100" step="any" value="68"></div><button type="button" data-s="h" data-d="0.5" aria-label="Yarım puan arttır">+</button></div>
 <div class="hint" id="hh"></div>
+</div>
+<div>
+<div class="lab"><label for="n" id="nl">Bölünecek top sayısı</label></div>
+<div class="num"><button type="button" data-s="n" data-d="-1" aria-label="Bir top azalt">−</button><div><input id="n" type="number" inputmode="numeric" min="1" max="60" step="1" value="6"><u id="nu">top</u></div><button type="button" data-s="n" data-d="1" aria-label="Bir top arttır">+</button></div>
+<div class="hint" id="nh"></div>
 </div>
 <div>
 <div class="lab"><label for="s">Tuz</label></div>
@@ -734,21 +736,21 @@ const num=(id,d)=>{const v=parseFloat(String($(id).value).replace(',','.'));retu
 const chip=r=>`<label class="chip"><input type="radio" name="r" id="r-${r.id}" value="${r.id}"${r.id==='std'?' checked':''}><span>${esc(r.n)}</span></label>`;
 const DG=[['Pizza · doğrudan hamur',r=>r.g==='d'&&!r.pd],['Pizza · ön mayalı (biga & poolish)',r=>r.g==='b'],['Ramazan pidesi',r=>r.pd]];
 $('pick').innerHTML=DG.map(([t,f])=>`<div class="grp">${t}</div><div class="chips">${R.filter(f).map(chip).join('')}</div>`).join('');
-const presets=[[230,'Küçük'],[250,'Napoliten'],[280,'30–32 cm'],[340,'34–36 cm'],[420,'38–40 cm']];
-const PP=[[300,'Tekli'],[480,'Çiftli']];
-const pre=l=>{$('wp').innerHTML=l.map(([w,t])=>`<button type="button" data-w="${w}">${w} g · ${t}</button>`).join('')};
+const FLP=[[250,'250 g'],[500,'500 g'],[750,'750 g'],[1000,'1 kg'],[1500,'1,5 kg'],[2000,'2 kg']];
+const flBtns=FLP.map(([v,t])=>`<button type="button" data-fl="${v}">${t}</button>`).join('');
+$('flp').innerHTML=flBtns;
+$('tflp').innerHTML='<span style="font-size:13px;font-weight:700;color:var(--mut);align-self:center;margin-right:4px">Un miktarı:</span>'+flBtns;
 
 const KEY='pizza-hamuru-v2';let S={done:{},view:'tar',stage:0,snd:1};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch{}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
-if(S.v){for(const k of['n','w','h','s','y','bp','bf'])if(S.v[k]!=null)$(k).value=S.v[k];
+if(S.v){for(const k of['fl','n','h','s','y','bp','bf'])if(S.v[k]!=null)$(k).value=S.v[k];
  for(const k of['r','yt','fm','ov'])if(S.v[k])setRadio(k,S.v[k]);
  if(!S.cz)setRadio('ov','cz');
  if(S.v.r==='std'&&+S.v.h===62.5)$('h').value=68;
- if(!S.m3){if(S.v.r==='std'&&+S.v.s===2.8)$('s').value=2;if(S.v.r==='pide2'&&+S.v.w===600)$('w').value=480}}
-S.m3=1;
-
-S.cz=1;
+ if(!S.m3){if(S.v.r==='std'&&+S.v.s===2.8)$('s').value=2}}
+S.m3=1;S.cz=1;
+let nCustom=!!S.nc;
 const cur=()=>byId(radio('r'));
 let bktCustom=false;
 const planHrs=(r,fm,yi)=>{
@@ -774,25 +776,29 @@ const setDefBake=(r,force)=>{
  const p=x=>String(x).padStart(2,'0');
  inp.value=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 };
-const applyR=r=>{$('h').value=r.h;$('s').value=r.s;if(r.w)$('w').value=r.w;else if(byId(S.v?.r).pd)$('w').value=250;
+const applyR=r=>{$('h').value=r.h;$('s').value=r.s;nCustom=false;
  if(r.yi){setRadio('yt','1');setRadio('fm','c');$('y').value=r.yi}
  else if(r.g==='d'){if(r.f){setRadio('yt','3');setRadio('fm','c');$('y').value=+(r.f/3).toFixed(4)}else{setRadio('yt','1');setRadio('fm',r.fm||'0.2')}}
  else if(r.ym0){setRadio('yt',String(r.ym0))}
  if(!bktCustom)setDefBake(r,true);
 };
 
-// genel hesap: h,s,yi oran (0–1), ym maya çarpanı, p biga oranı
-function calcR(r,n,w,h,s,ym,yi,p){
- const T=n*w;
- if(r.g==='d'){const Y=yi*ym,F=T/(1+h+s+Y);return{T,F,Fl:F,Wa:F*h,Sa:F*s,Ye:F*Y,Yp:Y}}
- const by=r.by/100/3*ym,fy=r.fy/100/3*ym,F=T/(1+h+s+p*by+(1-p)*fy),Fb=F*p,Wb=Fb*r.bw/100,Yb=Fb*by,Yf=(F-Fb)*fy;
- return{T,F,Fl:F,Wa:F*h,Sa:F*s,Ye:Yb+Yf,Yp:(Yb+Yf)/F,Fb,Wb,Yb,Yf,Fm:F-Fb,Wm:F*h-Wb};
+// un miktarı (F) ve hidrasyon oranına (h) göre fırıncı yüzdesi hesabı
+function calcR(r,F,h,s,ym,yi,p){
+ const Wa=F*h,Sa=F*s;
+ if(r.g==='d'){const Y=yi*ym,Ye=F*Y,T=F+Wa+Sa+Ye;return{T,F,Fl:F,Wa,Sa,Ye,Yp:Y}}
+ const by=r.by/100/3*ym,fy=r.fy/100/3*ym,Fb=F*p,Wb=Math.min(Wa,Fb*r.bw/100),Yb=Fb*by,Fm=F-Fb,Yf=Fm*fy,Wm=Math.max(0,Wa-Wb),Ye=Yb+Yf,T=F+Wa+Sa+Ye;
+ return{T,F,Fl:F,Wa,Sa,Ye,Yp:Ye/F,Fb,Wb,Yb,Yf,Fm,Wm};
 }
 function model(){
- const r=cur(),n=Math.max(1,Math.round(num('n',4))),w=Math.max(1,num('w',250));
+ const r=cur(),F=Math.max(100,num('fl',1000));
  const h=num('h',68)/100,s=num('s',2)/100,yk=radio('yt'),ym=+yk,fm=radio('fm');
  const yi=(fm==='c'?num('y',0.2):+fm)/100,p=(r.p??+$('bp').value)/100;
- const m=Object.assign({r,n,w,h,s,yn:YN[yk],fm,yi},calcR(r,n,w,h,s,ym,yi,p));
+ const q=calcR(r,F,h,s,ym,yi,p);
+ const autoN=Math.max(1,Math.round(q.T/(r.w||250)));
+ if(!nCustom)$('n').value=autoN;
+ const n=Math.max(1,Math.round(num('n',autoN))),w=q.T/n;
+ const m=Object.assign({r,n,w,h,s,yn:YN[yk],fm,yi},q);
  if(r.g==='d'){
   m.list=[[null,[['Un',m.Fl],['Su',m.Wa],[m.yn,m.Ye],['Tuz',m.Sa]]]];
   const E=r.ex||{};m.oil=m.F*(E.oil||0)/100;m.sug=m.F*(E.sug||0)/100;
@@ -822,14 +828,14 @@ function renderPlan(m){
  let it=[];
  if(r.pd){
   it=[[3,'Hamuru yoğur ve katla',`${g(m.Fl)} un + ${g(m.Wa)} su + ${g(m.Ye)} maya, 30 dk dinlendirme`],
-   [2,'Pidelere böl ve mayalandır',`${m.n} × ${pct(m.w)} g gergin yuvarla, 1 saat 15 dk`],
+   [2,'Pidelere böl ve mayalandır',`${m.n} × ~${Math.round(m.w)} g gergin yuvarla, 1 saat 15 dk`],
    [0.5,'Şekil, sos ve fırın ısıtma',`Baklava deseni, susam/çörek otu + ${preM}`],
    [0,'Pişirme zamanı','230 °C → 200 °C, çıkınca beze sar']];
  }else if(r.id==='otronto_d'){
   const H=planHrs(r,m.fm,m.yi);
   it=[[H,'Otoliz + Yoğurma',`${g(m.Fl)} un + ${g(m.Wa*.9)} su (30 dk otoliz), ardından yoğurma ve 2 saat katlama`],
    [H-2.5,'Soğuk fermantasyon (+4 °C)',`Kapalı kapta buzdolabına kaldır (${H-8} saat)`],
-   [5.5,`Bezeleme (${m.n} × ${pct(m.w)} g)`,'Dolaptan çıkar, bezeleri yap, 5–5,5 saat oda sıcaklığında (20–22 °C) dinlendir'],
+   [5.5,`Bezeleme (${m.n} × ~${Math.round(m.w)} g)`,'Dolaptan çıkar, bezeleri yap, 5–5,5 saat oda sıcaklığında (20–22 °C) dinlendir'],
    [3,'Mozzarella süz & sos hazırla',`${m.n*85} g mozzarellayı ince doğrayıp süzgece koy, ${m.n*80} g domatesi elle ez`],
    [preT,'Fırını ısıt',preM],
    [0,'Pişirme zamanı!','Alevi orta-kısık yap, 90–120 sn’de pişir']];
@@ -837,27 +843,27 @@ function renderPlan(m){
   it=[[24,'Poolish hazırla',`${g(m.Fb)} un + ${g(m.Wb)} su (~20 °C) + ${g(m.Yb)} maya → 1 saat oda`],
    [23,'Poolish dolaba (+4 °C)','16–17 saat soğuk olgunlaşma (baloncuklanıp kabarsın)'],
    [6,'Ana hamuru yoğur',`Soğuk Poolish + ${g(m.Fm)} un + ${g(m.Wm)} soğuk su + ${g(m.Sa)} tuz`],
-   [4.5,`Bezeleme (${m.n} × ${pct(m.w)} g)`,'1 saat dinlenme sonrası bezeleri yap, 4–4,5 saat oda sıcaklığında beklet'],
+   [4.5,`Bezeleme (${m.n} × ~${Math.round(m.w)} g)`,'1 saat dinlenme sonrası bezeleri yap, 4–4,5 saat oda sıcaklığında beklet'],
    [2.5,'Mozzarella süz & sos hazırla',`${m.n*85} g peynir süzgeçte beklesin, ${m.n*80} g domatesi elle ez`],
    [preT,'Fırını ısıt',preM],
    [0,'Pişirme zamanı!','Canotto kenarlı pizzaları 90–120 sn’de pişir']];
  }else if(r.id==='biga100'){
   it=[[27,'Biga (%100 un) hazırla',`${g(m.Fb)} un + ${g(m.Wb)} su (%45) + ${g(m.Yb)} maya → 24 saat oda`],
    [3,'Ana hamuru yoğur',`Bigayı parçala + ${g(m.Wm)} soğuk su + ${g(m.Sa)} tuz, 30 dk dinlendir`],
-   [2.5,`Bezeleme (${m.n} × ${pct(m.w)} g)`,'2 saat oda sıcaklığında son mayalanma (ya da +4 °C’de 1–4 gün)'],
+   [2.5,`Bezeleme (${m.n} × ~${Math.round(m.w)} g)`,'2 saat oda sıcaklığında son mayalanma (ya da +4 °C’de 1–4 gün)'],
    [preT,'Fırını ısıt',preM],
    [0,'Pişirme zamanı!','Dışı çıtır içi yumuşacık %100 biga pizzalar']];
  }else if(r.g==='b'){
   const H=planHrs(r,m.fm,m.yi),bH=r.id==='esp'?48:18;
   it=[[H,`${r.preN||'Biga'} hazırla`,`${g(m.Fb)} un + ${g(m.Wb)} su + ${g(m.Yb)} maya`],
    [H-bH,'Ana hamuru yoğur',`Ön maya + ${g(m.Fm)} un + ${g(m.Wm)} su + ${g(m.Sa)} tuz`],
-   [r.id==='soguk'?3.5:4,`Bezeleme / odaya alma (${m.n} × ${pct(m.w)} g)`,'Oda sıcaklığında son kabarma'],
+   [r.id==='soguk'?3.5:4,`Bezeleme / odaya alma (${m.n} × ~${Math.round(m.w)} g)`,'Oda sıcaklığında son kabarma'],
    [preT,'Fırını ısıt',preM],
    [0,'Pişirme zamanı!','Elle aç, sosla ve pişir']];
  }else{
   const H=planHrs(r,m.fm,m.yi);
   it=[[H,'Hamuru yoğur & katla',`${g(m.Fl)} un + ${g(m.Wa)} su + ${g(m.Ye)} maya + ${g(m.Sa)} tuz`],
-   ...(H>=20?[[3,`Dolaptan çıkar / bezele (${m.n} × ${pct(m.w)} g)`,'Oda sıcaklığında 2,5–3 saat açılsın']]:[[2,`Bezeleme (${m.n} × ${pct(m.w)} g)`,'Oda sıcaklığında son dinlenme']]),
+   ...(H>=20?[[3,`Dolaptan çıkar / bezele (${m.n} × ~${Math.round(m.w)} g)`,'Oda sıcaklığında 2,5–3 saat açılsın']]:[[2,`Bezeleme (${m.n} × ~${Math.round(m.w)} g)`,'Oda sıcaklığında son dinlenme']]),
    [preT,'Fırını ısıt',preM],
    [0,'Pişirme zamanı!','Elle aç ve pişir']];
  }
@@ -905,21 +911,22 @@ function oven(){
 let txt='';
 function render(){
  const m=model(),r=m.r,bigA=r.g==='b',fm=m.fm;
- const U=r.pd?'pide':'top',UC=r.pd?'Pide':'Top';
- $('nl').textContent=UC+' sayısı';$('wl').textContent=r.pd?'Pide başına hamur':'Top ağırlığı';$('nu').textContent=U;pre(r.pd?PP:presets);
+ const U=r.pd?'pide':'top';
+ $('nl').textContent='Bölünecek '+U+' sayısı';$('nu').textContent=U;
+ $('nh').textContent=`Çıkan ${g(m.T)} hamurdan her ${U} ≈ ${Math.round(m.w)} g (tarif hedefi: ~${r.w||250} g)`;
  $('sh').textContent=r.pd?'Una göre. Pide ve ekmekte %1,8–2 arası tipik.':'Una göre. Napoliten için %2,5–3 arası tipik.';
  if(r.pd&&radio('ov')==='stone')setRadio('ov','tray');
  const C=radio('ov')==='cz';$('ovs').hidden=!!r.pd;$('oh').textContent=C?'Cozze 17" Premium Rotate ile pişirme':'Ev fırınında pişirme';
  $('ch').textContent=(r.pd?'Ramazan pidesi':C?'Cozze fırında pizza':'Çıtır pizza')+(r.pd||C?' püf noktaları':' için püf noktaları');
  $('osub').textContent=C?`Bu fırın çok daha sıcak ve hızlı: önce taş ısınır, sonra alev kısılıp ${U==='pide'?'pide':'pizza'} atılır. Aşamaya dokun, taş sıcaklığını ve alevi gör; süreyi zamanlayıcıyla başlat. Tarife göre sıcaklık değişir.`:r.pd?'Pide önce yüksek ısıda kabarır, sonra düşük ısıda kızarır. Aşamaya dokun, raf ve dereceyi gör; süreyi zamanlayıcıyla başlat.':'Ev fırını pizzacı fırınından çok daha serin çalışır; sırrı uzun ön ısıtma ve doğru raf. Aşamaya dokun, fırındaki yerini ve derecesini gör; süreyi zamanlayıcıyla başlat.';
  $('crisp').innerHTML=(C?[...CZTIPS,...(r.pd?PTIPS:[])]:r.pd?PTIPS:CRISP).map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('');
- $('hh').textContent=`Her 100 g una ${pct(m.h*100)} g su`;
- document.querySelectorAll('[data-w]').forEach(b=>b.classList.toggle('on',+b.dataset.w===m.w));
+ $('hh').textContent=bigA&&m.h*100<m.p*r.bw?`${g(m.Fl)} una ${g(m.Wa)} su · uyarı: bu ${r.preN||'biga'} için en az %${pct(m.p*r.bw)} hidrasyon gerekir`:`${g(m.Fl)} una ${g(m.Wa)} su (her 100 g una ${pct(m.h*100)} g)`;
+ document.querySelectorAll('[data-fl]').forEach(b=>b.classList.toggle('on',+b.dataset.fl===m.Fl));
  $('fmw').hidden=bigA;$('yw').hidden=bigA||fm!=='c';$('bgw').hidden=r.id!=='klasik';
  const changed=Math.abs(m.h*100-r.h)>.01||Math.abs(m.s*100-r.s)>.001||(!bigA&&r.f&&(fm!=='c'||radio('yt')!=='3'||Math.abs(num('y',0)-r.f/3)>.0005))||(!bigA&&!r.f&&!r.yi&&fm!==(r.fm||'0.2'))||(r.yi&&(fm!=='c'||Math.abs(num('y',0)-r.yi)>.0005));
  $('mod').hidden=!changed;$('modt').textContent=`${r.n} tarifinden değiştirildi`;
  $('tray').innerHTML=tray(m.n,m.w,m.h);
- $('tl').textContent=`${m.n} ${U} × ${pct(m.w)} g`;$('tot').textContent=g(m.T);
+ $('tl').textContent=`${g(m.Fl)} un · %${pct(m.h*100)} su → ${m.n} ${U} × ~${Math.round(m.w)} g`;$('tot').textContent=g(m.T);
  const saltWhen=r.salt.startsWith('Tuz başta')?'başta, suyla':'en sonda';
  const it=[['Un',m.Fl,'--fl','%100'],['Su',m.Wa,'--wa','%'+pct(m.h*100)],['Tuz',m.Sa,'--sa','%'+pct(m.s*100)+' · '+saltWhen],[m.yn,m.Ye,'--ye','%'+pct(m.Yp*100)]];
  $('ings').innerHTML=it.map(([k,v,c,p])=>`<div class="ing" style="--c:var(${c})"><span><i></i>${esc(k)}</span><b>${g(v)}</b><small>${esc(p)}</small></div>`).join('');
@@ -927,7 +934,7 @@ function render(){
  const lst=rows=>`<ul>${rows.map(([k,v])=>`<li><span>${esc(k)}</span><b>${g(v)}</b></li>`).join('')}</ul>`;
  $('phs').innerHTML=bigA?`<div class="ph">${m.list.map(([t,rows])=>`<div><h3>${esc(t)}</h3>${lst(rows)}</div>`).join('')}</div>`:'';
  $('ex').textContent=m.ex.length?'Ayrıca: '+m.ex.map(([k,v])=>k+' '+v).join(', '):'';
- $('per').textContent=`Bir ${U}${r.pd?'de':'ta'}: ${g(m.Fl/m.n)} un · ${g(m.Wa/m.n)} su · ${g(m.Sa/m.n)} tuz · ${g(m.Ye/m.n)} maya`;
+ $('per').textContent=`Bir ${U}${r.pd?'de':'ta'} (~${Math.round(m.w)} g): ${g(m.Fl/m.n)} un · ${g(m.Wa/m.n)} su · ${g(m.Sa/m.n)} tuz · ${g(m.Ye/m.n)} maya`;
  $('mbar').innerHTML=it.map(([k,v])=>`<div>${esc(k.split(' ')[0])}<b>${g(v)}</b></div>`).join('');
  // sos, peynir & semola + zaman planlayıcı
  $('sosCard').hidden=!!r.pd;
@@ -939,7 +946,7 @@ function render(){
  renderPlan(m);
  // yapılış
  $('yn').textContent=r.n;$('ysalt').textContent=r.salt;$('ym').textContent=r.m;
- $('yl').innerHTML=`<h3>${m.n} ${U} × ${pct(m.w)} g · %${pct(m.h*100)} su</h3>`+m.list.map(([t,rows])=>(t?`<h3>${esc(t)}</h3>`:'')+lst(rows)).join('')+(m.ex.length?`<ul>${m.ex.map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('')}</ul>`:'');
+ $('yl').innerHTML=`<h3>${g(m.Fl)} un · %${pct(m.h*100)} su → ${m.n} ${U} × ~${Math.round(m.w)} g</h3>`+m.list.map(([t,rows])=>(t?`<h3>${esc(t)}</h3>`:'')+lst(rows)).join('')+(m.ex.length?`<ul>${m.ex.map(([k,v])=>`<li><span>${esc(k)}</span><b>${esc(v)}</b></li>`).join('')}</ul>`:'');
  const d=S.done[r.id]||[];
  $('st').innerHTML=stepsOf(r).map((x,i)=>{const plain=tpl(x,m);return `<li class="${/tuz\S*\s[^.]*\bekle/i.test(plain)?'salt':''}"><label><input type="checkbox" data-i="${i}"${d.includes(i)?' checked':''}><span>${tpl(esc(x),m,1)}</span></label></li>`}).join('');
  $('yno').innerHTML=(r.note?esc(r.note)+' ':'')+(r.src?'Kaynak: '+r.src.map(([t,u])=>`<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(' · '):'');
@@ -951,7 +958,7 @@ function render(){
  const rows=[[0,'Yoğurma biter: kabın ağzını kapat, hamur dinlensin.',0]];
  for(let k=1;k<=F.k;k++)rows.push([k*F.gap,`${k}. set: 4 ${F.t==='coil'?'kaldırma':'katlama'}. Hamur ${k===1?'gevşek ve yapışkan; nazik ol':k===F.k?'artık pürüzsüz ve gergin olmalı':'her sette biraz daha toparlanır'}.`,1]);
  rows.push([F.k*F.gap+F.gap,'Pencere testi: misket kadar hamuru parmaklarınla ince bir zar gibi ger. Yırtılmadan ışık geçiriyorsa gluten hazır; yırtılıyorsa bir set daha yap.',0]);
- rows.push([F.k*F.gap+F.gap,`Sonra tarifteki mayalanmaya devam et; ${r.pd?'parçalara':'toplara'} bölerken (${pct(m.w)} g) kenarları alta kıvırıp yüzeyi gerginleştir.`,0]);
+ rows.push([F.k*F.gap+F.gap,`Sonra tarifteki mayalanmaya devam et; ${r.pd?'parçalara':'toplara'} bölerken (~${Math.round(m.w)} g) kenarları alta kıvırıp yüzeyi gerginleştir.`,0]);
  $('ftl').innerHTML=rows.map(([t,x,f])=>`<li class="${f?'f':''}"><time>${hm(t)}</time><span>${esc(x)}</span></li>`).join('');
  $('fhow').innerHTML=`<h3 style="margin-top:0">${esc(hw[0])} nasıl yapılır?</h3><p>${esc(hw[1])}</p>
 <h3>Ne zaman durmalı?</h3><p>Hamur gerilmeye direnç gösterip kopmaya başlarsa o seti bitir; gluten dinlenince sonraki sette yine esner. Her sette hamur daha pürüzsüz, daha az yapışkan olmalı.</p>
@@ -961,17 +968,18 @@ function render(){
  $('gaz').innerHTML=C?`<h2>Tüp ve alev: 29 mbar dedantör</h2><div class="tips">${GAZ.map(([a,b])=>`<div><b>${esc(a)}</b>${esc(b)}</div>`).join('')}</div>`:'';
  $('cbake').innerHTML=C?'Değerler, Napoliten pizza için yayımlanan taş (343–450 °C) ve fırın içi (430–500 °C) sıcaklıkları ile hamurun suyu, yağı ve şekerine göre belirlendi. Yağlı hamur ve pide değerleri tahmindir; ilk denemede gözünle ayarla.':r.bake?`<b>${esc(r.n)} için kaynağın notu:</b> ${esc(r.bake)}`:'Fanlı fırında dereceyi 10–20 °C düşür. Fırın göstergesi gerçek ısıyı yansıtmayabilir; fırın termometresi işini kolaylaştırır.';
  oven();
- // tarif kartları
+ // tarif kartları (un miktarı + tarifin hidrasyon oranına göre)
  document.querySelectorAll('.rcard').forEach(c=>{c.classList.toggle('on',c.dataset.id===r.id);
-  const x=byId(c.dataset.id),cw=x.pd||r.pd?(x===r?m.w:x.w||250):m.w,q=x.g==='d'?calcR(x,m.n,cw,x.h/100,x.s/100,x.f?3:1,x.f?x.f/300:+(x.yi||x.fm||'0.2')/100,0):calcR(x,m.n,cw,x.h/100,x.s/100,x.ym0||3,0,(x.p??50)/100);
-  c.querySelector('.mine').innerHTML=`${m.n} ${x.pd?'pide':'top'} × ${pct(cw)} g için: <em>${g(q.Fl)}</em> un · <em>${g(q.Wa)}</em> su · <em>${g(q.Sa)}</em> tuz · <em>${g(q.Ye)}</em> ${x.f||(x.g==='b'&&!x.ym0)?'yaş':'instant'} maya`});
+  const x=byId(c.dataset.id),q=x.g==='d'?calcR(x,m.Fl,x.h/100,x.s/100,x.f?3:1,x.f?x.f/300:+(x.yi||x.fm||'0.2')/100,0):calcR(x,m.Fl,x.h/100,x.s/100,x.ym0||3,0,(x.p??50)/100);
+  const cn=Math.max(1,Math.round(q.T/(x.w||250))),cw=Math.round(q.T/cn);
+  c.querySelector('.mine').innerHTML=`${g(m.Fl)} un (%${pct(x.h)} su) için: <em>${g(q.Wa)}</em> su · <em>${g(q.Sa)}</em> tuz · <em>${g(q.Ye)}</em> ${x.f||(x.g==='b'&&!x.ym0)?'yaş':'instant'} maya → <em>${g(q.T)}</em> (${cn} ${x.pd?'pide':'top'} × ~${cw} g)`});
  // kopya metni
- txt=`${r.pd?'':'Pizza hamuru — '}${r.n}\n${m.n} ${U} × ${pct(m.w)} g (toplam ${g(m.T)}), %${pct(m.h*100)} hidrasyon, %${pct(m.s*100)} tuz\n`+
+ txt=`${r.pd?'':'Pizza hamuru — '}${r.n}\n${g(m.Fl)} un, %${pct(m.h*100)} hidrasyon (${g(m.Wa)} su), %${pct(m.s*100)} tuz → toplam ${g(m.T)} (${m.n} ${U} × ~${Math.round(m.w)} g)\n`+
   m.list.map(([t,rows])=>(t?`\n${t}:\n`:'\n')+rows.map(([k,v])=>`${k}: ${g(v)}`).join('\n')).join('\n')+
   (m.ex.length?'\n'+m.ex.map(([k,v])=>`${k}: ${v}`).join('\n'):'')+(bigA?'':`\nFermantasyon: ${fm==='c'?'kendi oranım':document.querySelector('input[name="fm"]:checked+span').innerText.replace('\n',' ')}`)+
   `\n${r.salt}.\n\nYapılış:\n`+stepsOf(r).map((x,i)=>`${i+1}. ${tpl(x,m)}`).join('\n')+
   `\n\nKatlama: ${F.k} set, ${F.gap} dakika arayla (${hw[0].toLowerCase()}).`;
- S.v={n:$('n').value,w:$('w').value,h:$('h').value,s:$('s').value,y:$('y').value,bp:$('bp').value,bf:$('bf').value,r:r.id,yt:radio('yt'),fm,ov:radio('ov')};save();
+ S.v={fl:$('fl').value,n:$('n').value,h:$('h').value,s:$('s').value,y:$('y').value,bp:$('bp').value,bf:$('bf').value,r:r.id,yt:radio('yt'),fm,ov:radio('ov')};S.nc=nCustom?1:0;save();
 }
 const prog=()=>{const b=[...$('st').querySelectorAll('input')],c=b.filter(x=>x.checked).length;
  $('pg').style.width=(b.length?c/b.length*100:0)+'%';$('pgt').textContent=`${c}/${b.length} adım`};
@@ -1061,13 +1069,14 @@ document.querySelector('nav').addEventListener('click',e=>{const b=e.target.clos
 $('go').addEventListener('click',()=>show('yap'));
 
 $('bkt').addEventListener('change',()=>{bktCustom=true;renderPlan(model())});
+$('tflp').addEventListener('click',e=>{const b=e.target.closest('[data-fl]');if(!b)return;$('fl').value=b.dataset.fl;nCustom=false;render()});
 $('pick').addEventListener('change',e=>{if(e.target.name==='r'){applyR(cur());render()}});
-$('f').addEventListener('input',render);
-$('f').addEventListener('change',e=>{const i=e.target;if(i.type==='number'){const v=num(i.id,NaN);if(!isFinite(v))i.value=i.defaultValue;else i.value=+Math.min(+i.max,Math.max(+i.min,v)).toFixed(3)}render()});
+$('f').addEventListener('input',e=>{if(e.target.id==='n')nCustom=true;if(e.target.id==='fl')nCustom=false;render()});
+$('f').addEventListener('change',e=>{const i=e.target;if(i.type==='number'){const v=num(i.id,NaN);if(!isFinite(v))i.value=i.defaultValue;else i.value=+Math.min(+i.max,Math.max(+i.min,v)).toFixed(3)}if(i.id==='n')nCustom=true;if(i.id==='fl')nCustom=false;render()});
 $('f').addEventListener('submit',e=>e.preventDefault());
 $('f').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.s){const i=$(b.dataset.s),d=+b.dataset.d;i.value=+Math.min(+i.max,Math.max(+i.min,num(b.dataset.s,0)+d)).toFixed(3)}
- if(b.dataset.w)$('w').value=b.dataset.w;
+ if(b.dataset.s){const i=$(b.dataset.s),d=+b.dataset.d;i.value=+Math.min(+i.max,Math.max(+i.min,num(b.dataset.s,0)+d)).toFixed(3);if(b.dataset.s==='n')nCustom=true;if(b.dataset.s==='fl')nCustom=false}
+ if(b.dataset.fl){$('fl').value=b.dataset.fl;nCustom=false}
  if(b.id==='rst')applyR(cur());
  render()});
 $('rcs').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;setRadio('r',b.dataset.use);applyR(cur());render();show('calc')});
