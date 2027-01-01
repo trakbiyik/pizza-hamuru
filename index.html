@@ -13,7 +13,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Pizza Hamuru">
 
-<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, Claude'un turuncu ve krem renklerinde interaktif uygulama. Önce tarif seçilir (kendi %68 tarifim, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo, Paolo Moccia ya da dört bigalı tarif), sonra top sayısı, ağırlık, hidrasyon ve tuz kutulara yazılarak ya da +/− ile ayarlanır. Yapılış sekmesinde gramajları otomatik yazılmış adımlar, katlama zamanlayıcısı, ev fırınında raf ve sıcaklık aşamaları ve çıtır pizza püf noktaları vardır. Fırıncı yüzdesi hesap makinesi.">
+<meta name="claude:search" content="Pizza hamuru için un, su, tuz ve maya gramajını hesaplayan, Claude'un turuncu ve krem renklerinde interaktif uygulama. Önce tarif seçilir (kendi %68 tarifim, Danilo Zanna, Franco Pepe, Enzo Coccia, Gino Sorbillo, Paolo Moccia ya da beş bigalı tarif), sonra top sayısı, ağırlık, hidrasyon ve tuz kutulara yazılarak ya da +/− ile ayarlanır. Yapılış sekmesinde gramajları otomatik yazılmış adımlar, katlama zamanlayıcısı, ev fırınında raf ve sıcaklık aşamaları ve çıtır pizza püf noktaları vardır. Fırıncı yüzdesi hesap makinesi.">
 <style>
 :root{color-scheme:light dark;--f:-apple-system,system-ui,sans-serif;
 --bg:light-dark(#faf9f5,#1f1e1d);--card:light-dark(#fff,#2a2927);--sand:light-dark(#f0eee6,#30302e);
@@ -469,7 +469,23 @@ const R=[
    'Hamuru toplu hâlde 18 °C\'de 24 saat, ardından 3 saat buzdolabında beklet.','{n} parçaya böl ({w} g).','Toplar 18 °C\'de 24 saat mayalansın, sonra açıp pişir.'],
   note:'Şef biga için güçlü bir un (W 410 civarı, yaklaşık %15 protein), ana hamur için W 360 civarı un öneriyor. Kaynakta pişirme sıcaklığı ve süresi yok. Orijinal ölçü 10 top × 250 g içindir.',
   fold:{k:2,gap:30,t:'sf',src:0,when:'Kaynakta katlama yok. İstersen ana hamuru yoğurduktan sonra, 24 saatlik toplu mayalanmanın başında 2 set yap.'},
-  src:[['Pizza Napoletana DOC','https://www.pizzanapoletanadoc.it/ricetta-della-pizza-napoletana-doc-con-biga/']]}
+  src:[['Pizza Napoletana DOC','https://www.pizzanapoletanadoc.it/ricetta-della-pizza-napoletana-doc-con-biga/']]},
+ {id:'biga100',g:'b',n:'7thfloorpizza · %100 biga',who:'YouTube · 100% Biga Pizza Dough Recipe (Ooni elçisi)',h:70,s:2.5,p:100,bw:45,by:0.3,fy:0,w:280,h1:'1. Biga · 24 saat oda',h2:'2. Ana hamur · ertesi gün',salt:'Tuz en sonda',
+  ing:['1000 g "0" tipi un','700 g su (450 g biga + 250 g soğuk)','1 g instant kuru maya','25 g deniz tuzu'],
+  m:'Tüm unun (%100) bigaya girdiği, %70 hidrasyonlu, dışı çıtır içi yumuşacık ve kabarık kenarlı Napoliten hamuru. 24 saat oda sıcaklığında biga, ertesi gün yoğurma ve 2 saat beze mayalanması; buzdolabında 1–4 gün bekletilince daha da gelişir.',
+  st:['Geniş ve kapaklı bir kaba {Fb} "0" tipi un, {Wb} su (%45) ve {Yb} {yn} al.',
+   'Spatulayla karıştır ya da kabı kapatıp çalkala; yoğurma. Unun tamamı suyla temas edip dağınık, kuru topaklar hâline gelince tamamdır.',
+   'Kabın ağzını kapat ve oda sıcaklığında yaklaşık 24 saat fermente et.',
+   'Ertesi gün bigayı parçalara ayırıp miksere (ya da geniş bir kaba) al. Kalan soğuk suyun ({Wm}) büyük kısmını azar azar ekleyerek biganın suyu emmesini sağla.',
+   'Hamur toparlanmaya başlayınca tuzu ({Sa}) ve kalan suyu ekle; hamur pürüzsüz ve elastik olana kadar yoğur (hamur sıcaklığı 24 °C\'yi geçmesin).',
+   'Hamuru tek parça toparla, üstünü kapatıp 30 dakika dinlendir.',
+   '{n} parçaya böl ({w} g; orijinal tarifte 6 × 280 g) ve gergin toplar yap.',
+   'Topları kapalı kapta oda sıcaklığında 2 saat daha mayalandır (daha derin aroma için buzdolabında 24 saat – 4 gün soğuk fermantasyon yapıp pişirmeden 2–3 saat önce odaya alabilirsin).',
+   'Kenara dokunmadan havayı dışa iterek elle aç; Ooni Koda 2 Pro benzeri pizza fırınında 430 °C\'de yaklaşık 90 saniye pişir.'],
+  bake:'Videoda Ooni Koda 2 Pro fırında 430 °C\'de 90 saniye pişiriliyor. Ev fırınında taş ya da çeliği en yüksek derecede en az 45–60 dakika ısıtıp ızgara desteğiyle pişir.',
+  note:'Mikser olmadan elle yoğuracaksan bigayı %45 yerine %60 suyla kurup ertesi gün kalan suyu üzerine döküp 20 dakika bekletmek yoğurmayı çok kolaylaştırır. Orijinal ölçüde 1000 g una 1 g instant kuru maya (%0,1; yaş maya karşılığı 3 g) kullanılır.',
+  fold:{k:2,gap:15,t:'coil',src:0,when:'Videoda spiral mikserle yoğrulup 30 dakika dinlendiriliyor, katlama yok. Elle yoğuruyorsan 30 dakikalık dinlenmede 15 dakika arayla 2 set bobin katlama hamuru toparlar.'},
+  src:[['YouTube – 7thfloorpizza (%100 Biga)','https://www.youtube.com/watch?v=vp5cDH-9_W0']]}
 ];
 const HOW={
  sf:['Germe ve katlama','Elini ıslat. Hamurun bir kenarını alttan tut, kopmadan yukarı doğru ger ve hamurun üstüne, ortaya katla. Kabı çeyrek tur çevir ve tekrarla. 4 katlama = 1 set. Sonunda hamuru ters çevirip düzgün tarafı üste getir.'],
@@ -512,11 +528,12 @@ const CZ={
  cont:cz('350–380',1,'2–2,5 dakika',2.5,'Kenar çok yüksek kabarır ve aleve yaklaşır. Alevi en düşükte tut; içinin pişmesi için süre biraz daha uzun.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 350 °C üstüne çıkınca sonrakini at.'),
  soguk:cz('370–400',1,'100 saniye – 2 dakika',2,'Uzun soğuk mayalanan hamur daha çabuk kızarır; son 30 saniye gözünü ayırma.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 370 °C üstüne çıkınca sonrakini at.'),
  esp:cz('370–400',1,'100 saniye – 2 dakika',2,'Uzun mayalanan, %66 sulu hamur çabuk renk alır; kenarı ve altını birlikte kontrol et.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 370 °C üstüne çıkınca sonrakini at.'),
+ biga100:cz('360–390',1,'90 saniye – 2 dakika',2,'%100 biga ve %70 sulu hamurun kenarları çok hızlı kabarır, üst aleve yaklaşır. Düşük alevde, taş dönerken 90 sn – 2 dk pişir; dışı çıtır, içi yumuşacık olur.','Pizzayı tel ızgaraya al. Alevi yükselt; taşın ortası yeniden 360 °C üstüne çıkınca sonrakini at.'),
  pide1:cz('230–250',1,'6–8 dakika',7,'En düşük alevde, taş dönerken pişir. İlk 2 dakikadan sonra sık bak: üst alev yakın olduğundan susam çabuk yanar. Üstü kızardı ama altı hazır değilse alevi kapat, kalan ısıyla 1–2 dakika daha tut.','Pideyi tel ızgaraya al, beze sar ve 10–15 dakika beklet. Taş 250 °C üstüne çıktıysa sonraki pideden önce soğumasını bekle.','Alev düşük-orta · yaklaşık 10–15 dk'),
  pide2:cz('225–245',1,'8–10 dakika',9,'En düşük alevde, taş dönerken pişir. 480 g hamur tekliden kalın; taş bu yüzden biraz serin, süre biraz uzun. Üstü erken kızarırsa alevi 1–2 dakika kapatıp kalan ısıyla pişir, sonra yeniden en düşükte yak.','Pideyi tel ızgaraya al, beze sar ve 10–15 dakika beklet. Taş 245 °C üstüne çıktıysa sonraki pideden önce soğumasını bekle.','Alev düşük-orta · yaklaşık 10–15 dk')};
 for(const k of['pide1','pide2']){CZ[k][0].fl=2;CZ[k][0].min=12;Object.assign(CZ[k][3],{fl:0,t:'Dinlendirme',c:'Fırın dışında',m:'Beze sarılı · 10–15 dk',min:10})}
 // fırın içi (hava) aralığı ve hedef taş sıcaklığı
-const CZT={std:['420–450',385],danilo:['330–360',305],pepe:['430–470',395],coccia:['430–470',395],sorbillo:['400–430',365],moccia:['350–380',325],klasik:['430–470',395],cont:['400–430',365],soguk:['420–450',385],esp:['420–450',385],pide1:['260–290',240],pide2:['250–280',235]};
+const CZT={std:['420–450',385],danilo:['330–360',305],pepe:['430–470',395],coccia:['430–470',395],sorbillo:['400–430',365],moccia:['350–380',325],klasik:['430–470',395],cont:['400–430',365],soguk:['420–450',385],esp:['420–450',385],biga100:['410–440',375],pide1:['260–290',240],pide2:['250–280',235]};
 const rng=id=>CZ[id][0].c.replace('Taş ','').replace(' °C','');
 for(const id in CZ){const[a,t]=CZT[id],hi=rng(id).split('–')[1],pd=id.startsWith('pide');
  CZ[id][0].d=(pd?'Alevi en yükseğe alma; döner taşı çalıştır ve düşük-orta alevde ısıt. ':'Alevi en yükseğe al, döner taşı çalıştır. ')+`Fırın içi ${a} °C'ye taştan önce gelir; ona güvenip atma. Taşın ortası ${t} °C olana kadar bekle, sonra 3–5 dakika daha ısıt ki ısı taşın içine işlesin.`;
@@ -533,7 +550,8 @@ const CZR={
  klasik:{7:'Toplar 22–24 °C\'de 3–4 saat, iki katına yakın kabarana kadar beklesin; sonra elle aç.'},
  cont:{8:'Kenara dokunmadan, havayı ortadan kenarlara iterek aç.'},
  soguk:{7:'Havayı ortadan kenarlara iterek elle aç.'},
- esp:{5:'Toplar 18 °C\'de 24 saat mayalansın, sonra elle aç.'}};
+ esp:{5:'Toplar 18 °C\'de 24 saat mayalansın, sonra elle aç.'},
+ biga100:{8:'Kenara dokunmadan, havayı ortadan kenarlara iterek elle aç.'}};
 const stepsOf=r=>{
  if(radio('ov')!=='cz')return r.st;
  const c=CZ[r.id],o=r.pd?CZSTEP:CZR[r.id]||{},T=c[0].c.toLocaleLowerCase('tr').replace(' °c',' °C').replace('taş ','');
