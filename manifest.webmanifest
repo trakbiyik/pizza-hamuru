@@ -1,14 +1,24 @@
 {
+  "id": "./",
   "name": "Pizza Hamuru Hesaplayıcı",
   "short_name": "Pizza Hamuru",
+  "description": "Otronto W400, Biga, Poolish, doğrudan Napoliten hamur ve Ramazan pidesi için internetsiz hesaplayıcı ve adım adım yapılış rehberi.",
   "lang": "tr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#c96442",
-  "theme_color": "#c96442",
+  "orientation": "any",
+  "background_color": "#f9f6f0",
+  "theme_color": "#c45530",
+  "categories": ["food", "utilities"],
   "icons": [
+    {"src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png", "purpose": "any"},
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Tarifler", "short_name": "Tarifler", "url": "./#tar"},
+    {"name": "Hesapla", "short_name": "Hesapla", "url": "./#calc"},
+    {"name": "Yapılış", "short_name": "Yapılış", "url": "./#yap"}
   ]
 }
